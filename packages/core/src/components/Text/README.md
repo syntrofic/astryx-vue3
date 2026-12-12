@@ -2,7 +2,7 @@
 
 > 官方来源：[`@astryxdesign/core@0.7.17`](../../../../../.reference/node_modules/@astryxdesign/core/src/Text/)
 > `src/Text/Text.tsx`（363 行）、`src/Text/text.stylex.ts`（364 行）、`src/Text/useTruncation.ts`（208 行）、
-> `src/Text/TruncationTooltip.tsx`（362 行，tooltip 部分为最小等价物）、`src/Text/index.ts`（65 行）、
+> `src/Text/TruncationTooltip.tsx`、`src/Text/index.ts`（65 行）、
 > `src/Text/Text.doc.mjs`、`src/Text/Heading.doc.mjs`。
 > 一致性报告：[docs/parity/Text.md](../../../../../docs/parity/Text.md)。
 
@@ -19,8 +19,8 @@
 | `Text.fixtures.ts` | parity:dom 输入，57 条 fixtures |
 | `Text.test.ts` | 13 用例：SSR 结构 / 每个枚举 / 多态 `as` / 截断分支 / useTruncation 测量 |
 | `useTruncation.ts` | 公开 composable（官方公开导出）：检测单行/多行截断（共享 ResizeObserver 和 MutationObserver） |
-| `useTruncationTooltipInterest.ts` | 首次 hover/tap/focus 的 interest 记录（接线 Tooltip 后由 `TooltipPresentInterestContext` 接管；该 context 尚未移植） |
-| `TruncationTooltip.vue` | ✅ 已接线 Tooltip（2026-11-25）：sibling 模式 `<Tooltip anchor placement>`，内容 span 保留官方 content 声明 |
+| `useTruncationTooltipInterest.ts` | 记录首次 hover、tap 或焦点，按需加载提示表面并交给 `TooltipPresentInterestContext`。 |
+| `TruncationTooltip.vue` / `TruncationTooltipSurface.vue` | 复用共享 Tooltip，展示已截断的完整文本，避免重复描述。 |
 | `textClampContext.ts` | `TextClampContext`：Link 读取「是否位于被截断的 Text 内」 |
 | `resolvers.ts` | 官方模块级 resolver（SFC 不能具名导出，故拆模块；Heading 复用） |
 | `index.ts` | 导出组件/类型/`useTruncation`，并 re-export `Heading`（= 官方导出集合） |
@@ -48,7 +48,7 @@
 | `ref?: React.Ref<HTMLElement>` | 组件 `ref` → `el` | `defineExpose({el: rootEl})`（官方 ref 转发语义） |
 | `className` / `style` / `id` / `aria-*` / `data-*` / 原生事件 | attrs 透传 | `inheritAttrs:false` + 优先级手排；`className` 作为迁移别名 prop 也支持 |
 | `xstyle?: StyleXStyles` | `xstyle?: CSSProperties \| CSSProperties[]` | 合并进内联样式；官方 style 在 xstyle 之后 |
-| `hasTruncateTooltip` 触发的 tooltip | 最小等价 tooltip | hover/tap/focus 挂载；`role="tooltip"` + `aria-describedby` |
+| `hasTruncateTooltip` 触发的提示 | 0.7.23 共享 Tooltip | hover、轻点或聚焦时展示全文，保留已有 `aria-describedby`。 |
 
 `useTruncation({maxLines, isExpanded?})` 公开导出，返回 `{ref, isTruncated, fullText}`（Vue 中为 `Ref`；
 `ref` 用于模板 `:ref`）。`isExpanded=true` 时保留截断判定结果（官方语义）。
@@ -81,11 +81,10 @@
 
 | 项 | 类型 | 说明 / 替换时机 |
 | --- | --- | --- |
-| 截断 tooltip 表面（`TruncationTooltip.vue`） | ✅ 已接线（2026-11-25） | 直接组合 `components/Tooltip`（sibling 模式），`is-default-open` 交接首次交互；单测覆盖打开态 + describedby |：Teleport + fixed 定位 + `role="tooltip"` + `aria-describedby`，挂载即响应触发交互，Escape/滚动关闭。表面视觉是占位，不代表官方 Tooltip。 |
+| 截断提示表面 | 已接线 | 完整文本已可读，通过 `TooltipDescribesContext` 避免重复朗读。 |
 | `TextClampContext` 非 layer-scoped | **TEMP-PENDING（G12）** | 官方 `createLayerScopedContext(..., 1, false)`：Layer 边界会重置为 false；当前为普通 `InjectionKey`（默认 false）。官方 `createLayerScopedContext` 未移植（Layer 已移植，但无边界复位钩子）。 |
 | `useTruncation` 自管理 observer | **TEMP-PENDING（G5）** | 官方用共享单例（数百节点只建一组 observer）；当前每个元素各建 ResizeObserver/MutationObserver，SSR 安全、语义等价。 |
-| tooltip 懒加载 | **TEMP-PENDING（G15，性能项）** | 官方首次需要时才加载 Tooltip 模块；当前 tooltip 组件随 Text 打包。 |
-| `hasTruncateTooltip` 的完整 Tooltip 行为 | 未覆盖 | 延迟显示、触摸手势识别、键盘 Escape 之外的焦点语义等依赖 Tooltip/Layer（已移植）的接线，接线后补齐。 |
+| 提示按需加载 | 已接线 | 首次交互在组件加载后交接，真实设备上的触摸行为还需单独验证。 |
 | `useTruncation` 返回值 | Vue 语义 | 官方返回 `ref` 回调与布尔值；Vue 返回 `Ref`（`isTruncated`/`fullText`），`ref` 仍为回调，可直接 `:ref`。 |
 | 自定义 `type`/`color` 的基线回退 | 实现方式 | 官方字节码里 custom type 回退到 `body` 样式、custom color 回退到 `primary`；Vue 用 `:not(:where(内建值))` 选择器表达同一语义，实际视觉由主题层 `.astryx-text[data-type=custom]` 提供。 |
 

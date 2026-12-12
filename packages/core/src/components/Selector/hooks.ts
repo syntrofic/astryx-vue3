@@ -13,8 +13,7 @@
  * - useCombobox 的键盘模型（ArrowUp/Down/Home/End/PageUp/PageDown/Enter/Space/
  *   Escape/Tab/Delete/Backspace + 打开瞬间落点、禁用项跳过、开/关循环规则）；
  * - useTypeahead（750ms buffer、同字母循环、NFD 折叠、精确匹配优先、Space 规则）；
- * - React id 形状（`_R_0_` / `_R_0H1_`）以保证 L2 对悬空 aria 引用（listbox id）
- *   的归一化与官方一致（Vue `useId()` 产出 `v-N`；映射后悬空引用值相同）。
+ * - 各实例的列表 ID 由 Vue useId 派生，关闭和展开时保持同一引用。
  *
  * 与官方的差异见 docs/parity/Selector.md。
  */
@@ -32,10 +31,8 @@ import type {SelectorOptionData} from './SelectorOption.types';
  * 官方 id 形状：第一个 `useId()` 是 `_R_0_`，同组件后续调用是 `_R_0H1_`、
  * `_R_0H2_` …（React 19 SSR 的 base32 子编号）。
  *
- * 为什么不是直接用 `useId()`：浮层关闭时 SSR 只输出惰性 `<template>`，
- * `aria-controls={listboxId}` 是**悬空引用**；L2 只归一化「文档中存在的 id」，
- * 悬空引用会逐字符比较。映射成 React 同形值是仅有的无损对齐方式（同
- * `Layer/layerId.ts` 的做法，区别是本组件一次生成整组 id）。
+ * 同一实例的一组 ID 共用一个 Vue useId 前缀。列表首次挂载前，L2 仅对
+ * 完整的框架生成 ID 按首次出现顺序分配编号，保留显式值及重复引用关系。
  */
 export interface SelectorIdSet {
   readonly triggerId: string;

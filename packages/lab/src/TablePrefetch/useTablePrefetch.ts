@@ -9,7 +9,7 @@
  *   no network, router or cache code
  */
 
-import {computed, getCurrentScope, onScopeDispose, watch} from 'vue';
+import {computed, getCurrentInstance, getCurrentScope, onDeactivated, onScopeDispose, watch} from 'vue';
 import type {TablePlugin} from '@syntrofic/core/Table';
 import {mergeRefs} from '@syntrofic/core/utils';
 
@@ -425,6 +425,19 @@ export function useTablePrefetch<T extends Record<string, unknown>>(
     watch(active, (_, previous) => previous?.clear(), {flush: 'sync'});
     onScopeDispose(() => active.value?.clear());
   }
+  if (getCurrentInstance()) onDeactivated(() => active.value?.clear());
+
+  const transformBodyRow: NonNullable<TablePlugin<T>['transformBodyRow']> = (props, item, index, context) => {
+    const events = active.value;
+    if (!events || (context && context.kind !== 'product')) return props;
+    const entry: RowEntry<T> = {item, rowKey: context?.key ?? index, token: item};
+    const register = (node: HTMLTableRowElement | null) => {
+      if (!node) return;
+      events.rows.set(node, entry);
+      return () => { if (events.rows.get(node) === entry) events.release(node); };
+    };
+    return {...props, ref: mergeRefs(props.ref, register)};
+  };
   return {
     rowModel: 'flat',
     transformTable(props) {
@@ -449,16 +462,8 @@ export function useTablePrefetch<T extends Record<string, unknown>>(
       compose('onFocusout', events.onBlur, true);
       return {...props, htmlProps};
     },
-    transformBodyRow(props, item, index, context) {
-      const events = active.value;
-      if (!events || (context && context.kind !== 'product')) return props;
-      const entry: RowEntry<T> = {item, rowKey: context?.key ?? index, token: item};
-      const register = (node: HTMLTableRowElement | null) => {
-        if (!node) return;
-        events.rows.set(node, entry);
-        return () => { if (events.rows.get(node) === entry) events.release(node); };
-      };
-      return {...props, ref: mergeRefs(props.ref, register)};
+    get transformBodyRow() {
+      return active.value ? transformBodyRow : undefined;
     },
   };
 }

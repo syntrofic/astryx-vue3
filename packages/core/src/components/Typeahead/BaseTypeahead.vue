@@ -246,14 +246,15 @@ const committed = useCommittedChoices();
 const busyLane = useTypeaheadBusyIndicator();
 const hasBusyLane = busyLane !== undefined;
 
-const base = useId();
-const ownBase = /^v-(\d+)$/.exec(base)?.[1] ?? base.replace(/^v-/, '');
-const resolvedInputId = () => props.inputId ?? (attrs.id as string | undefined) ?? `_R_${ownBase}_`;
-const listboxId = computed(
-  () => props.menu?.id ?? `_R_${ownBase}H1_`,
-);
+const generatedInputId = useId();
+const generatedListboxId = useId();
+const generatedDialogId = useId();
+const resolvedInputId = () => props.inputId ?? (attrs.id as string | undefined) ?? generatedInputId;
+const listboxId = computed(() => props.menu?.role === 'listbox'
+  ? props.menu.id ?? generatedListboxId : generatedListboxId);
 const isDialogMenu = computed(() => props.menu?.role === 'dialog');
-const dialogId = useId();
+const dialogId = computed(() => props.menu?.role === 'dialog'
+  ? props.menu.id ?? generatedDialogId : generatedDialogId);
 const dialogLabel = computed(() => props.menu?.role === 'dialog'
   ? props.menu.label ?? props.placeholder
   : undefined);

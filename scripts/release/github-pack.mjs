@@ -161,6 +161,8 @@ Serve this directory over HTTP and open browser.html for a working example with 
 For an existing Vue 3.5 project, extract into vendor/ and run \`node vendor/astryx-vue3/link.mjs\`
 from the project root after dependency installation. This creates local links under
 node_modules for all @syntrofic imports and the syntrofic CLI. Rerun after reinstalling dependencies.
+Add --astryx to expose the same Vue modules through @astryxdesign/* and the astryx command.
+For existing React JSX and hooks, use the separate astryx-react archive from this release.
 No registry access or package.json changes are needed. Keep this directory in place.
 
 \`\`\`js

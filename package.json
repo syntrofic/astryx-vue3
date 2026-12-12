@@ -31,6 +31,7 @@
     "swizzle": "node scripts/swizzle/swizzle.mjs",
     "version-packages": "node scripts/release/active-release.mjs version-packages",
     "theme:compile": "node scripts/compile-theme-family.mjs",
+    "audit:api": "node scripts/audit-api-parity.mjs --entries .tools/upstream-0.7.23 --literals --records --signatures --strict",
     "audit:contract": "node scripts/audit-contract.mjs",
     "audit:events": "node scripts/audit-event-bindings.mjs --docs",
     "perf:scenes": "node --experimental-strip-types scripts/perf/run.mjs",

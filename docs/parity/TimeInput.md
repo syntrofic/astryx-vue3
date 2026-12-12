@@ -13,9 +13,9 @@
   4. **entryErrorBehavior**：TimeInput 与 DateTimeInput 共享 `useTypedTime`。支持 `'complete'`/`'blur-or-enter'` 及 FormLayout 默认值。已显示的拒绝在后续不完整或无效编辑中保留。相同的拒绝不会在 Enter 或失焦时重复报告。清空、有效编辑、停用和外部值替换按对应条件结束草稿或清除拒绝。
 5. **i18n（已接线，2026-11-25）**：placeholder、12h/24h 聚焦提示、`Invalid time`、`Clear {label}` 走共享 translator（`generated-english/TimeInput`）。
   6. **步进与拒绝播报**：方向键步进成功后使用当前 locale 的时间文本播报。复用共享 `useEntryErrorReport`，依照调用方错误、Field 和 InputGroup 状态通道决定本地 alert。
-  7. **statusVariant='tooltip' / disabledMessage（已接线，w16）**：可聚焦状态按钮 + `Tooltip` sibling 可见浮层（hover/焦点/tap 打开）；`disabledMessage` 浮层锚定输入容器。关闭态不新增元素。
+  7. **状态与禁用原因提示**。状态按钮可聚焦并支持轻点。禁用原因浮层锚定输入容器。SSR 中隐藏文本提供描述，首次展示后由浮层内容接替。
      ⚠️ TimeInput 的状态按钮不新增本地 CSS 选择器（新增选择器会触发 parity-css 的 `entry.label` 提取器异常），沿用 UA 默认按钮外观；该分支不进入 parity fixtures。
-- hasClear 的 L2 parity 已覆盖（`clear-with-value`）：清除按钮的 `tooltip="Clear"` 经 Button 输出悬空 `aria-describedby` + `<template>` 哨兵，与官方一致。
+- `hasClear` 的 `clear-with-value` 用例使用 0.7.23 的共享清除按钮。名称中已有 “Clear” 时不再追加同义描述。
 - 未验证：触控轮盘及 Android/iOS 原生控件的实机行为，新增表面的 DOM 和样式一致性，以及文本拒绝与步进的实际读屏表现。
 
 ---

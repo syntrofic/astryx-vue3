@@ -116,7 +116,7 @@ node scripts/audit-contract.mjs                                       # 6 件套
      并在开发期警告一次 “does not render yet”。
 2. **尾部队列宽度测量**使用共享 `observeResize` 更新字段的 CSS 留白。
 3. **焦点重定向**覆盖 inline 删除按钮与触摸收起键盘路径。自定义弹出菜单归还焦点仍待移植。
-4. **禁用原因与状态 tooltip**使用共享 tooltip 和 `aria-describedby`。
+4. **禁用原因与状态提示**使用共享 Tooltip。0.7.23 为每个实例的菜单生成独立 ID，`aria-controls` 在水合后保持不变。自定义 `menu.id` 时请确保同页唯一。
 5. **i18n runtime 未移植**：固定官方 en fallback 文案。
 6. **InputGroup 组合**接入共享横向滚动与禁用上下文。边缘遮罩和焦点滚动仍待移植。
 7. **Token 锁定 context**（PowerSearch 组合）未移植：所有 token 视为可移除。

@@ -52,11 +52,9 @@
 - 内容分支逐条对齐：compact busy（文件名/占位 + Spinner sm）、compact 默认（图标 + 占位/文件名 +
   状态图标）、dropzone busy（Spinner md）、dropzone 有文件（文件名 div）、dropzone 默认
   （图标 md + 占位，拖拽态 "Drop files here"）✅
-- 清除按钮（`.astryx-input-clear-button` / `.astryx-input-clear-icon`，aria-label
-  `Clear {label}`、tooltip 固定 "Clear"）与官方 Button 组合一致 ✅；`tooltip="Clear"` 的
-  SSR 注入（悬空 `aria-describedby` + 惰性 `<template>` 哨兵）随 Button 接线完成
-  （见 `docs/parity/Button.md`），但清除按钮只在有 `File` 对象时出现，且 `File` 不可
-  JSON 序列化，故不进入 parity fixtures（见「未覆盖」）
+- 清除按钮复用 `InputClearButton`。0.7.23 的 “Clear {label}” 已包含 “Clear”，
+  因此保留可见提示，不再追加描述 ID。清除按钮只在有 `File` 时出现，
+  该对象无法通过 JSON 用例传递，清除行为由单测覆盖。
 - `isRequired` 的视觉隐藏 "Required" span 在校验顺序中的位置与官方一致（Field 槽内、控件之后）✅
 
 ## 样式映射（官方 `styles` / `statusBorderStyles` → Vue 内部类）

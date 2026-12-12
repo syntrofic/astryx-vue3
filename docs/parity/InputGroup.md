@@ -1,5 +1,7 @@
 # InputGroup 一致性报告
 
+**0.7.23 提示描述**　计算输入项和按钮的末端圆角时，跳过浮层、标记、对话框和 `[data-astryx-tooltip-description]` 隐藏描述。首次打开提示前后保留相同的组边界。
+
 **0.7.23 复核**　组合容器复用 Field 的单行高度，子控件填满该行。前缀和后缀使用控件边框令牌。中性浅色主题下 InputGroupText 的 5 组首屏逐像素对照均无差异。
 
 - 官方来源：`packages/core/src/InputGroup/InputGroup.tsx`（230 行）+ `InputGroupContext.ts`（37 行）+

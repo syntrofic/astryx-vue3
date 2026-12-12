@@ -23,7 +23,10 @@ import {useBaseTablePlugins} from './useBaseTablePlugins';
 import {useTableSelection} from './plugins/selection';
 import {useTableSortable} from './plugins/sortable';
 import {useTablePagination} from './plugins/pagination';
+import {useTableColumnResize} from './plugins/columnResize';
+import {useTableStickyColumns} from './plugins/stickyColumns';
 import {
+  useTableInfiniteScroll,
   useTableRowExpansion,
   useTableRowIndex,
   useTableRowStatus,
@@ -660,5 +663,42 @@ describe('Table header and detail interactions', () => {
     const html = await ssr(h(Table, {data: rows, columns: [{key: 'name'}], plugins: {expansion}}));
     expect(html).toMatch(/<tr(?=[^>]*data-expansion-key="Alice")[^>]*--_table-open-row-divider-width:\s*0px/);
     expect(html).not.toMatch(/<tr(?=[^>]*data-expansion-key="Bob")[^>]*--_table-open-row-divider-width:/);
+  });
+
+  it('applies the infinite viewport only to a data table with an admitted row model', async () => {
+    const loading = useTableInfiniteScroll({hasMore: true, isLoading: false, onLoadMore: async () => {}});
+    const html = await ssr(h(Table, {data: rows, columns, plugins: {loading}}));
+    expect(html).toMatch(/<div[^>]*class="[^"]*astryx-table-scroll-wrapper[^"]*astryx-table__infinite-viewport/);
+    expect(html).toContain('astryx-table__infinite-command');
+    const plain = await ssr(h(Table, {data: rows, columns}));
+    expect(plain).not.toContain('astryx-table__infinite-viewport');
+  });
+
+  it('pins both outer columns and applies the resize indicator only during the active drag', async () => {
+    const updates: Record<string, number>[] = [];
+    const resize = useTableColumnResize({
+      columns, columnWidths: {name: 120, role: 120},
+      onColumnResizeEnd: widths => updates.push(widths),
+    });
+    const sticky = useTableStickyColumns({startKeys: ['name'], endKeys: ['role']});
+    const wrapper = mount(Table, {props: {data: rows, columns, plugins: {resize, sticky}}});
+    try {
+      expect(wrapper.findAll('th[data-astryx-table-pinned]')).toHaveLength(2);
+      expect(wrapper.findAll('td[data-astryx-table-pinned]')).toHaveLength(4);
+      expect(wrapper.get('th[data-astryx-sticky-edge="start"]').attributes('data-column-key')).toBe('name');
+      expect(wrapper.get('th[data-astryx-sticky-edge="end"]').attributes('data-column-key')).toBe('role');
+      const handle = wrapper.get<HTMLElement>('[data-resize-handle]');
+      const pointer = {pointerId: 1, button: 0, pointerType: 'mouse'};
+      await handle.trigger('pointerdown', {...pointer, clientX: 80});
+      expect(handle.element.style.getPropertyValue('--indicator-width')).toBe('2px');
+      expect(handle.element.style.getPropertyValue('--indicator-color')).toBe('var(--color-accent)');
+      window.dispatchEvent(new PointerEvent('pointerup', {...pointer, clientX: 100}));
+      await nextTick();
+      expect(handle.element.style.getPropertyValue('--indicator-width')).toBe('');
+      expect(handle.element.style.getPropertyValue('--indicator-color')).toBe('');
+      expect(updates).toEqual([{name: 140}]);
+    } finally {
+      wrapper.unmount();
+    }
   });
 });

@@ -65,7 +65,7 @@
 | `Indicator` 接入 | **复用（无偏差）** | 官方 `useIndicator('checkbox')` → Vue 版同款（默认解析到 `Indicator/CheckboxIndicator.vue`）。DOM/`data-*`/样式/hover 染色逐项一致（parity:dom 19/19）；`defineTheme({indicators})` 的替换能力随 Indicator 注册表接线，主题引擎补齐 `indicators` 字段后自动生效（见 Indicator parity 文档）。 |
 | `indicatorScope` hover 通道 | Vue 映射（客户端补标记） | 官方宿主把 StyleX marker 类打在行上；Vue 版 marker 是私有 data 属性 `data-astryx-indicator-scope`，写进 SSR 会让 16 条 enabled fixtures 全部报「多一个属性」❌（已实测），因此挂载后客户端补标记：SSR DOM 与官方一致，hover 染色仍由 indicator 的 CSS 驱动。 |
 | 触摸按压/命中带 | 共享控制器和盒保持已接线 | fine 鼠标与笔、触摸都绘制到最近拥有控件盒的表面。盒保持使用选择锁、长按认领、浏览器点击等待与防重。 |
-| `disabledMessage` 的 Tooltip | ✅ 已接线（2026-11-25） | 复用 `components/Tooltip`：SSR/水合首帧由 VisuallyHidden 承载原因 id（官方 `isHydrating` 分支），水合后由 Tooltip 内容 span 承载；hover/focus 挂整行（`focusTrigger='always'`）。单测覆盖打开态与 describedby；fixtures 未覆盖交互分支。 |
+| `disabledMessage` 的 Tooltip | 0.7.23 | `input` 在 SSR 时引用隐藏的禁用原因。首次展示后，同一 ID 由浮层内容节点接替。整行接收悬停和焦点事件，定位到复选框。单测覆盖首帧和打开态。 |
 | 字段图标 | 接入 FieldLabel | 由共享组件解析并渲染。 |
 | `onChange` 双通道 | Vue 机制 | `emit('change', checked, e)` 会调用 vnode props 的 `onChange`（官方同名 prop），因此不再单独调用 `props.onChange`（否则触发两次）。 |
 

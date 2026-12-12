@@ -42,12 +42,9 @@
 
 ## 已登记偏差 / 缺口（GAP 编号见 docs/09）
 
-1. **listbox id 形状**：官方 BaseTypeahead 在 Typeahead 内部时的 `useId()` 落在另一个
-   React tree id（`_R_2ddH1_`），L2 的悬空 `aria-controls` 逐字符比较要求同形；Vue 版
-   按 base=0 映射为该字面值（其他实例带 root 前缀保持唯一）。见 parity 文档。
-2. **Token**：官方 Token 组件未移植；Vue 版按官方 SSR DOM 内联最小 token
-   （`astryx-token` + `data-color/data-size` + 隐藏 label span）。清除按钮用 `../Button`
-   （官方内嵌 Tooltip 的悬空描述 id 无法对齐 → 含 value 的 fixtures 不进 L2）。
+1. **列表 ID**。0.7.23 为每个实例分配独立且可水合的 ID，打开列表时 `aria-controls`
+   指向对应列表。使用 `menu.id` 自定义时，同一文档中的值应当唯一。
+2. **Token**。选中值通过内联的 `astryx-token` 结构显示，隐藏标签与按钮的 `aria-labelledby` 关联。
 3. **菜单**：支持 listbox 渲染回调及具名 dialog。Dialog 负责接管和归还焦点；
    渐进列表高度随锚点位置受限。官方 v0.7.17 未提供独立 BottomSheet 变体。
 4. **`SearchContext.update` 渐进结果**：每次上报是该查询的完整列表；后续列表须保留已显示的行再追加。过时的更新被忽略，违反追加约定的列表仍显示并发出警告。

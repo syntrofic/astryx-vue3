@@ -40,24 +40,25 @@
 <!-- 动作卡片（无 href） -->
 <div class="astryx-card … astryx-clickable-card astryx-clickable-card--bordered"
      data-variant="default" data-elevation="none" data-astryx-pressable>
-  <button type="button" aria-label="Open card" class="astryx-clickable-card__sr-only"></button>
+  <button data-astryx-focus-owner type="button" aria-label="Open card" class="astryx-clickable-card__sr-only"></button>
   <slot />
 </div>
 
 <!-- 导航卡片（有 href） -->
 <div class="astryx-card … astryx-clickable-card …" data-variant="default"
      data-elevation="none" data-astryx-pressable>
-  <a aria-label="Open settings" tabindex="0" class="astryx-clickable-card__sr-only" href="/settings"></a>
+  <a data-astryx-focus-owner aria-label="Open settings" tabindex="0" class="astryx-clickable-card__sr-only" href="/settings"></a>
   <slot />
 </div>
 
 <!-- 禁用链接卡片：无目的地，role=link + aria-disabled + 保留 tab 停点 -->
 <div class="astryx-card … astryx-clickable-card … astryx-clickable-card--disabled" …>
-  <a role="link" aria-label="Unavailable link" aria-disabled="true" tabindex="0" class="…sr-only…"></a>
+  <a data-astryx-focus-owner role="link" aria-label="Unavailable link" aria-disabled="true" tabindex="0" class="…sr-only…"></a>
   <slot />
 </div>
 ```
 
+- 0.7.23 使用 `data-astryx-focus-owner` 标记卡片内接收键盘焦点的原生按钮或链接。
 - 卡片表面是普通 `<div>`，**没有** role / tabIndex；可访问角色、名称、焦点环由视觉隐藏的
   原生控件承担（官方设计：屏幕阅读器有真实可交互元素，视觉覆盖层覆盖整卡）；
 - 根元素同时带 Card 的 `astryx-card` + 本组件的 `astryx-clickable-card`（主题两个面都可命中）；

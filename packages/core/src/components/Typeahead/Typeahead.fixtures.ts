@@ -6,8 +6,7 @@
  *   required / labelHidden / width 分支。
  *
  * 有意排除（docs/parity/Typeahead.md）：
- * - `value`：选中值会渲染 Token + 清除 Button（官方内嵌 Button + Tooltip，
- *   SSR 输出悬空 tooltip id），无法在 Vue 侧无损对齐；单测覆盖；
+ * - `value` 选中值的显示与清除由交互单测覆盖；
  * - `renderItem` / `startIcon`：函数/内容型不可 JSON 序列化。
  */
 

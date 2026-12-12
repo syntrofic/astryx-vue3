@@ -9,12 +9,11 @@
  *   numberOfMonths / weekStartsOn / 自定义 placeholder/timePlaceholder/timeLabel。
  *
  * 有意排除（见 docs/parity/DateTimeInput.md「L2 未覆盖」）：
- * - `hasClear`：官方清除按钮内嵌 Button + Tooltip，SSR 输出悬空 tooltip id，
- *   Vue 侧无法无损对齐；清除行为由单测覆盖；
+ * - `hasClear` 的清除行为由单测覆盖；
  * - `presentation='native'` / `'bottom-sheet'`：原生 OS picker 与触摸底部弹层
  *   TEMP-PENDING（Vue 版回退桌面 typed surface，DOM 必然不同）；
  * - `dateConstraints` / `onEntryErrorChange`：函数不可 JSON 序列化；
- * - `disabledMessage`：Tooltip 悬空 id；
+ * - `disabledMessage` 通过提示描述关联禁用原因；
  * - `aria-label` / `aria-labelledby` 调用方覆盖：id 连线由单测覆盖。
  */
 

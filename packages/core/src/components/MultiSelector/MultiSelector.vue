@@ -336,7 +336,7 @@ const pressable = usePressFeedback();
 const announce = useAnnounce();
 const announceSearch = useAnnounceAt(() => listboxEl.value ?? triggerEl.value, {hasReplace: true});
 
-// ---- ids（React 同形；悬空 aria-controls 需逐字符一致） ---------------------
+// ---- 同一实例的一组 ID，菜单挂载前后共用同一 aria-controls ----
 const base = useId();
 const root = /^v-(\d+)$/.exec(base)?.[1] ?? base.replace(/^v-/, '');
 const make = (suffix: string) => `_R_${root}${suffix}_`;

@@ -8,8 +8,7 @@
  *
  * 限制（与 fixtures schema 有关，不是实现偏差）：
  * - `onClick` / `as` 是函数/组件，无法 JSON 序列化 → 按钮分支与自定义链接组件在单测覆盖；
- *   （自定义 tooltip 字符串已纳入 fixture：`aria-describedby` 的悬空生成 id 由
- *   normalize.mjs 按出现顺序归一化为 `#ref-N`；tooltip 显隐属客户端行为，仍由单测覆盖）；
+ *   （自定义提示纳入 fixture，aria-describedby 指向隐藏文本，客户端显隐由单测覆盖）；
  * - `status` 是 ReactNode prop：parity harness 只把 fixtures.slots 传给 React 侧的
  *   default children（不支持具名插槽/节点 prop），因此状态点组合无法进入 L2，
  *   改在 Avatar.test.ts / AvatarStatusDot.test.ts 覆盖；真实可访问名合成
@@ -51,8 +50,7 @@ export const fixtures = [
 
   // ---- tooltip 分支 ----
   {name: 'tooltip-false', props: {name: 'A', tooltip: false}},
-  // 自定义 tooltip 字符串：根元素 aria-describedby 指向关闭态未渲染的 tooltip 层
-  // （悬空生成 id），normalize.mjs 按出现顺序归一化为 #ref-N 后两侧可比。
+  // 自定义提示作为补充描述，首次显示前由触发器之后的隐藏文本承载。
   {name: 'tooltip-string', props: {name: 'A', tooltip: 'User profile'}},
 
   // ---- 元素切换：链接 ----

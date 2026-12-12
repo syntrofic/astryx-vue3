@@ -66,9 +66,8 @@
 
 1. `<p>` → 官方已改成 `<div>`；Vue 同 `<div>`。
 2. Vue 保留具名插槽及默认插槽，与对应的 VNode props 一起支持。
-3. 关闭/展开按钮的 tooltip 由 Button 的 `tooltip` prop 承接（Button 侧已接线：SSR 输出悬空
-   `aria-describedby` + 惰性 `<template>` 哨兵，客户端 hover/focus 渲染提示表面）；见
-   `docs/parity/Button.md` 的「tooltip 的 SSR 注入」与 `docs/parity/Banner.md`。
+3. 0.7.23 中关闭按钮的可访问名称通常包含提示文字，例如 `Dismiss Update`。
+   关闭、展开和收起按钮保留悬停与聚焦提示，避免通过 `aria-describedby` 重复读出这些文字。
 4. 内部类 `astryx-banner__*`（官方只有哈希类）。
 5. 官方标题与描述之间有一个空格文本节点（供主题单行布局使用）；Vue 模板以条件文本节点复刻，
    归一化后不影响 parity。

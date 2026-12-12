@@ -4,7 +4,7 @@
  * @output parity:dom 输入
  * @position IconButton 是 Button 的薄包装（isIconOnly 固定 true），fixtures 覆盖
  *   variant / size / loading / disabled / href 与 icon 内容，以及 tooltip 的 SSR
- *   注入分支（继承 Button：悬空 aria-describedby + 惰性 template 哨兵）。icon 用
+ *   注入分支（继承 Button 的隐藏描述、名称去重与 template 标记）。icon 用
  *   字符串以保持 JSON 可序列化（harness 两侧都渲染成文本节点）。
  */
 

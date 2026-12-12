@@ -1,6 +1,6 @@
 # Tooltip 一致性报告
 
-- 官方来源：`src/Tooltip/Tooltip.tsx`（407 行）+ `useTooltip.tsx`（1062 行，核心子集）
+- 官方来源为 `@astryxdesign/core@0.7.23` 的 `src/Tooltip/Tooltip.tsx`、`useTooltip.tsx` 和 `tooltipPresentInterest.ts`。
 - Vue 实现：`packages/core/src/components/Tooltip/`
 - 结论：DOM ✅ / 样式 ✅ / 行为 ⚠️（延迟、ARIA 和关闭栈已接入；触摸及按住时序待浏览器复核）
 - 覆盖：fixtures 7 条（文本/元素触发器、四种方位、hover 指示、延迟）
@@ -15,35 +15,35 @@ importedStyleModules 里，写进 SFC 会被 L3 判为多余属性；与官方�
 
 ## parity:dom
 
-`fixtures 7 / ❌ 0`：
-- 纯文本触发器输出 `<span tabindex=0 aria-describedby=_R_N_>` + 惰性 `<template>`；
-- 元素触发器输出 `display:contents` 包裹 + 首子元素（describedby 在客户端写入，
-  SSR 与官方一致不出现）；
-- layer 的 `role="tooltip"` / `popover="manual"` / `astryx-tooltip` 稳定类在
-  打开态由单元测试覆盖。
+7 个 SSR 用例均通过。纯文本触发器的 `span` 带 `tabindex="0"` 和 `aria-describedby`。
+元素触发器用 `display: contents` 包裹，挂载后给首个元素写入描述 ID。
+外部锚点模式同样在挂载后接线，卸载时恢复原有引用。
 
-## 悬空 aria 引用与 id 归一化
+## 0.7.23 的描述节点与浮层
 
-官方 id = `useId()`（React `_R_N_`），Vue `useId()` = `v-N`。关闭态层只渲染 marker，
-`aria-describedby` 指向不存在的 id，L2 的「按文档顺序归一化 id」不生效。Vue 版用
-`useLayerId()` 把 `v-N` 映射成 `_R_N_`，使悬空引用归一化后一致；id 不透明，
-不影响运行时与可访问性。
+1. 首次显示前，普通文本提示在触发器后渲染带 `hidden` 和 `data-astryx-tooltip-description` 的 `span`，
+   以及 Layer 的 `<template>`。触发器通过 `aria-describedby` 引用隐藏文本。
+   若内容包含组件，为避免无效 HTML 影响水合，描述节点在 SSR 时留空，客户端挂载后填入内容。
+2. 首次显示时，隐藏副本被移除。`role="tooltip"` 浮层的首个内容元素接替同一个描述 ID。
+   默认描述 ID 为浮层 ID 加 `-description`。`aria-controls` 需要控制浮层时使用外层 ID。
+3. 关闭后，`keepsMountAfterShow` 保留浮层及内容。浏览器通过 Popover API 或 `display` 控制可见性。
+   每个阶段都只有一个节点拥有该描述 ID。
 
-## 调用方接线：Button / IconButton / Banner（w9-button-tooltip）
+对于元素或外部锚点，普通文本与触发器的 `aria-label` 或可见文本相同时不追加描述。
+有 `aria-labelledby` 时保留提示描述。已有描述 ID 按原顺序去重，新 ID 排在末尾。
+表头和文本截断提示只展示已可读取的内容，不追加描述。
 
-官方 `useTooltip` 是 hook：调用方自己把 `aria-describedby={describedBy}` 写到触发器上，
-再把 `renderTooltip()` 的返回值渲染成兄弟节点。本仓库的 sibling 模式与之同构：
-`<Tooltip :id="tipId" :anchor="triggerEl" :content="…" />`（无默认插槽 → 只渲染层），
-`aria-describedby` 由调用方在 SSR 就写入，id 由调用方的 `useLayerId()` 提供并透传为
-Layer 的 `id`（`TooltipProps.id` → `Layer` 的 `id`，运行时同源，悬停后
-`document.getElementById(describedBy)` 能找到 `role="tooltip"` 表面）。
+## 调用方接线
+
+使用 `useTooltip` 的组件将 `describedBy` 写给触发器，并把 `renderTooltip()` 的结果作为兄弟节点。
+下表保留各组件此前的验收记录。
 
 | 调用方 | 形态 | 结果 |
 | --- | --- | --- |
-| `Button` / `IconButton` | `tooltip` prop：SSR 输出悬空 `aria-describedby` + 惰性 `<template>`，客户端 hover/focus 渲染真实表面 | ✅（`parity:dom Button` 37/37、`IconButton` 11/11） |
+| `Button` / `IconButton` | 提示补充名称时引用隐藏描述，首次显示后引用浮层内容。同名时不追加描述。 | ✅（`parity:dom Button` 37/37、`IconButton` 11/11） |
 | `Banner` | 内置关闭/折叠 Button 的 tooltip（含 `isTooltipName` 相等分支） | ✅（`parity:dom Banner` 28/28） |
 | `InfoTip` | 命令式 show/hide + `aria-expanded` | ✅（既有 4/4） |
-| TextInput/NumberInput/TimeInput 的 ClearButton | `tooltip="Clear"` 传给 Button | ✅（均含 `clear-with-value` fixture） |
+| TextInput/NumberInput/TimeInput 的 ClearButton | `InputClearButton` 在可访问名称已包含本地化清除提示时省略额外描述 | ✅（均含 `clear-with-value` fixture） |
 | FileInput 的 ClearButton | 同上（`tooltip="Clear"`） | ✅ 行为一致；不进 fixtures（`File` 不可 JSON 序列化），由单测覆盖 |
 
 ## 运行时
@@ -56,7 +56,7 @@ Layer 的 `id`（`TooltipProps.id` → `Layer` 的 `id`，运行时同源，悬�
 启用状态下更换 ref 保留现有提示。组合和独立 ref 均可通过返回的清理函数解绑。
 `onShow` 在 Layer 呈现时报告，`onHide` 在关闭时报告；受控的命令式请求仍通过回调交由调用方处理。
 
-晚挂载 Tooltip 会读取一次 `TooltipPresentInterestContext`。首次 hover 使用正常延迟，焦点须仍在触发器内，tap 使用完成的点击及共享触摸规则。表头截断使用内部 `UndescribedTooltip`，保留独立的层 id，避免给表头追加重复描述。未执行本轮验收。
+晚挂载的 Tooltip 读取一次 `TooltipPresentInterestContext`。首次 hover 使用正常延迟，焦点须仍在触发器内，tap 使用完成的点击及共享触摸规则。
 
 ## 锚点解析（w12-bugfix / G28 同类，2026-11-25）
 
@@ -74,20 +74,15 @@ Layer 的 `id`（`TooltipProps.id` → `Layer` 的 `id`，运行时同源，悬�
 - **`anchor?: HTMLElement | null` 保留**：官方 `anchorRef` 的元素形态（Vue 消费方
   常持有元素而非 RefObject），与 `anchorRef` 并存、读取同一外部锚点入口，
   `anchor` 优先。
-- **`id` 保留（Vue 适配）**：官方层 id 留在内部；Vue 版父组件（InfoTip /
-  disabled·status Tooltip / UndescribedTooltip）需管理 `aria-describedby` 引用，
-  故暴露层容器 id 覆盖，已在 prop 注释标明无官方同义 prop。
-## keepsMounted 常驻层修正（2026-11-28，exact port）
+- Vue 的 `id` prop 允许父组件指定描述节点 ID。浮层容器仍使用独立 ID。
+  `CheckboxInput` 的禁用原因和 `Slider` 的数值提示均由父组件管理描述关联。
 
-官方 `useLayer.tsx:1368`：`lazyMount` 默认 **false**，`useTooltip` 不传该选项——
-tooltip 层从挂载起就渲染进 DOM，关闭态由 Popover API 的 `display:none` 承担。
-常驻是 aria 契约的一部分：触发器的 `aria-describedby` 在挂载时即指向层 id
-（官方 `Tooltip.tsx` 的 layout effect 无条件写入），Chromium 只对解析到真实元素的
-idref 暴露 describedby；层随关闭卸载时引用悬空，AX 树里整个属性消失。
+## 验证范围
 
-Vue 版此前关闭即卸载层。现 `useTooltip.ts` 传 `keepsMounted: true`：关闭后元素
-仍在 DOM（`display:none` / popover 关闭态），`aria-describedby` 全程可解析。
-消费方测试同步改为「存在但隐藏」断言：jsdom 无 Popover API，可见性 ↔
-`style.display !== 'none'`（有 API 的引擎 ↔ `:popover-open`），涉及
-InfoTip / Button / Avatar / Slider / DateInput 共 12 例断言（2026-11-28 全绿：
-五组件 + Tooltip 合计 275/275）。
+`Tooltip.test.ts` 覆盖 SSR、描述 ID 交接、同名去重、调用方已有引用和隐藏后的目标。
+`scripts/parity/popover-scenarios.mjs` 中的 `tooltip.stable-description` 与
+`tooltip.hover-and-focus-intent` 在 Chromium、Firefox、WebKit 桌面及 Chromium、
+WebKit 移动端模拟环境均通过。移动端模拟场景不代表真机触摸或读屏器验证。
+
+历史记录保留 2026-11-28 的五组件与 Tooltip 联合测试结果 275/275，其中 12 例涉及当时的浮层挂载策略。
+0.7.23 采用上面的首次显示时挂载规则。

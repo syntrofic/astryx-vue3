@@ -52,7 +52,7 @@ Field 组合的单行文本输入：label/description/status 外壳 + 可视控�
 
 ## 已登记偏差（详见 parity 文档）
 
-- `statusVariant='tooltip'`：已接线（w16）——状态图标改为可聚焦 `<button>` + `Tooltip` sibling 浮层（hover/焦点/触摸 tap 打开），`aria-describedby` 指向浮层；
+- `statusVariant="tooltip"` 使用可聚焦的状态按钮。0.7.23 的 `aria-describedby` 先指向隐藏状态消息，首次展示后指向浮层内容。清除按钮的名称中若已包含本地化提示，就不再追加描述。
 - `disabledMessage`：已接线（w16）——`Tooltip` sibling 锚定输入容器，禁用时 hover/焦点显示文案；
 - i18n 已接线（`TextInput.generated` 英文回退）：清除按钮 `t('@astryx.textInput.clearLabel', {label})`、error 隐藏文案 `t('@astryx.field.errorFallback')`；无 Provider 时英文；
 - 「点击 wrapper 聚焦」用简化的嵌套交互判定（官方 `useClickableContainer` 协议）。

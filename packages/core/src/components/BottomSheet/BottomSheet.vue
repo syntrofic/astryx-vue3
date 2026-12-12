@@ -924,7 +924,7 @@ useModalOutlet(
   .astryx-bottom-sheet__positioner--stack-motion {
     transform-origin: 50% 0;
     transition-property: transform;
-    transition-duration: var(--duration-medium);
+    transition-duration: calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0));
     transition-timing-function: var(--ease-standard);
   }
 

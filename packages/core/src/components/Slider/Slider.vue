@@ -149,8 +149,7 @@
  *   可选隐藏 input → `.astryx-slider-control[data-orientation][data-disabled]`
  *   （范围模式 role="group" + aria-labelledby）→ travel box → 轨道/填充/刻度/
  *   每个 thumb（+ 值 tooltip 锚点 span + 惰性 `<template>` 哨兵）。
- * - 值 tooltip 是官方 useTooltip + Layer 的惰性层：关闭态只输出 `<template>`，
- *   thumb 的 `aria-describedby` 指向该层的（悬空）id。
+ * - thumb 的 `aria-describedby` 从 SSR 起引用隐藏值描述，首次显示后引用浮层内容。
  * - 值 tooltip 状态机（hover delay 0 / 离开 100ms 桥接 / focus 显示与移出关闭 /
  *   拖拽强制显示 / 释放延迟隐藏 / 外部按下与 Escape 关闭）落在 Slider 内，
  *   用受控 `Tooltip :is-open` 驱动；原因见「值 tooltip 状态机」小节。

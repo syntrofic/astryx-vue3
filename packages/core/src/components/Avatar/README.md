@@ -57,7 +57,7 @@
 - 根元素：稳定类 `astryx-avatar` + `data-size` + `data-shape`（默认值也输出）。
 - 有可访问名 → `role="img"` + `aria-label`；否则 `role="presentation"` + `aria-hidden="true"`。
 - 有名称 tooltip 时静态根 `tabindex="0"`；组内由 `AvatarGroup` 统一 roving tabindex。
-- 官方 `useTooltip` 在 SSR 输出 `<template>` 哨兵；Vue 版同样输出（L2 契约）。
+- 0.7.23 通过 `useTooltip` 渲染提示。自定义非空字符串在已有 `aria-describedby` 后追加描述 ID，先引用隐藏文本，首次展示后引用浮层内容。默认名称提示不重复描述头像。
 - 首字母、字号、状态点位置、头像尺寸都是官方的「类规则 + 内联变量」形态（ADR-4）。
 
 ## 行为
@@ -96,5 +96,5 @@ import {Avatar, AvatarStatusDot} from '@syntrofic/core/Avatar';
 
 ## 偏差（详见 parity 报告）
 
-1. **键盘焦点环**：官方来自共享 `focusOutlineProps`，但当前 Avatar 的 css-spec 未收录 `utils.json` 导入（提取器在 Avatar↔AvatarGroup 环形依赖处停止记录），CSS 里写 `outline-*` 会被 L3 记为多余属性；Vue 版改为客户端内联等值 outline（`:focus-visible` 时写入、失焦清除）。
+1. **键盘焦点环**。根元素复用 `astryx-focus-outline--focus-visible` 焦点样式。
 2. **`AvatarStatusDot` 挂载**：官方无静态子组件属性；Vue 版按契约额外提供 `Avatar.StatusDot`（不改变具名导出）。

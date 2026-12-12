@@ -71,9 +71,9 @@ const price = ref<[number, number]>([20, 80]);
 - **焦点环**：`:focus-visible` 只画在键盘触发的焦点上（document 级输入模态追踪），
   禁用的 thumb 仍保留 Tab 停靠点与焦点环（`aria-disabled`，不触发值变更）。
 - **指针**：鼠标点按轨道立即设值，命中刻度时使用刻度值。thumb 拖动及触摸/笔轨道点按由官方控制器处理，手指松开后沿释放曲线落定。
-- **值 tooltip**：默认 `valueDisplay="tooltip"`，每个 thumb 有一个值锚点 `span` +
-  惰性 `<template>` 哨兵（官方 useTooltip + Layer）；tooltip 内容使用官方反色表面 DOM。
-  有 `disabledMessage` 时值 tooltip 让位给禁用原因 tooltip。
+- **值提示**。0.7.23 默认 `valueDisplay="tooltip"`。每个滑块通过 `aria-describedby`
+  引用自己的值描述。首次显示前为隐藏文本，显示后由浮层内的内容接替同一 ID。
+  范围滑块的两个提示各自定位。有 `disabledMessage` 时优先展示禁用原因。
   **显隐状态机**（官方 `SliderValueTooltip`：`delay: 0` / `hideDelay: 0` /
   `focusTrigger: 'always'` + 拖拽期间受控 `isOpen`）：
   - hover 立即显示，离开后 100ms hover 桥接再隐藏（WCAG 1.4.13）；

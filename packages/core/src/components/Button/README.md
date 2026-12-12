@@ -102,7 +102,7 @@ button.value?.blur();  // 失焦
 
 | 位置 | 原因 | 影响 |
 | --- | --- | --- |
-| tooltip 的客户端交互细节 | 复用 Tooltip 的简化实现（见 `docs/parity/Tooltip.md`：触摸 tap、按住 pin/播报、焦点门控为裁剪版） | 提示的 hover/focus 延迟、Escape/外部关闭与官方一致；触摸手势细节简化 |
+| tooltip 的客户端交互 | 共享 `useTooltip` 处理悬停、焦点、触摸、保持显示和关闭 | 移动端手势和读屏器播报仍需真机复核 |
 | 插槽形式的 `icon`/`endContent` 与 `tooltip` 同名判定 | 官方 `addsNoName` 可静态识别 `<Icon label=…>`；Vue 插槽内容无法静态判定，按「会加名字」处理 | 仅「tooltip 与可访问名完全相等」这一分支：非 icon-only 且用插槽传装饰性 Icon 时，Vue 会多输出一个 `aria-describedby`（prop 形态的 Icon VNode 已正确识别） |
 | `width` 动态样式 | ADR-4（官方 StyleX 动态类 + 内联变量） | parity:css 对 `width` 记 ⚠️（已批准模式）；DOM 与官方等价 |
 | `useTransition`（`clickAction`） | Vue 无 React transition | 以 `isPending` ref + `await` 展开；pending 语义等价（含去重 ref guard） |
@@ -113,31 +113,28 @@ button.value?.blur();  // 失焦
 - 按压组的已登记成员由共享跟踪器绘制。在菜单触发器及层边界处重置跟踪上下文。
 - 图标读取按钮提供的默认尺寸，加载播报使用当前语言。
 
-## tooltip 的 SSR 注入形态（与官方逐字符一致）
+## tooltip 的 SSR 注入
 
-官方 `Button.tsx:1235` 是 `{tooltip ? tooltipHook.renderTooltip(tooltip) : null}`，`useTooltip`
-走 context 层；SSR 里层只输出惰性哨兵，所以服务端标记是「按钮 + 悬空
-`aria-describedby` + `<template>`」：
+在 0.7.23 中，`tooltip="保存更改"` 会为名为“保存”的按钮补充描述。首次显示前的结构可简化为
 
 ```html
-<button … aria-describedby="_R_0_">…</button><template></template>
+<button aria-describedby="shortcut save-description">保存</button>
+<span id="save-description" hidden data-astryx-tooltip-description>保存更改</span>
+<template></template>
 ```
 
-Vue 版按同一形状接线：
+本例中 `shortcut` 是调用方已有的描述 ID。首次展示后，浮层内的内容节点接替
+`save-description`。浮层容器有独立 ID，关闭提示后仍保留描述内容。
 
-- `useTooltip` 直接绑定按钮元素并提供提示层 ID，按钮自行组合 `aria-describedby`。服务端只输出占位标记，客户端挂载后提示层常驻，悬停或聚焦时可见。
-- `tooltip` 与可访问名（`isIconOnly` 时 = `label`；否则按 `aria-labelledby` / `aria-label` /
-  icon·endContent 是否自带文本推导）**完全相同**时，按官方 `isTooltipName` 不输出
-  `aria-describedby`，但哨兵仍然渲染；
-- 调用方的 `aria-describedby` 会被组合成 `"<caller> <layer id>"`（官方顺序）；
-- `tooltip=''` 镜像官方行为：`tooltip != null` 但 `{tooltip ? …}` 为假 → 只输出悬空
-  `aria-describedby`、不渲染哨兵。
+提示与可访问名称相同时只保留调用方自己的描述。清除按钮和 Banner 的关闭按钮还会检查
+名称是否已经包含提示文字。截断标签的键盘提示不会重复播报按钮名称。
+不需要提示时请省略 `tooltip`。空字符串沿用上游的空值分支，可能留下没有目标的描述引用。
 
 `ButtonRoot.ts` 是内部「根形态开关」：没有 tooltip 时返回单根 vnode（保住单根契约，
 IconButton/ToggleButton/各 ClearButton 等包装组件不受影响），有 tooltip 时返回
 `[元素, 层]` 的 Fragment（与官方 React Fragment 同构）。本次挂载一旦渲染过 tooltip 层
 就**保持 Fragment 形态**（`stableRootShape`）：官方永远返回 Fragment，tooltip 增删只
-增删兄弟哨兵、按钮 DOM 与焦点不重建；只有「挂载时无 tooltip、之后首次添加」会切换一次
+增删兄弟节点，按钮 DOM 与焦点不重建。只有「挂载时无 tooltip、之后首次添加」会切换一次
 根形态（官方为同形 Fragment，无此代价）。
 
 ## 示例

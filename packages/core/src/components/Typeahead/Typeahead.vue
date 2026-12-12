@@ -226,21 +226,15 @@ const GroupSurface = defineComponent({
 
 // ---- ids（React 同形；Typeahead 的 id 顺序：input/inputLabel/fieldLabel/
 //          tokenValue/description/statusMessage；listbox id 来自子组件）
-const base = useId();
-const root = /^v-(\d+)$/.exec(base)?.[1] ?? base.replace(/^v-/, '');
-const make = (suffix: string) => `_R_${root}${suffix}_`;
+const generatedInputId = useId();
 const ids = {
-  get inputId() { return (attrs.id as string | undefined) ?? make(''); },
-  inputLabelId: make('H1'),
-  fieldLabelId: make('H2'),
-  tokenValueId: make('H3'),
-  descriptionId: make('H4'),
-  statusMessageId: make('H5'),
-  disabledMessageId: make('H6'),
-  // BaseTypeahead 的 useId 在官方 SSR 里落在另一个 React tree id（`_R_2dd_`）；
-  // 为让关闭态悬空 aria-controls 与官方逐字符一致，这里映射成同形值。
-  // TEMP-PENDING：见 docs/parity/Typeahead.md（多实例仍唯一：root 非 0 时带 root）。
-  listboxId: root === '0' ? '_R_2ddH1_' : `_R_${root}2ddH1_`,
+  get inputId() { return (attrs.id as string | undefined) ?? generatedInputId; },
+  inputLabelId: useId(),
+  fieldLabelId: useId(),
+  tokenValueId: useId(),
+  descriptionId: useId(),
+  statusMessageId: useId(),
+  disabledMessageId: useId(),
 };
 
 const resolvedOptionality = useResolvedOptionality({
@@ -260,9 +254,7 @@ const showToken = computed(() => hasValue.value && !isEditing.value);
 const valueLabel = computed(() => typeof props.value === 'string' ? props.value : props.value?.label ?? '');
 const wrapperEl = ref<HTMLElement | null>(null);
 const tokenButtonEl = ref<HTMLButtonElement | null>(null);
-const resolvedMenu = computed(() => props.menu == null
-  ? {id: ids.listboxId, role: 'listbox' as const}
-  : {...props.menu, id: props.menu.id ?? ids.listboxId});
+const resolvedMenu = computed(() => props.menu ?? {role: 'listbox' as const});
 function getInputReturnTarget(): HTMLElement | null {
   return showToken.value ? tokenButtonEl.value : baseRef.value?.el ?? null;
 }

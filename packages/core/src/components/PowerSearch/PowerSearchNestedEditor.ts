@@ -140,7 +140,7 @@ export const PowerSearchNestedEditor = defineComponent({
       return h(HStack, {
         gap: 2,
         vAlign: 'center',
-        class: 'astryx-power-search__nested-row',
+        class: 'astryx-power-search__edit-row astryx-power-search__nested-row',
       }, {
         default: () => [
           h('div', {class: 'astryx-power-search__nested-field'}, [

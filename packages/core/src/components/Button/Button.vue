@@ -68,7 +68,7 @@
  *   自定义链接组件；稳定类名 `.astryx-button` + data-variant / data-size /
  *   data-elevation；hover/press overlay、`data-astryx-press` 按压层、
  *   focus ring、loading spinner、`role=status` 播报区；`tooltip` 的
- *   `aria-describedby`（悬空层 id）+ 惰性 `<template>` 哨兵。
+ *   `aria-describedby` 在首次展示前引用隐藏文本，展示后引用浮层内容。
  * @position Button 家族核心实现；IconButton / ToggleButton / Banner 内置控件等均包装它。
  *
  * 行为逐条对齐官方：

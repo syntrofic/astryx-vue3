@@ -2,12 +2,14 @@
 
 import {onBeforeUnmount, shallowRef, watch, watchPostEffect, nextTick, type Ref} from 'vue';
 import {VelocityTracker} from '../../composables/gestures/VelocityTracker';
-import {isCoarsePointer} from '../../composables/mediaQuery';
+import {isCoarsePointer, matchesMediaQuery} from '../../composables/mediaQuery';
 import {layoutViewportHeight} from '../../composables/layoutViewport';
 import {parentAcrossShadow} from '../../composables/flatTree';
 import {isElement, isHTMLElement, isNode} from '../../composables/nodeType';
 import {createMotionEngine, SETTLE_THRESHOLD, type Animator} from '../../motion/animator';
 import {resolveMoveTiming} from '../../motion/resolveMotion';
+import {themeReducesMotion} from '../../motion/themeReducesMotion';
+import {supportsWebAnimations} from '../../motion/waapi';
 import {resolveSnapPoint} from '../../motion/resolveSnapPoint';
 import {rubberBand} from '../../motion/rubberBand';
 import {scroll} from '../../motion/uikit/scroll';
@@ -142,6 +144,11 @@ function magnetize(value: number, targets: readonly number[]): number {
   return value + (nearest - value) * (1 - ratio * ratio);
 }
 
+export function sheetReducesMotion(panel: HTMLElement): boolean {
+  return themeReducesMotion(panel) ||
+    matchesMediaQuery(panel.ownerDocument.defaultView, '(prefers-reduced-motion: reduce)');
+}
+
 export function useSheetGestures(options: GestureOptions) {
   const reserve = shallowRef(MIN_SHEET_RESERVE);
   let animator: Animator | null = null;
@@ -154,6 +161,7 @@ export function useSheetGestures(options: GestureOptions) {
   let settling = false;
   let pendingDismissal: {state: Drag; velocity: number} | null = null;
   const isSwipeExiting = shallowRef(false);
+  const isCrossFadeExit = shallowRef(false);
 
   function updateReserve(): void {
     const view = options.panel.value?.ownerDocument.defaultView;
@@ -560,10 +568,12 @@ export function useSheetGestures(options: GestureOptions) {
     });
   });
   watch(options.snapPoints, reanchor, {flush: 'post'});
-  watch(() => [options.isOpen(), options.isExiting()] as const, ([open, exiting]) => {
+  watch([options.isOpen, options.isExiting], ([open, exiting]) => {
     const panel = options.panel.value;
     if (open) {
       options.onScrimFade(null);
+      if (isCrossFadeExit.value) writeLayout(0, 0, 0, 0);
+      isCrossFadeExit.value = false;
       if (isSwipeExiting.value && panel) {
         animator?.dispose();
         animator = null;
@@ -583,9 +593,15 @@ export function useSheetGestures(options: GestureOptions) {
     isSwipeExiting.value = false;
     animator?.dispose();
     animator = null;
-    writeLayout(0, 0, 0, 0);
     if (!panel) return;
-    if (exiting && releaseMotion?.state.touch) {
+    const reduced = sheetReducesMotion(panel);
+    const touchRelease = releaseMotion?.state.touch === true;
+    isCrossFadeExit.value = exiting && reduced &&
+      (isCoarsePointer(panel.ownerDocument.defaultView) || touchRelease);
+    // The opacity exit starts where the finger left the sheet. Keep its
+    // inline transform until it goes hidden or is reopened during the fade.
+    if (!isCrossFadeExit.value || !touchRelease) writeLayout(0, 0, 0, 0);
+    if (exiting && releaseMotion?.state.touch && !reduced && supportsWebAnimations(panel)) {
       const {state, velocity} = releaseMotion;
       panel.style.transition = 'none';
       isSwipeExiting.value = true;
@@ -595,11 +611,9 @@ export function useSheetGestures(options: GestureOptions) {
       animator.set({y: -distance}, {promote: false});
       const viewportHeight = panel.ownerDocument.defaultView?.innerHeight ?? 0;
       const visibleDistance = Math.max(0, viewportHeight - panel.getBoundingClientRect().top);
-      if (animator.reducedMotion({touchRelease: true}) === 'off') {
-        options.onScrimFade(resolveMoveTiming(panel, springs.sheetDismissSwipe, {
-          from: 0, to: distance, velocity: initialVelocity, epsilon: SETTLE_THRESHOLD.y,
-        }, Math.min(distance, visibleDistance)));
-      }
+      options.onScrimFade(resolveMoveTiming(panel, springs.sheetDismissSwipe, {
+        from: 0, to: distance, velocity: initialVelocity, epsilon: SETTLE_THRESHOLD.y,
+      }, Math.min(distance, visibleDistance)));
       options.onScrimOpacity(0);
       const handle = animator.animate({y: 0}, {
         spring: springs.sheetDismissSwipe,
@@ -634,6 +648,7 @@ export function useSheetGestures(options: GestureOptions) {
 
   return {
     reserve,
+    isCrossFadeExit,
     isSwipeExiting,
     interruptSwipeExit,
     pointerDown,

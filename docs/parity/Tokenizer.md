@@ -97,9 +97,9 @@ fixtures 20 条（`parity:dom` 输入）：
    `SearchableItem.action` 对齐说明（非偏差）：类型字段保留，但固定官方 0.7.17 的
    bottom-sheet 行尚未 adopt 它；控件不渲染，条目仍按普通 checkbox 行显示，开发期按
    `tokenizer-sheet:item-action` 警告一次 “does not render yet”。Vue 版与官方一致。
-2. **L2 列表 id 特例**：官方 `BaseTypeahead` 的 `useId()` 产出列表 id `_R_39dH1_`（关闭态是
-   悬空 `aria-controls` 引用，L2 逐字符比较）；Vue 版按同值映射（与 Typeahead 已登记的特例
-   一致）。运行时多实例会复用同一 id（仅关闭态悬空引用，不影响可访问性）。
+2. **0.7.23 列表 ID**。每个 Tokenizer 通过 Vue `useId()` 分配独立的列表 ID。
+   `aria-controls` 和焦点边界检查读取同一个值。传入 `menu.id` 时保留指定值。
+   `Typeahead.ids.test.ts` 验证三个实例在 SSR、水合和逐一聚焦时各自指向正确的列表。
 3. **尾部队列宽度测量**接入共享 `observeResize`，由实际 `offsetWidth` 更新 CSS 留白。InputGroup 分支也接入共享 inline scroll viewport。
 4. **焦点重定向**覆盖 inline 删除按钮的键盘进入与触摸移除时保留键盘收起状态。自定义弹出菜单的焦点交接仍待细化。
 5. **禁用原因 tooltip**使用字段盒作为锚点，输入和 sheet trigger 通过 `aria-describedby` 关联。
@@ -137,8 +137,7 @@ fixtures 20 条（`parity:dom` 输入）：
   `useDismissSearchOnTouchDrag` 已接入列表（焦点交给 sheet panel）。
 - `renderToken` 的焦点交接（`menuFocusReturn` / `pressedOpener` / Safari click 不聚焦按钮）。
 - InputGroup 的边缘遮罩与 `revealFocusedItem` 键盘滚动。
-- `hasClear` 未进 L2：官方 `InputClearButton` 内嵌 Button + Tooltip 惰性哨兵 + 悬空
-  `aria-describedby`，Vue 无法无损对齐（同 Typeahead 的既有结论）；单测覆盖清除行为。
+- `hasClear` 的清除行为由单测覆盖。共享 `InputClearButton` 按可访问名称决定是否追加描述，见 [Field](Field.md)。
 - `startIcon` / `endContent` / `renderItem` / `renderToken` 的内容型 props：函数/VNode 不可
   JSON 序列化，未进 L2；组件实现已支持（插槽优先）。
 - token 列表节点在脚本里以 render 函数生成（`TokenList` / `TruncatedTokenList` 两个无包裹

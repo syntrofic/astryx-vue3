@@ -11,9 +11,9 @@
  * card / section 容器、4 档 elevation、`collapsible={false}` + children 的常驻内容区、
  * `role="alert"`（role 与 aria-* 移到消息元素）、字符串 endContent、className/data-testid，
  * 以及内置控件（Button tooltip）的 SSR 注入分支：
- * - `is-dismissable`：关闭按钮输出 `aria-describedby`（指向悬空 layer id）+ `<template>` 哨兵；
+ * - `is-dismissable` 的关闭按钮名称已包含提示文字，不追加描述；
  * - `collapsible-with-content`：开关按钮的 tooltip 与可访问名同为 "Expand"，只多一个哨兵；
- * - `collapsible-dismissable`：两个内置控件各带一个哨兵，关闭按钮另有 aria-describedby。
+ * - `collapsible-dismissable` 的两个内置控件各带一个标记，均不追加描述。
  *
  * tooltip 注入由 Button 统一提供（`components/Button` 的 tooltip 分支），Banner 只负责
  * 把官方文案传给内置 Button——这 3 条 fixture 是 w9-parity-ids 撤回项的回归锚点。

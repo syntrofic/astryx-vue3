@@ -63,6 +63,7 @@
 </div>
 ```
 
+- 0.7.23 在判断末项圆角时跳过 Tooltip 的隐藏描述，展示提示前后都保留最后一个控件的外侧圆角。
 - 运行时属性名 `data-astryx-input-group-item` **逐字符保留**（官方预构建 CSS 用它定位成员）；
 - 稳定类 `astryx-input-group` + `data-size` / `data-status`（官方 `themeProps('input-group', {size, status})`）；
 - 组容器上的 `aria-disabled` 只在禁用时输出，`aria-labelledby` 始终输出；

@@ -55,16 +55,14 @@
      → 改为修饰类 `.astryx-typeahead-item--disabled`（L2 会归一化内部类，不影响 DOM 比较）。
   修后：**Typeahead 11/11 ✅ + TypeaheadItem 4/4 ✅，全部 0.000%**（无尺寸差异）。
 - 已登记偏差：
-  1. **listbox id 形状（L2 对齐特例）**：官方 Typeahead 内部 BaseTypeahead 的 `useId()`
-     产出 `_R_2ddH1_`（React tree id 与独立渲染不同）；关闭态 `aria-controls` 是悬空引用，
-     L2 逐字符比较，因此 Vue 版按 base=0 映射为该字面值（`_R_2ddH1_`；其它实例
-     `_R_<root>2ddH1_` 保持唯一）。这是对「不要硬编码 React id」契约的**有意例外**，
-     原因与 ComplexSelector 的函数 children 同类：harness 的比较方式要求字面一致。
+  1. **0.7.23 列表 ID**。`BaseTypeahead` 为每个实例分别调用 Vue `useId()`。
+     SSR 的 `aria-controls` 在水合和打开菜单时保持不变，列表挂载后使用该 ID。
+     传入 `menu.id` 时保留指定值。`Typeahead.ids.test.ts` 同时渲染三个实例并逐个聚焦，
+     验证列表目标唯一、显式 ID 保留和服务端与客户端的一致性。
   2. **Token 未移植**：官方 `Token` 组件（可交互 chip）未移植；Vue 版内联其 SSR DOM
      （`data-astryx-pressable` + `astryx-token` + `data-color="default"` + `data-size`，
      隐藏 label span + 按钮 `aria-labelledby`）。样式键 `tokenOverlay` / `inputHidden`
-     等已声明。含 `value` 的 fixtures 不进 L2：官方清除按钮内嵌 Button + Tooltip，
-     SSR 输出悬空 `aria-describedby` 与惰性哨兵。
+     等已声明。含 `value` 的分支由交互单测覆盖，提示节点规则见 [Tooltip](Tooltip.md)。
   3. **菜单内容和焦点**：listbox renderer 收到列表、query、busy、empty 和 close；dialog renderer 收到 query 和 close。dialog 由共享 Layer 命名、接管焦点，关闭时归还 opener 或选中 token。选中回调内再次调用 open 可以在同一层切换角色。官方 v0.7.17 的这两个组件都没有独立 BottomSheet 表面。
   4. **渐进搜索**：忽略已关闭或已替换的请求；当前请求的批次以追加顺序更新。当批次增长时保留上方列表的高度，或把下方列表限制在剩余视口。违规排序会给开发期提示。
   5. **i18n**：固定英文 fallback（placeholder "Search…"、emptySearchText）。

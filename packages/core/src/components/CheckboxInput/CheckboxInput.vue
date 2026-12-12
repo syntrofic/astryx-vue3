@@ -641,9 +641,7 @@ const DisabledMessageTooltip = defineComponent({
     background-image: var(--_indicator-press-image, none);
   }
   /* 官方条件：indicator 自己画按压（indicatorPressScope 标记）时不画 owner 层。 */
-  .astryx-checkbox-input__box--press-overlay:has(
-      .astryx-checkbox-input__indicator--owns-press, [data-astryx-indicator-press-scope]
-    )::after {
+  .astryx-checkbox-input__box--press-overlay:has([data-astryx-indicator-press-scope])::after {
     content: none;
   }
   /* styles.indicatorRowPressOverlay::after —— 行拥有按压时只画行声明的漆。 */
@@ -690,7 +688,7 @@ const DisabledMessageTooltip = defineComponent({
     display: flex;
     flex-direction: column;
   }
-  .astryx-checkbox-input__description {
+  :where(.astryx-checkbox-input__label-wrapper) .astryx-field-label__description {
     font-family: var(--font-family-body);
     font-size: var(--text-supporting-size);
     line-height: var(--text-supporting-leading);

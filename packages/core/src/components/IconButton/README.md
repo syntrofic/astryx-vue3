@@ -40,9 +40,8 @@ IconButton 是 Button 的**薄包装**：官方实现只有一行
 `data-elevation` / `data-astryx-pressable`，`aria-label=label`（`isIconOnly` 分支）。
 不产生额外的 wrapper / class / data 属性。
 
-`tooltip` 原样交给 Button，因此 SSR 注入形态完全继承 Button：按钮后多一个惰性
-`<template>` 哨兵；`tooltip` 与可访问名（`isIconOnly` 时 = `label`）不同时，按钮带
-悬空 `aria-describedby`（详见 `docs/parity/Button.md`「tooltip 的 SSR 注入」）。
+0.7.23 的 `IconButton` 复用 `Button` 的描述规则。`tooltip` 与 `label` 相同时不追加描述。
+两者不同时，`aria-describedby` 从 SSR 起引用隐藏的提示文本，首次显示后引用浮层内容。
 
 ## 已登记偏差
 

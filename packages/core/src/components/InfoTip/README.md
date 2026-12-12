@@ -16,6 +16,9 @@
 无 `emits`。行为：hover/焦点预览 → 点击/轻点/Enter/Space 钉住 → 再次触发、
 Escape、外部按下、焦点离开关闭（Escape 由 Tooltip 的共享关闭栈处理）。
 
+在 0.7.23 中，`aria-describedby` 从首次渲染起就能找到提示内容。`aria-controls` 仅在提示显示时指向浮层容器。
+`aria-expanded` 表示是否钉住提示，仅悬停预览时仍为 `false`。
+
 ## 示例
 
 ```vue

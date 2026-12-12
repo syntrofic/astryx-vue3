@@ -1,7 +1,7 @@
 <template>
   <!--
-    单个 token 本体；外层 `<span>` 槽由 PowerSearch.vue 提供（官方 Tokenizer 的
-    token 槽结构）。组合方式逐条对齐官方 `renderFilterToken`：
+    单个 token 本体。弹层模式由 Tokenizer 包裹，底部面板触发器直接渲染。
+    组合方式逐条对齐官方 `renderFilterToken`：
     `TokenNamingContext`（action/remove 以 token 全文命名）+ 单颗 `<Token>`，
     交互与否只由 onClick/onRemove 是否存在决定（官方不分支）。
   -->

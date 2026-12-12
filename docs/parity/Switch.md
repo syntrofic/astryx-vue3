@@ -92,7 +92,7 @@
 | motion tempo（主题角色变速） | ✅ 已接线 | `registerSwitchTable()` 注册 `switchControl` 的 motion role，animator 对每个 spring 调用 `resolveMotion(element, spring)`：主题 `--_astryx-motion-tempo` 缩放 lift/settle/travel/well 的时长（`tracking` 是跟手固定角色不缩放）。`motion/roles.test.ts` 覆盖。 |
 | Reduce Motion | 已登记偏差 | 官方交叉淡化（合成器）；Vue 版直接落到目标值。拖拽跟手仍是直接操作（与官方一致）。 |
 | `FieldLabel` | **复用（无偏差）** | 官方复用 `Field/FieldLabel.tsx`；Vue 版直接使用已落地的 `components/Field` 公开 `FieldLabel`（含 `labelIcon` / `labelTooltip` 透传）。 |
-| `disabledMessage` 的 Tooltip | ✅ 已接线（2026-11-25） | 复用 `components/Tooltip`：层 id 即 input `aria-describedby` 的目标（官方 `DisabledMessageTooltip` 同语义），hover/focus 挂整行；单测覆盖聚焦打开与 describedby。 |
+| `disabledMessage` 的 Tooltip | 0.7.23 | `useTooltip.interactionRef` 监听整行，`positionRef` 定位到原生输入框。禁用原因仅写入输入框的 `aria-describedby`，首次显示时由浮层内容接替隐藏文本。 |
 | `labelIcon` / `labelTooltip` | **已透传 FieldLabel** | FieldLabel 自行处理 Icon 插槽 / InfoTip；其 parity 由 FieldLabel 用例覆盖，本组件 fixtures 未覆盖该分支。 |
 | `useTouchHitArea` 命中带测量 | ✅ 已接线（2026-11-25） | 官方 `useIsomorphicLayoutEffect` 里直接 `watchHitArea(surface, writeHitInsets)`；Vue 版用 `useRawHitAreaWatch(surfaceEl, () => !isDisabled)`，隐藏 input 在 coarse 下按 insets 扩大（CSS 原已就位）。见 `docs/parity/composables.md` §5。 |
 

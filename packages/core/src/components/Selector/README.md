@@ -47,9 +47,7 @@
 - aria：`role=combobox` + `aria-haspopup=listbox` + `aria-expanded` +
   `aria-controls` + `aria-activedescendant`；只读态去掉 popup 相关属性并加
   `aria-readonly`；禁用态保留 tab stop + `aria-disabled`。
-- 浮层关闭时（含 SSR）只输出惰性 `<template>` 哨兵（官方 usePopover 同语义），
-  `aria-controls` 是悬空 id；Vue `useId()` 经 `useSelectorIds` 映射成 React 形状
-  （`_R_0_` / `_R_0H1_`…），保证 L2 归一化一致。
+- SSR 关闭态保留浮层标记。`aria-controls` 使用该实例的列表 ID，打开后指向对应列表。
 
 ## 已登记偏差 / 缺口（GAP 编号见 docs/09）（详见 docs/parity/Selector.md）
 

@@ -100,7 +100,7 @@
 | Reduce Motion | 已登记偏差 | 直接落值（官方交叉淡化）；拖拽直接操作保留 |
 | `useTouchHitArea` 命中带 insets 测量 | TEMP-PENDING | 规则已就位，insets 恒 0（未测量） |
 | `FieldLabel` | 复用（无偏差） | 使用 `components/Field` 的公开 `FieldLabel`（含 labelIcon/labelTooltip 透传） |
-| `disabledMessage` Tooltip | ✅ 已接线（2026-11-25） | 层 id 即 input `aria-describedby` 目标；hover/focus 挂整行 |
+| `disabledMessage` Tooltip | 0.7.23 | 触发范围覆盖整行，定位到输入框。`input` 使用同一个描述 ID，先引用隐藏的禁用原因，再引用浮层内容。 |
 | `labelIcon` / `labelTooltip` | 已透传 FieldLabel（fixtures 未覆盖） | 由 FieldLabel 的 Icon/InfoTip 面承担 |
 | `content: ''` ⚠️ ×2 / `width` ⚠️ | 工具级 | 见 parity 文档 |
 

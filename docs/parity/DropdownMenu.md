@@ -118,7 +118,7 @@
 | 1 | **菜单呈现** | 数据模式定位层或自适应 BottomSheet，共用打开状态。复合根按官方使用 popover。 | 手机紧凑粗指针走 action sheet，数据子菜单在同一 sheet 中钻入。 |
 | 2 | 触摸和指针按压 | 根触发器和菜单行共同使用 `useMenuPress`，支持开菜单后拖动高亮、松手激活及开菜单按压的 click 去重 | 按压窗口使用共享计数。显式 popover 用长按等待，其他弹出呈现用固定栏/滚动容器等待。 |
 | 3 | 关闭后保留菜单挂载 | 根层使用 `keepsMountAfterShow` | 重开时保留行状态，后代菜单仍随根关闭 |
-| 4 | **header/footer 的 `aria-controls` 为悬空 layer id**：官方指向 popover id（React `_R_0H2_`，含 tree hash），L2 的 id 归一化只处理「文档中存在的 id」，无法对齐 | 框架生成 id 的产物（`useLayerId` 只能对齐 `_R_N_` 形态） | SSR 关闭态该引用悬空（官方同样悬空）；打开后引用真实层 id。**该分支不进 parity fixtures**（行为由单测覆盖），本报告登记 |
+| 4 | header/footer 的 `aria-controls` | 首次打开前浮层目标尚未挂载。L2 对完整框架生成 ID 按首次出现顺序编号，保留显式引用。 | 打开后应指向所属浮层。此分支由单测覆盖。 |
 | 5 | **区域型子菜单宿主** | 根菜单提供独立 surface host。带 header/footer 的子菜单渲染到宿主并标记 menu press owner，祖先收起会关闭后代。 | 钻入时根菜单及根区域让位。普通子菜单仍由 Layer 做宿主修正。 |
 | 6 | **复合子菜单钻入** | 菜单打开时采样紧凑粗指针策略，并由根菜单维护视图栈。 | Back、Escape 与横向关闭键返回上一级并恢复焦点。 |
 | 7 | 行 hover 与触发器焦点归还 | 复用 `focusForLastInput`、`useFocusReturnVisibility` 和 Layer 的自定义焦点归还 | 指针返回抑制焦点环，键盘返回恢复原样 |

@@ -16,8 +16,8 @@
   6. **`statusVariant='tooltip'` / `disabledMessage` 已接入（本条已清）**：三个表面（typed / native / touch）统一经新增内部件 `DateInputStatusIcon.vue` 复刻官方 `useInputStatusIcon`：
      - `tooltip` 且有 message → 可聚焦 `<button>`（可访问名 = 状态类型，如 "Error details"）+ 真实 `components/Tooltip`（hover/focus 预览、触摸 tap 钉住、Escape 交回非受控、blur 清理钉住）；
      - `attached` / `tooltip` 无 message → 普通非交互图标；`detached` / InputGroup 内不渲染；
-     - `disabledMessage` → 官方 `useTooltip({placement:'above', focusTrigger:'always'})`：输入框 `aria-describedby` 连到禁用原因 tooltip id；typed 表面的日历切换按钮也携带该连线（官方同）。
-     fixtures `status-tooltip-message` / `disabled-message` 已覆盖 SSR（关闭态只输出惰性 marker），单测 +5 例。
+     - `disabledMessage` 通过 `aria-describedby` 连接到禁用原因描述，typed 表面的日历切换按钮也携带该引用。
+     `status-tooltip-message` 和 `disabled-message` 覆盖 SSR，原记录包含新增单测 5 例。0.7.23 的提示先输出隐藏描述和浮层标记，首次显示后由浮层内容接替。
   7. **`hasClear` 的清除按钮已清**：DateInput 三表面统一复用 `Field/InputClearButton`（官方同：共享输入原语），目标类 `.astryx-input-clear-button` / `.astryx-input-clear-icon`、可见 tooltip "Clear"、上下文可访问名 "Clear {label}" 与 `aria-describedby` 接线均与官方一致；fixtures `has-clear`（有值）已通过 parity:dom。触摸命中带已随 `Button`/`InputClearButton` 接线（`docs/parity/composables.md` §5）。
   8. **非 Gregorian 历法（已实现）**：`calendar` 支持官方全部 16 种 ECMA-402 历法
      （`i18n/calendarMath.ts` 纯 TS 实现，不依赖 Temporal）。接入点：

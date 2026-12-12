@@ -197,6 +197,31 @@ describe('PowerSearch presentation (SSR)', () => {
 });
 
 describe('PowerSearch presentation (client)', () => {
+  it('opens from a plain status icon, leaving the result count and tooltip button independent', async () => {
+    stubMatchMedia();
+    const wrapper = mount(PowerSearch as Component, {
+      attachTo: document.body,
+      props: {
+        config: CONFIG, filters: [], presentation: 'bottom-sheet', resultCount: 4,
+        status: {type: 'warning', message: 'Incomplete'}, statusVariant: 'tooltip',
+      },
+    });
+    try {
+      const trigger = wrapper.get('[aria-haspopup="dialog"]');
+      const slot = wrapper.get('.astryx-power-search__sheet-status-icon-slot');
+      await wrapper.get('.astryx-power-search__result-count').trigger('click');
+      expect(trigger.attributes('aria-expanded')).toBe('false');
+      await slot.get('button').trigger('click');
+      expect(trigger.attributes('aria-expanded')).toBe('false');
+      await wrapper.setProps({statusVariant: 'attached'});
+      // Field adds an attached-message wrapper, replacing the trigger subtree.
+      await wrapper.get('.astryx-power-search__sheet-status-icon-slot .astryx-input-status-icon').trigger('click');
+      expect(wrapper.get('[aria-haspopup="dialog"]').attributes('aria-expanded')).toBe('true');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('adaptive 在紧凑 + 粗指针下：打开 Filters sheet，Done 回放草稿编辑', async () => {
     stubMatchMedia({[COMPACT_TOUCH_QUERY]: true});
     const wrapper = mount(PowerSearch as Component, {

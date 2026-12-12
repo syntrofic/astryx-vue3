@@ -33,7 +33,7 @@
 ## 已登记偏差
 
 3. **`data-testid` prop 名前缀**：Vue 的 `defineProps` 会把 `data-testid` 归一为 `dataTestid`，组件内同时读取两种键名；DOM 输出与官方逐字符一致。
-4. **DialogHeader 的 close 按钮 tooltip marker（已对齐，2026-11-25）**：Button 的 Tooltip/Layer 已接线，SSR 输出 `aria-describedby` + 惰性 `<template>` 哨兵；DialogHeader 透传 `tooltip` 文案。该分支依赖函数 prop，fixtures 禁止函数，DOM 级差异由单测覆盖。
+4. **DialogHeader 关闭按钮**。0.7.23 使用同一份本地化文案作为 `label` 和 `tooltip`。Button 保留 `<template>`，避免追加同义 `aria-describedby`。该分支依赖函数 prop，由单测覆盖。
 5. **i18n close 文案（已接线，2026-11-25）**：`@astryx.dialog.close` 走共享 translator（`generated-english/Dialog/DialogHeader`），无 Provider 时英文 "Close"。
 
 ## 未覆盖 / 后续（GAP 依赖见 docs/09-known-gaps.md 与 docs/parity/temp-pending-triage.md）

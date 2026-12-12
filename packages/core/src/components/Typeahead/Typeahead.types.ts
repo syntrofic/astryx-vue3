@@ -94,7 +94,7 @@ export interface BaseTypeaheadDialogMenuInfo {
 
 export type BaseTypeaheadMenu =
   | {
-      /** @internal Vue adaptation: Typeahead/Tokenizer supply the SSR-stable listbox id. */
+      /** @internal Optional explicit id. Otherwise each instance uses a hydration-stable Vue id. */
       id?: string;
       role: 'listbox';
       render?: (info: BaseTypeaheadListboxMenuInfo) => TypeaheadContent;

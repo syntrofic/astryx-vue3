@@ -16,7 +16,7 @@ import {
   LayerProvider,    // app 级 inset / toast 配置（无 DOM 包裹）
   useLayer,         // 不渲染 DOM 的定位/状态 composable（自定义表面时用）
   useLayerDismissal, // 加入共享关闭栈（自定义覆盖层时用）
-  useLayerId,       // 与 React 同形的 id（SSR 悬空 aria 引用的归一化补偿）
+  useLayerId,       // 每个实例的独立层 ID。Tooltip 的描述节点另有 ID。
   resolveAnchor,    // 把模板 ref 的值（元素 / 组件实例 / expose 对象）解析成真实 HTMLElement（G28）
   provideLayerDepth, LAYER_DEPTH_KEY, layerInsetProperties,
   ensureSlideRules, getPositionTryFallbacks, getSelfAlignment,

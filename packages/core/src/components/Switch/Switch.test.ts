@@ -94,6 +94,9 @@ describe('Switch', () => {
     const describedBy = html.match(/aria-describedby="([^"]+)"/)?.[1];
     expect(describedBy).toBeTruthy();
     expect(html).toContain(`id="${describedBy}"`);
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    expect(root.querySelector('.astryx-switch-field__label-wrapper .astryx-field-label__description')?.id).toBe(describedBy);
   });
 
   it('error status renders a detached FieldStatus and aria-invalid=true', async () => {

@@ -463,12 +463,6 @@ const slots = useSlots();
 registerEnglishFallback(english);
 const t = useComponentTranslator();
 const CREATABLE_ID_PREFIX = '__xds_create__';
-/**
- * BaseTypeahead 闭包列表 id：官方 Tokenizer 内部 BaseTypeahead 的 useId 值
- * （`_R_39dH1_`）。L2（parity:dom）按文档顺序归一化 id 与 aria 引用，但列表
- * 关闭态是悬空引用，必须与官方字面一致 —— 同 Typeahead 已登记的 L2 特例。
- */
-const TOKENIZER_LISTBOX_ID = '_R_39dH1_';
 /** 粘贴拆分分隔符（Vue 扩展；官方 Tokenizer 无此行为）。 */
 const PASTE_SEPARATORS = /[\n\r,;\t]+/;
 
@@ -991,12 +985,13 @@ type BaseExposed = BaseTypeaheadHandle & {
 const baseRef = ref<BaseExposed | null>(null);
 const inputEl = computed<HTMLInputElement | null>(() => baseRef.value?.el ?? null);
 
-const resolvedMenu = computed(
-  () => props.menu ?? {
-    id: isLayerMode.value ? `${overflowLayerId}-listbox` : TOKENIZER_LISTBOX_ID,
-    role: 'listbox' as const,
-  },
-);
+// The focus boundary checks the same menu id as the combobox, including
+// before its first open and after switching overflow presentations.
+const generatedMenuId = useId();
+const resolvedMenu = computed(() => ({
+  ...(props.menu ?? {role: 'listbox' as const}),
+  id: props.menu?.id ?? generatedMenuId,
+}));
 
 function handleBaseChange(selection: TypeaheadValue): void {
   if (selection == null || typeof selection === 'string' || isDisabled.value) return;

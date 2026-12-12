@@ -4,7 +4,7 @@
  * @output parity:dom 输入（React 官方 vs Vue SSR 同一份 props）
  * @position 覆盖每个 variant / size / elevation / isDisabled / isLoading /
  *   isIconOnly / href / type / width / icon / endContent / children 分支，
- *   以及 tooltip 的 SSR 注入全分支（悬空 aria-describedby + 惰性 template 哨兵、
+ *   以及 tooltip 的 SSR 注入全分支（隐藏描述与惰性 template 标记、
  *   tooltip 等于可访问名时不输出 aria-describedby、调用方 aria-describedby 组合）。
  *   props 必须可 JSON 序列化（禁止函数 / xstyle / VNode）。
  */
@@ -120,7 +120,7 @@ export const fixtures: readonly ButtonFixture[] = [
     name: 'icon-and-end-content',
     props: {label: 'Edit', icon: 'E', endContent: 'New'},
   },
-  // ---- tooltip 分支（官方 useTooltip 的 context 层：SSR 只出 aria-describedby + 哨兵） ----
+  // ---- tooltip 分支，包括描述去重、调用方引用和空字符串边界 ----
   {
     name: 'tooltip-differs-from-label',
     props: {label: 'Save', tooltip: 'Save your work'},

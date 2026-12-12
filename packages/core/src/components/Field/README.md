@@ -105,7 +105,7 @@
 
 | 项 | 类型 | 说明 / 替换时机 |
 | --- | --- | --- |
-| `InputClearButton` | **已移植**（触摸命中带依赖阻塞） | Button ghost + 真实 Tooltip + 本地化 "Clear" + 官方 `isTooltipName` 规则；parity:dom 3/3、单测 8 例。触摸命中带（`ButtonHitAreaContext` / `useTouchHitArea`）前置条件见 docs/parity/Field.md |
+| `InputClearButton` | 已接入触摸命中带与 Button 提示 | 0.7.23 在名称已包含本地化提示时省略重复描述，例如 “Clear Search”。不同名称如 “Reset value” 会引用隐藏的 “Clear” 文本，显示时由浮层内容接替。 |
 | `labelTooltip` 的 InfoTip | **已接线** | 直接复用 `components/InfoTip`，删除 `FieldLabelInfoTip.vue`；`labelTooltip` 恢复进 parity fixtures（FieldLabel 15/15） |
 | i18n | **已接线** | i18n 子系统已移植；`Field/i18n.ts` 注册本模块英文 key 并用 `useComponentTranslator`（Required/Optional/About {label}/Clear） |
 | `useInputContainer` | 复用 `useClickableContainer` | 响应实际容器的挂载、替换和清理，跳过嵌套交互元素或文本选择。文本输入聚焦，弹层触发器和其它控件激活 |

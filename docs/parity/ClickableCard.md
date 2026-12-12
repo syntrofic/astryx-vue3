@@ -7,6 +7,7 @@
   （`ClickableCard.vue` / `ClickableCard.types.ts` / `ClickableCard.fixtures.ts` /
   `ClickableCard.test.ts` / `clickableContainer.ts` / `pressOverlay.css` / `index.ts` / `README.md`）
 - **结论：DOM ✅ / 样式 ✅（1 条 ⚠️ 已解释：`content` 引号归一化差异）/ 行为 ✅**
+- 0.7.23 在卡片内容之前的视觉隐藏 `button` 或 `a` 上设置 `data-astryx-focus-owner`。外层卡片保留布局和按压反馈，隐藏控件承担键盘焦点及可访问名称。
 - 覆盖：fixtures **28** 条；button / link / disabled-link / disabled-button 四个 DOM 分支、
   13 个 variant、4 个 elevation、显式 padding、sizing、调用方 class/data-*、
   嵌套交互元素内容。组件单测 24 例（SSR 分支 + 点击语义 + 导航 + 禁用 + attrs + 样式契约）。
@@ -58,11 +59,8 @@ focus ring（`outline-*`）与 `interactionOverlayStyles`（`--astryx-press-alph
 
 ## 已登记偏差
 
-1. **`useClickableContainer` 组件内副本**（`clickableContainer.ts`）：官方 hook 在
-   `disabledInteractionProps`、`safeUrl` 导航规则）。共享 `composables/useClickableContainer.ts` 已落地（2026-11-25），本目录副本待切换为共享实现（G15 代码复用债，无行为差异）。
-   `disabledInteractionProps`、`safeUrl` 导航规则）。共享 `composables/useClickableContainer.ts` 已落地（2026-11-25），本目录副本待切换为共享实现（G15 代码复用债，无行为差异）。
-   `isLayerSurface`（官方 Tooltip/HoverCard 表面 WeakSet）以「最近的
-   `data-astryx-layer-root`」近似；嵌套交互元素的 `INTERACTIVE_SELECTORS` 清单逐字符一致。
+1. **嵌套交互**。卡片使用 `clickableContainer.ts` 管理内嵌控件与链接导航。
+   Tooltip、HoverCard 等浮层上的操作不应触发底层卡片。
 2. **`pressOverlay.css` 独立文件**：官方 `interactionOverlayStyles.pressedAlpha` 的
    `animation-name` 不在 `docs/specs/css/utils.json` 声明集（提取器无法解析 keyframes 引用）。
    若写进 `.vue` 会被判为「多余属性 ❌」，因此把该组声明放独立 CSS（同 container.css 做法），

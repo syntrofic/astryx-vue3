@@ -7,9 +7,9 @@
  * @position `node scripts/parity/parity-dom.mjs Slider` 的输入。
  *
  * 覆盖：单值默认（valueDisplay 默认 tooltip：thumb 锚点 span + 惰性 `<template>`
- * 哨兵 + 悬空 `aria-describedby`）、text / none 展示、范围值（role=group + 双 thumb
+ * 标记和稳定的值描述）、text / none 展示、范围值（role=group + 双 thumb
  * 的 ARIA 边界）、min/max/step、marks（单值/范围/带标签/垂直）、禁用（含
- * disabledMessage 的悬空 tooltip id）、required（VisuallyHidden + describedby）、
+ * disabledMessage 的隐藏原因描述）、required（VisuallyHidden + describedby）、
  * status（aria-invalid + 状态消息）、description（describedby 顺序）、htmlName
  * 隐藏 input、垂直方向、调用方 aria-labelledby、data-testid、id 透传。
  *
@@ -41,9 +41,7 @@ export const fixtures = [
   },
   {name: 'isRequired', props: {label: 'Volume', value: 50, isRequired: true}},
   {name: 'isOptional', props: {label: 'Volume', value: 50, isOptional: true}},
-  // labelTooltip：Field/FieldLabel 渲染 InfoTip（Tooltip/Layer）。关闭态层只输出
-  // 惰性 `<template>` + 悬空 `aria-describedby`，`normalize.mjs` 按出现顺序归一化
-  // 悬空引用后两侧可比；漂浮表面的形态差异不在 SSR 首帧。
+  // labelTooltip 经 FieldLabel 交给 InfoTip，SSR 时由隐藏文本承载描述 ID。
   {
     name: 'label-tooltip',
     props: {label: 'Volume', value: 50, labelTooltip: 'The output level in percent'},

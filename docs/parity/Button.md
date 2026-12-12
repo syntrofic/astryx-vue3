@@ -55,41 +55,40 @@
   Spinner 样式不再内联：`loading` 的 spinner 复用 `../Spinner` 组件
   （官方 Button 同样组合 Spinner，`<Spinner size="sm" shade="inherit" />`）。
 
-## tooltip 的 SSR 注入（与官方逐字符一致）
+## tooltip 的 SSR 注入
 
-官方 `Button.tsx:937-950, 1141-1161, 1232-1244`：`useTooltip({placement:'above', isEnabled: tooltip != null})`
-→ `describedByProp`（与调用方 `aria-describedby` 组合）+ `renderTooltip`（context 层，SSR
-只输出惰性哨兵）。Vue 版直接绑定 `useTooltip` 的触发器，按钮自行组合 `aria-describedby`。
-这能避免提示与名称相同时，客户端再给按钮追加重复的描述，比如对话框的关闭按钮。
+0.7.23 的 `useTooltip().describedBy` 给出内容 ID。非空提示补充按钮名称时，
+服务端先在按钮之后输出带 `hidden` 的描述文本和 Layer 的 `<template>`。
+首次展示时，外层 `role="tooltip"` 的首个内容节点接替描述 ID，关闭后继续保留。
+按钮组和输入组计算末项圆角时跳过隐藏的描述节点。
 
-| 分支 | 官方 React SSR | Vue SSR | 结果 |
-| --- | --- | --- | --- |
-| `tooltip` ≠ 可访问名 | `aria-describedby="_R_0_"` + `<template></template>` | `aria-describedby="_R_0_"` + `<template></template>` | ✅ |
-| `tooltip` = 可访问名（`isTooltipName`） | 无 `aria-describedby`，仍有哨兵 | 同 | ✅ |
-| 调用方 `aria-describedby` | `"caller-hint _R_0_"`（调用方在前） | `"caller-hint _R_N_"` | ✅ |
-| icon-only + tooltip | 可访问名 = `label`（`needsAriaLabel` 分支） | 同 | ✅ |
-| `tooltip=''` | `aria-describedby` 悬空、**无**哨兵（官方 truthiness quirk） | 同 | ✅ |
-| 无 `tooltip` | 无 describedby、无哨兵、单根 `<button>` | 同（`ButtonRoot` 保单根） | ✅ |
+| 分支 | React 与 Vue 的处理 |
+| --- | --- |
+| 非空提示补充可访问名称 | 在调用方已有 `aria-describedby` 之后追加描述 ID |
+| 提示与名称完全相同 | 保留调用方已有引用，不生成重复描述，仍保留浮层标记 |
+| `IconButton` | 使用 `label` 参与名称比较 |
+| `InputClearButton`、Banner 的关闭按钮 | 名称包含完整提示文字时省略额外描述，如 `Clear Search` 和 `Dismiss Update` |
+| `tooltip=""` 且名称非空 | 沿用上游空字符串边界行为，可能有描述引用而无对应节点。无提示时请省略该 prop。 |
+| 未传 `tooltip` | 不注入描述和浮层标记 |
 
-实现要点：
+截断按钮在键盘聚焦时展示完整标签，保留原来的可访问名称。外部提示已描述该按钮时，
+无论描述仍是隐藏副本还是已由浮层接替，均优先展示外部提示。
 
-- `useTooltip().describedBy` 提供 Layer 的 ID。提示内容不同于名称时，按钮将该 ID
-  追加到调用方提供的描述之后。常规非空提示在客户端挂载后即可找到对应元素，关闭时保持隐藏。
 - `ButtonRoot.ts` 是内部「根形态开关」：无 tooltip 返回单根 vnode（保留单根契约，
   IconButton/ToggleButton/ClearButton 等包装组件与既有测试不受影响），有 tooltip 返回
   `[元素, 层]` Fragment（官方 React Fragment 同构）。挂载后一旦渲染过 tooltip 层就保持
-  Fragment 形态（`stableRootShape`），因此 tooltip 运行时增删只增删哨兵、按钮元素身份与
+  Fragment 形态（`stableRootShape`）。运行时增删提示时更新兄弟节点，保留按钮元素身份与
   焦点保留（与官方一致；单测锁定）。唯一形态切换点是「挂载时无 tooltip、之后首次添加」，
   官方此时已是 Fragment，Vue 侧会重建一次根元素（登记为已知微小差异）。
 - `addsNoName` 的 Vue 等价判定：`icon`/`endContent` 为 VNode 或组件定义且类型是
   `AstryxIcon` 时看 `label` prop；插槽内容不可静态判定（偏差 3）。
 
-验证证据：
+历史验收记录如下。清除按钮的描述规则以 0.7.23 的名称包含判定为准。
 
 ```
 parity:dom -- Button            fixtures 37/37 ✅（tooltip 12 条）
 parity:dom -- IconButton        fixtures 11/11 ✅（tooltip 3 条）
 parity:dom -- Banner            fixtures 28/28 ✅（含 is-dismissable / collapsible-* 3 条回归）
-parity:dom -- TextInput         fixtures 35/35 ✅（clear-with-value：clear 按钮的 describedby+哨兵）
+parity:dom -- TextInput         fixtures 35/35 ✅（含 clear-with-value）
 vitest run Button.test.ts       28/28 ✅（含 hover 后真实 hint 表面挂载、tooltip 增删保持按钮身份）
 ```

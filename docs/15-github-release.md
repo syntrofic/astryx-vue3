@@ -2,10 +2,12 @@
 
 ## 下载和校验
 
-在 [Releases](https://github.com/syntrofic/astryx-vue3/releases) 中选择版本。下载该版本的构建归档和校验清单。下面以 0.7.19 为例，在一个没有旧版本的项目根目录执行。
+在 [GitHub Releases](https://github.com/syntrofic/astryx-vue3/releases) 选择项目所用的渲染器。下面的命令均在包含 `package.json` 的项目根目录执行。使用空的目标目录，避免将新版本解压到旧版本上。自动生成的 Source code 归档仅供查阅源码。
+
+### Vue 3.5
 
 ```sh
-tag=v0.7.19
+tag=v0.7.20
 base="https://github.com/syntrofic/astryx-vue3/releases/download/$tag"
 file="astryx-vue3-$tag.tar.gz"
 curl -fL "$base/$file" -o "$file"
@@ -15,7 +17,30 @@ shasum -a 256 -c SHA256SUMS && mkdir -p vendor && tar -xzf "$file" -C vendor
 
 Linux 也可以用 `sha256sum -c SHA256SUMS`。下载页面的 Source code 不含编译结果。归档中包含 13 个模块、CLI、类型声明、主题与字体、Vue 浏览器运行时、许可文件及 `release.json`。
 
-## 静态页面
+### React 19
+
+此归档用固定的 [Meta Astryx v0.7.23](https://github.com/meta/astryx/tree/3141e144832bf0e10a9ab9ffceb3b5e2dac395d1) 源码构建。保留 `@astryxdesign/*`、JSX、React Hooks、ref、原 CSS 导入和原版 CLI。归档附带常规运行依赖与许可证，应用继续提供 React 19、React DOM、StyleX 等宿主依赖。Rich Text、Vega 等集成所需的宿主依赖和版本见 `release.json` 的 `modules[].peers`。
+
+```sh
+tag=v0.7.20
+base="https://github.com/syntrofic/astryx-vue3/releases/download/$tag"
+file="astryx-react-$tag.tar.gz"
+curl -fL "$base/$file" -o "$file"
+curl -fL "$base/REACT-SHA256SUMS" -o REACT-SHA256SUMS
+shasum -a 256 -c REACT-SHA256SUMS && mkdir -p vendor && tar -xzf "$file" -C vendor
+```
+
+请使用保留符号链接的解压工具。先将原有 Astryx 模块从项目依赖清单和锁文件中移除，保留宿主依赖，然后在干净的依赖目录上运行以下命令。链接器会拒绝覆盖已有安装，包括同名命令。只读检查会验证所有模块的解析路径。
+
+```sh
+node vendor/astryx-react/link.mjs
+node vendor/astryx-react/link.mjs --check
+node_modules/.bin/astryx --version
+```
+
+两个归档都支持把链接步骤放在项目 CI 安装宿主依赖之后。同一项目的 `@astryxdesign/*` 只能指向一个渲染器。React 应用无需启用 Vue 的 `--astryx` 选项。
+
+## Vue 静态页面
 
 进入 `vendor/astryx-vue3/`，使用任意 HTTP 静态服务器。例如有 Python 3 时可运行以下命令。
 
@@ -25,7 +50,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 打开 [browser.html](http://127.0.0.1:8080/browser.html)，点击按钮验证计数变化。这个示例只读取本地文件。浏览器的原生模块加载要求通过 HTTP 打开。复制示例时保留 import map、四份样式和相对目录，主题字体由 CSS 相对引用。
 
-## 已有项目
+## 已有 Vue 项目
 
 项目需要 Vue 3.5 及兼容的构建工具。Core 可以直接从 `vendor/astryx-vue3/core/dist/index.js` 导入，样式路径见归档中的 `browser.html`。在已有项目里复用项目自己的 Vue，避免同时加载两份运行时。
 
@@ -37,6 +62,8 @@ node vendor/astryx-vue3/link.mjs
 node vendor/astryx-vue3/cli/bin/syntrofic.mjs init
 node vendor/astryx-vue3/cli/bin/syntrofic.mjs doctor
 ```
+
+如果 Vue 项目使用 `@astryxdesign/*` 路径，请执行 `node vendor/astryx-vue3/link.mjs --astryx`。这会同时链接两个命名空间和 `astryx`、`syntrofic` 两个命令。两个命名空间加载同一个 Vue 模块，`@astryxdesign/core/astryx.css` 对应 `@syntrofic/core/styles.css`。该选项用于 Vue 源码。要保留现有 React 代码，请选择上方独立的 React 归档。
 
 链接脚本仅在当前项目的 `node_modules` 下建立本地入口，不修改项目的依赖清单，不覆盖已有安装。迁移旧项目时先从依赖清单移除原有 `@syntrofic/*` 依赖并按该项目的方式更新依赖，保留 Vue 和使用中的第三方运行时。CI 安装依赖之后也要执行一次链接。Windows 用目录联接。源码复制、主题和模板查询见 [CLI 指南](../packages/cli/README.md)。
 
@@ -63,4 +90,6 @@ pnpm check
 pnpm release:verify --browser
 ```
 
-本地输出在 `dist/github/`。独立消费验证会解压归档，检查模块导出、类型、CLI、Vue 构建和服务端渲染。`--browser` 另在 Chromium 中加载本地页面并触发交互。
+上述命令验证 Vue 归档。输出在 `dist/github/`。独立消费验证会解压归档，检查模块导出、类型、CLI、Vue 构建和服务端渲染。`--browser` 另在 Chromium 中加载本地页面并触发交互。
+
+发布工作流还会独立检出固定的上游 Git 提交。在源码构建任务中安装锁定的开发依赖，运行上游构建和打包步骤，再由 `react-pack.mjs` 将 13 个模块及其依赖整理成独立归档。`react-verify.mjs` 从解压结果创建独立 React 应用，验证入口来源、SSR、TypeScript、主题和 CLI。所有发布文件仅通过 GitHub Releases 分发。

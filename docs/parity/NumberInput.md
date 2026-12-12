@@ -13,7 +13,7 @@
   4. **i18n（已接线，2026-11-25）**：`Invalid number` / `Increment {label}` / `Decrement {label}` / `Clear {label}` 走共享 translator（`generated-english/NumberInput`），`locale` 走 `useLocale()`。
   5. **numberParser/numberInputCommit**：逐行复刻官方源码（含 unicodeDigits），仅 `Locale` 类型本地化。
   6. **pressable（usePressFeedback）**：步进按钮接入共享按压注册与 `backgroundImage` 叠层。
-- hasClear 的 L2 parity 已覆盖（`clear-null` / `clear-with-value`）：清除按钮的 `tooltip="Clear"` 经 Button 输出悬空 `aria-describedby` + `<template>` 哨兵，与官方一致。
+- `hasClear` 的 L2 用例涵盖 `clear-null` 与 `clear-with-value`。0.7.23 的清除按钮在名称包含本地化提示时保留 `<template>`，不追加同义描述。
 - 未覆盖：键盘 ArrowUp/Down、wheel、Enter/blur 提交、clear 回调、aria-valuenow/valuetext 由单测覆盖。
 
 ---

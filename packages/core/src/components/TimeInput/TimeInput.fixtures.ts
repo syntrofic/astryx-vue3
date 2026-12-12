@@ -9,7 +9,7 @@ export const fixtures = [
   {name: 'empty', props: {label: 'Start', value: undefined}},
   {name: 'placeholder', props: {label: 'Start', value: undefined, placeholder: 'Pick a time'}},
   {name: 'value-seconds', props: {label: 'Start', value: '14:30:15', hasSeconds: true}},
-  // 清除按钮可见：Button tooltip="Clear" 的 SSR 注入（悬空 aria-describedby + 哨兵）。
+  // 清除按钮的可访问名称包含本地化提示，保留浮层标记并省略重复描述。
   {name: 'clear-with-value', props: {label: 'Start', value: '14:30', hasClear: true}},
   {name: 'hour-24h', props: {label: 'Start', value: '14:30', hourFormat: '24h'}},
   {name: 'hour-12h', props: {label: 'Start', value: '14:30', hourFormat: '12h'}},

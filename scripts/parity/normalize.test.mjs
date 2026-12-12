@@ -323,6 +323,34 @@ describe('悬空 id 引用归一化', () => {
 });
 
 describe('悬空引用的顺序敏感性', () => {
+  it('distinguishes two generated listboxes from two triggers incorrectly sharing one', () => {
+    const separate = normalizeHtml('<input aria-controls="_R_39dH1_"><input aria-controls="_R_2ddH1_">');
+    const shared = normalizeHtml('<input aria-controls="v-8"><input aria-controls="v-8">');
+    const correct = normalizeHtml('<input aria-controls="v-8"><input aria-controls="v-14">');
+    expect(diffTrees(separate, correct)).toBeNull();
+    expect(diffTrees(separate, shared)?.path).toContain('aria-controls');
+    expect(diffTrees(shared, correct)?.path).toContain('aria-controls');
+  });
+
+  it('keeps literal references and fragments even without a matching element', () => {
+    for (const name of ['aria-controls', 'aria-describedby', 'aria-labelledby', 'popovertarget', 'for', 'href']) {
+      const prefix = name === 'href' ? '#' : '';
+      const tree = id => normalizeHtml(`<a ${name}="${prefix}${id}">link</a>`);
+      expect(tree('user-menu').children[0].attrs[name]).toBe(prefix + 'user-menu');
+      expect(diffTrees(tree('user-menu'), tree('other-menu'))?.path).toContain(name);
+      expect(diffTrees(tree('user-menu'), tree('v-7'))?.path).toContain(name);
+    }
+  });
+
+  it('does not consume a generated slot for explicit IDs or partially matching tokens', () => {
+    const tree = normalizeHtml('<input aria-controls="panel _R_2ddH1_ panel v-7">');
+    expect(tree.children[0].attrs['aria-controls']).toBe('panel #ref-0 panel #ref-1');
+    for (const literal of ['_R_1', '_R_ABC_', '_R_0_-description', 'hint-v-0', 'v-2-listbox', 'v-0abc']) {
+      const markup = normalizeHtml(`<input aria-controls="${literal}">`);
+      expect(markup.children[0].attrs['aria-controls']).toBe(literal);
+    }
+  });
+
   it('同一属性内 token 顺序不同必须报差异', () => {
     // react: 已知 id-0 + 悬空 #ref-0；vue: 悬空 #ref-0 + 已知 id-0
     const react = normalizeHtml(

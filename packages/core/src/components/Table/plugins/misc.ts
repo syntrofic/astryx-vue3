@@ -581,6 +581,10 @@ export function useTableInfiniteScroll<
       }
       return {
         ...renderProps,
+        htmlProps: {
+          ...renderProps.htmlProps,
+          class: [renderProps.htmlProps.class, 'astryx-table__infinite-viewport'],
+        },
         afterTable: [renderProps.afterTable, h(Surface, {context})],
       };
     },

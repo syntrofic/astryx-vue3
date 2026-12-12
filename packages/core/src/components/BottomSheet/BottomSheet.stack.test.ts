@@ -8,13 +8,13 @@ import {mount} from '@vue/test-utils';
 import BottomSheet from './BottomSheet.vue';
 import {__resetBottomSheetStackForTest} from './bottomSheetStack';
 
-function stubMatchMedia(): void {
+function stubMatchMedia(matches: string[] = []): void {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
     value: (query: string): MediaQueryList =>
       ({
-        matches: false,
+        matches: matches.includes(query),
         media: query,
         onchange: null,
         addEventListener: () => undefined,
@@ -76,7 +76,7 @@ function dialogByLabel(label: string): HTMLDialogElement {
   return dialog;
 }
 
-beforeEach(stubMatchMedia);
+beforeEach(() => stubMatchMedia());
 
 afterEach(() => {
   document.body.innerHTML = '';
@@ -84,6 +84,57 @@ afterEach(() => {
 });
 
 describe('BottomSheet stack', () => {
+  it.each([
+    {coarse: true, theme: false, touch: false},
+    {coarse: true, theme: true, touch: false},
+    {coarse: false, theme: false, touch: true},
+    {coarse: false, theme: true, touch: true},
+  ])('waits for opacity on reduced-motion dismissal (coarse=$coarse theme=$theme touch=$touch)', async ({coarse, theme, touch}) => {
+    stubMatchMedia([
+      ...(coarse ? ['(pointer: coarse)'] : []),
+      ...(theme ? [] : ['(prefers-reduced-motion: reduce)']),
+    ]);
+    const restoreStyle = useOneSecondSheetTransitions();
+    const open = ref(true);
+    const wrapper = mount(defineComponent(() => () => h(BottomSheet as Component, {
+      label: 'Reduced', isOpen: open.value, onOpenChange: (next: boolean) => { open.value = next; },
+    }, {default: () => 'content'})), {attachTo: document.body});
+    try {
+      await flush();
+      const dialog = dialogByLabel('Reduced');
+      if (theme) dialog.setAttribute('data-astryx-reduced-motion', '');
+      const panel = panelIn(dialog);
+      transitionEnd(panel, 'transform');
+      await flush();
+      if (touch) {
+        Object.defineProperty(panel, 'offsetHeight', {configurable: true, value: 360});
+        const handle = panel.querySelector('.astryx-bottom-sheet-handle')!;
+        for (const [type, clientY] of [['pointerdown', 15], ['pointermove', 280], ['pointerup', 280]] as const) {
+          handle.dispatchEvent(new PointerEvent(type, {
+            pointerId: 1, pointerType: 'touch', isPrimary: true, clientY, bubbles: true,
+          }));
+        }
+      } else {
+        open.value = false;
+      }
+      await flush();
+      expect(open.value).toBe(false);
+      expect(panel.classList.contains('astryx-bottom-sheet--cross-fade')).toBe(true);
+      if (touch) expect(panel.style.transform).toMatch(/^translateY\(\d/);
+      expect(panel.style.transition).not.toBe('none');
+      transitionEnd(panel, 'transform');
+      await flush();
+      expect(dialog.open).toBe(true);
+      transitionEnd(panel, 'opacity');
+      await flush();
+      expect(dialog.open).toBe(false);
+      expect(panel.style.transform).toBe('');
+    } finally {
+      restoreStyle();
+      wrapper.unmount();
+    }
+  });
+
   it('单层：不标记 data-sheet-stack，backdrop 不透明', async () => {
     const wrapper = mount(BottomSheet as Component, {
       attachTo: document.body,

@@ -7,7 +7,7 @@
  *   data-testid。所有 props 可 JSON 序列化（config 是纯对象）。
  *
  * 注意：`hasClear:false` 用于带过滤器的 fixtures：官方 Clear all 按钮内部复用
- * InputClearButton + Tooltip（悬空 aria-describedby id + live region），该组合
+ * InputClearButton 与提示组件，包含名称去重和 live region。该组合
  * 不在 L2 范围内（行为由 PowerSearch.test.ts 覆盖），见 docs/parity/PowerSearch.md。
  */
 
@@ -119,6 +119,18 @@ const filters = [
 
 export const fixtures: readonly PowerSearchFixture[] = [
   {name: 'default', props: {config, filters: []}},
+  {
+    name: 'sheet-status',
+    props: {config, presentation: 'bottom-sheet', filters: [], status: {type: 'error', message: 'Invalid filter'}},
+  },
+  {
+    name: 'sheet-status-tooltip',
+    props: {config, presentation: 'bottom-sheet', filters: [], status: {type: 'warning', message: 'Filters incomplete'}, statusVariant: 'tooltip'},
+  },
+  {
+    name: 'sheet-tokens-and-results',
+    props: {config, presentation: 'bottom-sheet', filters, resultCount: 12},
+  },
   {
     name: 'label-shown',
     props: {config, filters: [], isLabelHidden: false, label: 'Filters'},

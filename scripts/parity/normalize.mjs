@@ -20,9 +20,9 @@
  *      只识别已知生成形态（`_R_[0-9A-Za-z]+` / `v-[0-9]+`，含嵌在语义前缀里的形式，
  *      如 `astryx-hint-_R_0_` ≡ `astryx-hint-v-0`）；**其它 id 字面值严格比较**，
  *      避免归一化掩盖真差异。
- *    - **悬空引用**（引用目标不在文档内，典型是关闭态 Layer 的 id）按**文档出现顺序**
- *      归一化为 `#ref-0`、`#ref-1`…；同一 token 复用同一编号、两侧独立计数。
- *      只归一化 token 的字面值，引用所在节点/属性与 token 数量仍然参与比较。
+ *    - 只有完整的 React / Vue 自动生成 ID 允许在目标尚未挂载时按出现顺序映射为
+ *      `#ref-0`、`#ref-1`…。同一 token 复用同一编号，两侧独立计数。
+ *      显式引用保留字面值，引用位置、顺序和数量仍然参与比较。
  */
 
 import {JSDOM} from 'jsdom';
@@ -53,6 +53,10 @@ const ID_REFERENCE_ATTRIBUTES = new Set([
  */
 const GENERATED_ID_TOKEN_PATTERN = '_R_[0-9A-Za-z]+_?(?![0-9A-Za-z])|v-[0-9]+(?![0-9A-Za-z])';
 const GENERATED_ID_FULL_RE = /^(?:_R_[0-9A-Za-z]+_?|v-[0-9]+)$/;
+// A missing target gives us no corroborating DOM id. Require the full Vue
+// counter or React 19 base-32 tree path with its optional hook number. Caller
+// prefixes, suffixes and malformed lookalikes must remain distinguishable.
+const UNMOUNTED_FRAMEWORK_ID = /^(?:v-[0-9]+|_R_[0-9a-v]+(?:H[0-9a-v]+)?_)$/;
 
 /** 是否整体是一个生成 id（用于文档顺序计数时的语义判断/测试可读性）。 */
 export function isGeneratedId(value) {
@@ -393,8 +397,8 @@ function collectIdMap(rootElement) {
 }
 
 /**
- * 引用型属性的归一化器：已知 id → `id-N`（或字面 id），未知 token 按**文档出现
- * 顺序**映射为 `#ref-N`（同 token 复用同一编号；`normalizeHtml` 每次调用独立计数）。
+ * 引用型属性的归一化器。已有目标按文档中的 id 匹配，尚未挂载的框架 id
+ * 按首次出现顺序分配编号，调用方指定的值保留原文。
  *
  * `href="#fragment"` 只归一化 fragment 部分（保留 `#` 前缀）；非 fragment href 不动。
  */
@@ -404,6 +408,7 @@ function createReferenceNormalizer(idMap) {
   const danglingTokens = new Map();
   const normalizeToken = token => {
     if (idMap.has(token)) return idMap.get(token);
+    if (!UNMOUNTED_FRAMEWORK_ID.test(token)) return token;
     if (!danglingTokens.has(token)) {
       danglingTokens.set(token, `#ref-${danglingCount++}`);
     }
@@ -415,9 +420,9 @@ function createReferenceNormalizer(idMap) {
       if (!text.startsWith('#')) return value;
       const fragment = text.slice(1);
       if (!fragment) return value;
+      if (!idMap.has(fragment) && !UNMOUNTED_FRAMEWORK_ID.test(fragment)) return value;
       const normalizedFragment = normalizeToken(fragment);
-      // 悬空 token 已带 `#` 前缀（`#ref-N`）；已存在 id 归一化为 id-N/字面 id，需补 `#`。
-      return normalizedFragment.startsWith('#') ? normalizedFragment : `#${normalizedFragment}`;
+      return idMap.has(fragment) ? `#${normalizedFragment}` : normalizedFragment;
     }
     return String(value)
       .split(/\s+/)

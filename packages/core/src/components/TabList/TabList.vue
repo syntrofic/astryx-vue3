@@ -68,7 +68,7 @@
  * - 复用共享键盘提示和滚动边缘观测。
  */
 
-import '../Layout/tabListEdge.css';
+import {tabListEdge} from '../Layout/edgeCompensation.internal.stylex';
 import {useSize} from '../SizeContext';
 import {computed, onMounted, onUpdated, provide, reactive, shallowRef, useAttrs, watch} from 'vue';
 import {observeResizeAfterLayout} from '../../utils/sharedResizeObserver';
@@ -301,12 +301,12 @@ const rootAttrs = computed(() => {
 const rootClass = computed(() =>
   cx(
     themedData.value.class,
-    'astryx-tab-list__edge',
+    tabListEdge.root,
     layout.value === 'fill' && 'astryx-tab-list--fill',
     props.hasDivider && 'astryx-tab-list--divider',
-    edge.value === 'bleed' && 'astryx-tab-list--full-bleed astryx-tab-list__edge--bleed',
-    isOutset.value && edge.value !== 'outsetEnd' && 'astryx-tab-list--outset-start astryx-tab-list__edge--outset-start',
-    isOutset.value && edge.value !== 'outsetStart' && 'astryx-tab-list--outset-end astryx-tab-list__edge--outset-end',
+    edge.value === 'bleed' && ['astryx-tab-list--full-bleed', tabListEdge.bleed],
+    isOutset.value && edge.value !== 'outsetEnd' && ['astryx-tab-list--outset-start', tabListEdge.outsetStart],
+    isOutset.value && edge.value !== 'outsetStart' && ['astryx-tab-list--outset-end', tabListEdge.outsetEnd],
     props.className,
   ),
 );
@@ -326,7 +326,7 @@ const stripAttrs = computed(() => {
 const stripClass = computed(() =>
   cx(
     'astryx-tab-strip',
-    'astryx-tab-list__edge-strip',
+    tabListEdge.strip,
     hasScroll.value && 'astryx-tab-strip--scroll',
     edge.value === 'bleed' && 'astryx-tab-strip--full-bleed',
     hasScroll.value && overflowStart.value && overflowEnd.value && 'astryx-tab-strip--fade-both',

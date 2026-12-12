@@ -56,6 +56,7 @@
 
 import {
   computed,
+  onBeforeUnmount,
   ref,
   useAttrs,
   watch,
@@ -64,7 +65,7 @@ import {
 import {cx, focusOutlineStyles, themeProps, toStyle, type XStyle} from '../../utils';
 import {useMobileKeyboard} from '../../composables/useMobileKeyboard';
 import {useScrollableArea} from '../../composables/useScrollableArea';
-import {useSheetGestures, type ScrimFade} from './useSheetGestures';
+import {sheetReducesMotion, useSheetGestures, type ScrimFade} from './useSheetGestures';
 import type {BottomSheetSnapPoint} from './BottomSheet.types';
 
 /**
@@ -168,7 +169,10 @@ const stateClass = computed(() => {
         'astryx-bottom-sheet--inactive',
       ];
     case 'exiting':
-      return ['astryx-bottom-sheet--closing'];
+      return [
+        'astryx-bottom-sheet--closing',
+        gestures.isCrossFadeExit.value && 'astryx-bottom-sheet--cross-fade',
+      ];
     default:
       return ['astryx-bottom-sheet--hidden'];
   }
@@ -310,7 +314,7 @@ function transitionTimeMs(value: string): number | null {
  */
 function waitForMotionEnd(
   panel: HTMLElement,
-  channel: 'transform' | 'opacity',
+  property: 'transform' | 'opacity',
   complete: () => void,
 ): () => void {
   const view = panel.ownerDocument.defaultView;
@@ -318,11 +322,6 @@ function waitForMotionEnd(
     complete();
     return () => {};
   }
-  const reduced = view.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
-  const property =
-    channel === 'transform' && reduced && view.matchMedia?.('(pointer: coarse)').matches === true
-      ? 'opacity'
-      : channel;
   const style = view.getComputedStyle(panel);
   const properties = style.transitionProperty.split(',').map(value => value.trim());
   const durations = style.transitionDuration.split(',').map(transitionTimeMs);
@@ -364,17 +363,13 @@ function waitForMotionEnd(
   panel.addEventListener('transitionend', handle);
   panel.addEventListener('transitioncancel', handle);
   if (style.transition.trim() === 'none' || panel.style.transition.trim() === 'none' ||
-      (reduced && property === 'transform') || (!unresolved && duration <= 0)) {
+      (!unresolved && duration <= 0)) {
     queueMicrotask(finish);
   } else if (!unresolved) {
     timer = setTimeout(finish, duration + 50);
   }
   return cleanup;
 }
-
-const isReducedMotion = (): boolean =>
-  sheetEl.value?.ownerDocument.defaultView
-    ?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
 let cancelMotionWait: (() => void) | null = null;
 /** 上一次提交的运动种类；同种运动不重复报告 start。 */
@@ -384,6 +379,7 @@ function clearMotionWait(): void {
   cancelMotionWait?.();
   cancelMotionWait = null;
 }
+onBeforeUnmount(clearMotionWait);
 
 // 对齐官方：retained 面板的下移对齐 + 手势位移合成后「命令式」写入元素
 // （不经响应式 style——拖拽期间手势直写元素，响应式系统看不到那些写入；
@@ -420,7 +416,7 @@ watch(
     if (kind === 'retained') {
       const motion = state.motion;
       // 对齐位移：reduced motion 下官方不对齐（alignmentOffset 取 0）。
-      const offset = isReducedMotion() ? 0 : state.alignmentOffset;
+      const offset = sheetReducesMotion(panel) ? 0 : state.alignmentOffset;
       const gestureless = panel.style.transform === '' || panel.style.transform.startsWith('translateY');
       if ((motion === 'aligning' || motion === 'fading') && offset > 0 && gestureless) {
         panel.style.transform = `translateY(${offset}px)`;
@@ -459,7 +455,8 @@ watch(
         });
         cancelMotionWait = () => stop();
       } else {
-        cancelMotionWait = waitForMotionEnd(panel, 'transform', () => {
+        const property = gestures.isCrossFadeExit.value ? 'opacity' : 'transform';
+        cancelMotionWait = waitForMotionEnd(panel, property, () => {
           if (activeMotion === 'exiting') activeMotion = null;
           emit('motionComplete', 'exiting');
         });
@@ -511,7 +508,7 @@ defineExpose({
     transform: translateY(0);
     opacity: 1;
     transition-property: transform, opacity;
-    transition-duration: var(--duration-medium);
+    transition-duration: calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
     will-change: transform, opacity;
     --_sheet-scrim-opacity: initial;
@@ -559,6 +556,9 @@ defineExpose({
   }
 
   @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
+    .astryx-bottom-sheet {
+      transition-duration: 0.01s, 200ms;
+    }
     @starting-style {
       .astryx-bottom-sheet {
         opacity: 0;

@@ -75,7 +75,7 @@
 | Indicator 接入（已落地） | **复用（无偏差）** | 官方 `useIndicator('checkbox')` → Vue 版同款；默认 visual/`data-*` 归 `components/Indicator`，loading Spinner 作为 children 传入 |
 | `indicatorScope` hover 通道 | Vue 映射（SSR 内部类 + 客户端镜像） | 官方 marker 是 StyleX 类；Vue 用内部类 `astryx-indicator__scope` 作 SSR 等价物，同时保留挂载后的 `data-astryx-indicator-scope` 镜像以兼容既有运行时/测试，Indicator CSS 两者都读。见 parity 报告 |
 | 触摸按压状态机 / 命中带 insets | 已接线 | 最近拥有控件盒的表面由共享控制器绘制，并锁定触摸期间的文字选择。长按结束时优先使用浏览器点击，必要时补发原生点击并防重。 |
-| `disabledMessage` 的 Tooltip | ✅ 已接线（2026-11-25） | 复用 `components/Tooltip`：SSR/水合首帧 VisuallyHidden 承载 id，水合后 Tooltip 内容 span 承载；hover/focus 挂整行 |
+| `disabledMessage` 的 Tooltip | 0.7.23 | `input` 的 `aria-describedby` 先指向隐藏文本，再指向浮层内的内容。整行响应悬停和聚焦，提示定位到复选框。 |
 | `labelIcon` 渲染 | 透传 FieldLabel（fixtures 未覆盖） | FieldLabel 的 Icon 解析面 |
 | `content: ''` ⚠️ / `width` ⚠️ | 工具级 | 见 parity 文档（引号归一化 / ADR-4 动态值） |
 

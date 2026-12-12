@@ -76,14 +76,9 @@
  *   `labelSpacing="spread"` 时行 `justify-content: space-between; width:100%`。
  * - 宽度走动态类 + 内联 CSS 变量（ADR-4 镜像 StyleX 编译形态）。
  *
- * 缺口（G1 触摸/命中测量；详见 docs/parity/Switch.md）：
- * - `FieldLabel` 未移植：内联等价标签标记 + 作用域限定在 `.astryx-switch-field`
- *   下的字段标签样式；Field 落地后删除。
- * - 触摸按压/拖拽手势（`useSwitchTouch`、按压控制器）：只输出官方 SSR 的
- *   `data-astryx-pressable` / `data-astryx-press-holds-drag` 标记与轨道/拇指的
- *   按压层 CSS，不驱动 JS 手势与手感动画。
+ * - 触摸按压及拖拽由 `useSwitchTouch` 与共享按压控制器处理。
  * - 禁用原因由 input 引用，整行响应 hover 与 focus，浮层锚定到 input。
- * - `labelIcon` / `labelTooltip` 交给 FieldLabel 渲染。
+ * - 标签、说明和图标由共享 FieldLabel 渲染。
  */
 
 import {
@@ -589,6 +584,7 @@ defineExpose({
     .astryx-switch {
       position: relative;
       isolation: isolate;
+      transition-duration: 0s;
     }
     .astryx-switch--sm,
     .astryx-switch--md {
@@ -597,10 +593,7 @@ defineExpose({
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-switch {
-      transition-duration: 0;
-    }
-    .astryx-switch-thumb {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
   @media (forced-colors: active) {
@@ -724,8 +717,13 @@ defineExpose({
     justify-content: center;
     border-radius: 50%;
     transition-property: transform, width, height;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-switch-thumb {
+      transition-duration: 0s;
+    }
   }
   @media (pointer: coarse) {
     .astryx-switch-thumb {
@@ -893,7 +891,7 @@ defineExpose({
   .astryx-switch-field__label-wrapper--md {
     min-height: 24px;
   }
-  .astryx-switch-field__description {
+  :where(.astryx-switch-field__label-wrapper) .astryx-field-label__description {
     font-family: var(--font-family-body);
     font-size: var(--text-supporting-size);
     line-height: var(--text-supporting-leading);

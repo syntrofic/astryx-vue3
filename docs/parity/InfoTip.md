@@ -12,8 +12,9 @@
 
 ## parity:dom
 
-`fixtures 4 / ❌ 0`：`<button type=button aria-label aria-describedby aria-expanded>` +
-`<template>` marker；图标为已移植的 Icon 组件。
+4 个 SSR 用例均通过。0.7.23 的按钮使用 `aria-describedby` 引用隐藏的提示文本。
+显示时该 ID 由浮层首个内容节点接替，`aria-controls` 则指向外层 `role="tooltip"`。
+隐藏后移除 `aria-controls`，保留描述。`aria-expanded` 表示是否钉住提示。
 
 ## 已登记偏差
 
@@ -21,8 +22,6 @@
 | --- | --- | --- | --- |
 | 1 | 默认 label | 已接线：`label ?? t('@astryx.infoTip.label')`（`InfoTip.generated` 英文回退） | 有 Provider 时跟随 locale；无 Provider 时仍为 `More information` |
 | 2 | 触摸热区 | ✅ 已接线（2026-11-25）：`useTouchHitArea(true)` + 按钮 `::after` 命中带（`docs/parity/composables.md` §5） | 粗指针下向 44px 扩张且不抢邻居；无 |
-| 3 | 事件边界 | `stopInReactTree` 无 Vue 等价；click 仅 preventDefault | 包裹在可点击行/卡片内时，原生 click 仍会冒泡（Vue 原生事件语义，非合成阻断） |
+| 3 | 事件边界 | Vue 使用 `preventDefault()` 和 `stopPropagation()` | 阻止激活父级可点击区域，原生冒泡监听器也会受到影响。 |
 | 4 | 稳定类 | 官方无 themeProps 目标 | 沿用官方现状：无 `.astryx-info-tip` 稳定类，仅有内部 BEM 类 |
-| 5 | 按住/预览细节 | 依赖 Tooltip 的简化触摸与 press 处理 | 与 Tooltip 偏差 1–4 一致 |
-
-InfoTip 点击会阻止向外层可点击行、卡片或标签冒泡。Escape 仍由共享 Tooltip 关闭栈处理。本轮未运行验收。
+| 5 | 按住与预览 | 使用共享 Tooltip 控制器及 Escape 关闭栈 | 真机触摸与读屏器播报仍需分别验证。 |

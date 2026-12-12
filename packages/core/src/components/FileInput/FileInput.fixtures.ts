@@ -6,10 +6,8 @@
 // useOptimistic(value) / optimisticValue 在 SSR 下均返回该值）。
 //
 // 未进入 fixtures 的分支（原因见 docs/parity/FileInput.md）：
-// - 选中文件后的清除按钮：Button 的 tooltip 层在 SSR 产生「悬空 id」
-//   （aria-describedby 指向未渲染的层），两侧 id 无法归一化；
-// - disabledMessage / statusVariant='tooltip'：Tooltip 层的悬空 id 同上，
-//   且 Vue 版 tooltip 表面为 TEMP-PENDING。
+// - 可清除文件的交互行为由组件单测覆盖。
+// - disabledMessage / statusVariant="tooltip" 的描述在浮层挂载前由隐藏文本提供。
 
 const file = (name: string) => ({name}) as unknown as File;
 

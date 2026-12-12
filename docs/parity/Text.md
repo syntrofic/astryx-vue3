@@ -82,16 +82,16 @@ Heading.vue 因是实际使用点而重复声明——Vue 无法跨组件复用�
 
 | 位置 | 依赖 | 当前状态 | 后续 |
 | --- | --- | --- | --- |
-| `Text/TruncationTooltip.vue` | **Tooltip / Layer** | ✅ 已接线（2026-11-25）：直接组合 `<Tooltip anchor placement>`（sibling 模式），内容 span 保留 `truncationTooltipStyles.content` 声明；首次交互由 `is-default-open` 交接 | `TooltipPresentInterestContext` + 模块懒加载属性能项（G15），无行为缺口 |
+| `Text/TruncationTooltip.vue` | **Tooltip / Layer** | 0.7.23 用 `TruncationTooltipSurface` 关闭重复描述，`TooltipPresentInterestContext` 交接首次交互。 | 原有描述不变 |
 | `Text/textClampContext.ts` | **Layer/layerScopedContext** | **TEMP-PENDING（G12）**：普通 `InjectionKey`（默认 false）。官方 layer-scoped，Layer 边界会重置为 false | G12 落地后改 layer-scoped |
 | `useTruncation` | **sharedResizeObserver / sharedMutationObserver** | 复用共享观察器，尺寸或文本变化时重测 | 本轮未跑自动验收 |
-| `Text/useTruncationTooltipInterest.ts` | Tooltip 模块加载器 | 无懒加载；挂载即响应触发交互 | 同 G15（性能项） |
+| `Text/useTruncationTooltipInterest.ts` | Tooltip 模块加载器 | 通过 `createModuleLoader` 按需加载提示组件。 | 聚焦、悬停与轻点各自记录首次交互。 |
 
 ## 未覆盖 / 已知限制
 
-- 截断 tooltip 的完整行为（Tooltip 的定位翻转/碰撞检测、触摸 tap recognizer）未做 L5 视觉回归；
-  组件已接 Tooltip/Layer，单测覆盖「SSR 不挂载 tooltip」与「挂载后渲染 role=tooltip 层 +
-  aria-describedby 指向层 id」。L2 仍只比较 SSR 首帧。
+- 0.7.23 的截断提示沿用共享 Tooltip 的浮层行为。默认提示只补充视觉内容，
+  保留文本原有的 `aria-describedby`。单测覆盖 SSR、首次挂载和已有描述。
+  定位碰撞与真机触摸识别仍需独立验证。
 - `_astryx-text-overflow-wrap` 私有变量（官方容器传递 `overflow-wrap: anywhere`）由 Text 读取；
   传递方（Banner/EmptyState 等容器）尚未移植，暂无法端到端验证。
 - `useTruncation` 的 `isExpanded` 分支逻辑已移植，但暂未有消费者（Lightbox 未移植）。

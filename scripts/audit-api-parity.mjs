@@ -57,6 +57,9 @@ if (flag('--legacy') && !flag('--entries')) throw new Error('--legacy requires -
 if (flag('--core-next') && (flag('--entries') || flag('--tree'))) {
   throw new Error('--core-next is a separate Core-only audit. Do not combine it with --entries or --tree.');
 }
+if (flag('--strict') && !(flag('--literals') && flag('--records'))) {
+  throw new Error('--strict requires --literals and --records as well as --signatures');
+}
 if (STRICT_SIGNATURES && ((!flag('--entries') && !flag('--core-next')) || !flag('--signatures'))) {
   throw new Error('--strict-signatures requires --entries or --core-next, plus --signatures');
 }
@@ -72,10 +75,21 @@ if (flag('--entries') || flag('--core-next')) {
     records: flag('--records'),
     signatures: flag('--signatures'),
   });
-  fs.writeSync(1, JSON.stringify(report, null, 2) + '\n');
-  process.exitCode = report.reports.some(item => item.gaps.length || STRICT_SIGNATURES && [
-    item.callSignatures.differences, item.callSignatures.unresolved, item.callSignatures.unresolvedUpstream,
-  ].some(results => results.length)) ? 1 : 0;
+  fs.writeFileSync(1, JSON.stringify(report, null, 2) + '\n');
+  for (const item of report.reports) {
+    const blocked = [...item.gaps];
+    const checks = STRICT_SIGNATURES ? [item.callSignatures] : [];
+    if (flag('--strict')) checks.push(item.literalTypes, item.recordTypes);
+    for (const check of checks) {
+      blocked.push(...check.differences, ...check.unresolved, ...(check.unresolvedUpstream ?? []));
+    }
+    if (STRICT_SIGNATURES) {
+      const {matched, vueAdaptations} = item.callSignatures;
+      console.error(`${item.name} · ${item.entries} entries · ${item.values + item.types} exports · ${matched} matching calls · ${vueAdaptations.length} Vue mappings · ${blocked.length} blockers`);
+      for (const {key, name} of blocked) console.error(`  ${key}  ${name}`);
+    }
+    if (blocked.length) process.exitCode = 1;
+  }
   process.exit();
 }
 

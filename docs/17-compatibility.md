@@ -1,123 +1,60 @@
-# Astryx Vue 3 v0.7.19 兼容性复核
+# Astryx v0.7.23 替换与验证
 
-本版适用于 Vue 3.5。已有 Vue 项目可保留 `@syntrofic/*` 导入路径，用 [GitHub 构建归档](15-github-release.md) 替换旧依赖。静态示例自带 Vue、组件、样式与字体。React 应用需要迁移 JSX、Hooks、ref、插槽事件和 StyleX。版本号独立于上游。
+[Syntrofic 的 GitHub Releases](https://github.com/syntrofic/astryx-vue3/releases) 从 v0.7.20 开始提供两份独立的 Web 归档。两份的对照版本均为 [Meta Astryx v0.7.23](https://github.com/meta/astryx/tree/3141e144832bf0e10a9ab9ffceb3b5e2dac395d1)，对应上游提交 `3141e144832bf0e10a9ab9ffceb3b5e2dac395d1`。外层发布版本号与上游各模块的版本号独立。
 
-## 对照范围
+## 选择归档
 
-- 以 [Astryx v0.7.17](https://github.com/meta/astryx/tree/v0.7.17) 为行为基准。对比 Core、Lab、Charts、Rich Text、Vega 的入口、导出种类和签名。七套主题沿用该基准，补入新版控件边框变量和拖拽图标。
-- 另对 [v0.7.23 Core](https://github.com/meta/astryx/tree/v0.7.23/packages/core) 扫描入口。升级到 Core 的 CommentPin、SelectableCardGroup、TransferList 家族保留原 Lab 别名。新版交互包括日期范围底部面板、TabList 的 edge、重排手柄、时间戳链接、聊天发送图标和移动导航的 xstyle。
-- [参考入口选择](../scripts/parity/reference-component-entrypoints.mjs) 列出独立按 0.7.23 渲染的组件，包括内嵌 ChatSendButton 的 ChatComposer。其余组件沿用原基准。视觉复核覆盖的主题为 neutral light。
+- **保留已有 React 代码**。使用 `astryx-react-v0.7.20.tar.gz`。它包含从固定提交构建的 Core、Lab、Charts、Rich Text、Vega、七套主题和 CLI，保留原有入口、类型声明、JSX、Hooks、CSS、组件引用及程序式 CLI。切换依赖来源时保留项目自己的 React、React DOM、StyleX 与所需的集成依赖。
+- **在 Vue 3.5 中使用**。使用 `astryx-vue3-v0.7.20.tar.gz`。现有 Vue 应用可继续导入 `@syntrofic/*`。运行 `node vendor/astryx-vue3/link.mjs --astryx` 还可使用 `@astryxdesign/*`。Vue 模式下的组件按 Vue 语义运行，子内容、回调、ref 和组合函数分别使用插槽、事件、模板引用及 Vue 响应式约定。原样运行 React 源码请选择上方 React 归档。
+- **纯静态示例**。Vue 归档自带运行时、主题、字体与 `browser.html`，可从本地 HTTP 服务加载。
 
-## API 结果
+按[接入指南](15-github-release.md)下载对应的归档和 SHA-256 清单。链接器在本地运行，不从注册表下载 Astryx。重装项目依赖后要重建链接。两份归档不可同时占用同一个 `@astryxdesign/*` 命名空间。这里的范围是 Web 运行模块、主题和 CLI，单独的构建工具包和 React Native 不在归档内。
 
-按「包、入口、符号」计数，同一符号可能出现在根入口及子路径。导出检查核对名字和类型或值的种类。签名检查单独比对参数、返回值和组件属性，并记录 Vue 适配。
+## Vue 静态接口审计
 
-| 对照 | 入口 | 导出记录 | 缺失 | 签名差异 | 未解析签名 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 0.7.17 五个模块 | 180 | 4,048 | 0 | 68 | 0 |
-| 0.7.23 Core | 181 | 3,591 | 22 个 internal 导出 | 47 | 18 个 internal 签名 |
+`pnpm audit:api` 对照五个模块，按模块、入口、符号计数。根入口与子路径可能重复导出同一符号。检查涵盖导出名与类型或值的种类、能解析为字面量集合或记录的类型，以及参数、返回值、组件属性与可调用签名。无缺失导出、未解析调用签名或映射后签名差异。
 
-新版 453 项字面量类型匹配。47 条签名差异中 39 条在公开入口，8 条在 internal。旧版五处字面量差异来自新版图标和颜色令牌。下方清单保留严格检查结果。兼容旧 Lab 写法的额外属性也会产生差异，例如 `selectionMode`、`noResultsText` 和 `avatarSrc`。使用 PowerSearch、表格筛选、动画和主题扩展前应检查参数及返回类型。
+| 模块 | 入口 | 导出记录 | 同形签名 | Vue 适配签名 |
+| --- | ---: | ---: | ---: | ---: |
+| Core | 181 | 3,591 | 357 | 724 |
+| Lab | 1 | 389 | 22 | 97 |
+| Charts | 1 | 73 | 10 | 21 |
+| Rich Text | 2 | 29 | 8 | 4 |
+| Vega | 1 | 20 | 2 | 1 |
+| 合计 | 186 | 4,102 | 399 | 847 |
 
-## 已知边界
+491 条字面量记录和 351 条对象记录通过检查，其中 2 条对象记录应用了 Vue 映射。1,246 条签名中，847 条需要渲染器适配。例子包括 `ReactNode` 对应 Vue 子内容，DOM 事件处理器对应原生事件，React 的 `RefObject` 对应组件或元素引用。映射要求输入、结果和绑定来源符合相应规则。表格虚拟滚动的推断结果另检查 `tableProps` 的字段、数据提供函数和 `scrollToCell` 方法。脚本保留适配前的属性差异与适配后的判定。静态审计覆盖所列接口，无法代替业务运行验证。
 
-- DateRangeInput 可选底部面板，支持预载、取消、预设、草稿和确认。面板使用双月 Calendar，缺少 0.7.23 的虚拟月份滚动与固定星期标题。默认沿用同步弹出层。
-- 普通 List 省略 `handle` 时保留 0.7.17 图形。传 `handle: {}` 或使用 TransferList 启用新版拖拽手柄。
-- React 的 DOM ref 对应 Vue 模板引用。SelectorOption 和 TransferListSelector 暴露 `el`。自定义 JSX 渲染函数、React Hook 与 StyleX 编译配置仍需改写。
-- 完整的屏幕阅读器体验、触摸设备上的系统键盘与手势需按[真机清单](14-manual-device-checklist.md)另测。自动跳过的场景不计入通过数。
+## 发布门槛
 
-## 发布校验
+[发布工作流](https://github.com/syntrofic/astryx-vue3/actions/workflows/github-release.yml) 在预检和标签构建中执行以下步骤。每次运行的 `astryx-api`、`browser-visual`、`browser-states`、`browser-interactions` 产物保留该提交的报告。跳过和不适用场景分别统计。
 
-[发布工作流](../.github/workflows/github-release.yml) 检查类型、生成文件、单元测试、CLI、主题、CSS 声明、SSR DOM、静态及交互态截图、跨引擎交互。发布前还从归档新建项目验证导入、源码复制、类型、Vite、SSR、离线 Chromium 交互与校验和。查看[各次执行](https://github.com/syntrofic/astryx-vue3/actions/workflows/github-release.yml)的日志与浏览器报告可区分失败和不适用的场景。
-
-本轮在候选版本上执行了以下复核。标签对应的发布日志记录最终执行结果。
-
-| 复核 | 范围及注意事项 |
-| --- | --- |
-| 组件及脚本 | 3,811 条 Vitest 测试、9 条 CLI 测试。 |
-| 样式及渲染 | 281 项主题清单校验、108 组 CSS 声明和 2,430 条 SSR DOM 对照。CSS 检查提示一组覆盖不足、六组可能的占位规则以及六组已登记的不适用样式。 |
-| Chromium 像素 | 2,379 条可比较的静态截图和 623 条交互态截图。另有 51 条静态、352 条交互态不可比。CommentPin、SelectableCardGroup、TransferList 家族尚无独立的静态对照样例，使用组件测试和 CSS 检查。 |
-| 跨浏览器 | Chromium、Firefox、WebKit 桌面与两种模拟移动触屏环境，115 项通过，25 项因场景或设备能力跳过。 |
-| GitHub 归档 | 独立项目验证 261 个原生 ESM 导入与 185 个源码复制计划。七套主题的浅色、深色共 14 种组合均能在无外网的 Chromium 中加载并响应点击。 |
-| 无障碍及 RTL | Chromium 无障碍树对照 16 组场景，每侧 353 个归一化节点均一致。Carousel 滚动方向和 Lightbox 排序通过定向 RTL 验证。 |
-
-[全站 axe 扫描](https://github.com/syntrofic/astryx-vue3/actions/runs/48950318183) 基于候选提交 `eee6c33`，完成 3,029 个场景、202 个组件。对照仓库既有基线，新增 0 项，仍检出 62 项已知问题。该次扫描早于选择器模板引用和聊天输入边框的最终调整。
+- 对照同一版的官方组件、CSS、七套主题、图标和消息目录，执行 SSR DOM、样式声明、静态截图与交互态截图比对。SSR 只归一化框架生成的结构、标识符和样式表示，保留调用方 ID 和引用关系。像素对照使用 Chromium 的 neutral 浅色主题。隐藏层、无法独立渲染的子部件及不可触发的状态不算通过。
+- 执行 TypeScript、Vue 与 CLI 测试，以及 Chromium、Firefox、WebKit 的桌面和模拟触屏交互。真机输入法、辅助技术和系统手势仍需[设备验收](https://github.com/syntrofic/astryx-vue3/blob/syntrofic-ui/docs/14-manual-device-checklist.md)。
+- 从实际 Vue 归档新建消费项目，核对两个命名空间下的 264 个原生 ESM 导入、七套主题、字体、样式、SSR、类型、生产 Vite 构建、源码复制及断网 Chromium 点击。
+- 从实际 React 归档新建消费项目，核对上游构建文件与依赖来源、209 个原生 ESM 导入、原版 CLI 命令与程序式入口、主题、SSR、Rich Text、Vega 及 TSX 正反例。
+- 所有检查通过后，发布任务再次核对版本标签、提交和两个 SHA-256 校验值，仅上传到 GitHub Releases。
 
 ## 复现
 
-在仓库根目录运行。两个严格检查会因下方列出的差异返回非零退出码，完整细节保留在 JSON。入口报告较大，建议写在忽略的目录中。
+在已安装开发依赖的工作区运行以下命令。源码审计校验固定提交中的文件哈希。开发、对照与构建环境使用 pnpm，消费归档时无需安装 Astryx 的 npm 包。
 
 ```sh
-pnpm install --frozen-lockfile
 pnpm setup:reference
-pnpm exec playwright install chromium webkit firefox
-mkdir -p .tools/review
-git clone --depth 1 --branch v0.7.17 https://github.com/meta/astryx.git .tools/upstream
-node scripts/audit-api-parity.mjs --entries .tools/upstream --literals --records --signatures --strict-signatures > .tools/review/baseline-release.json
-node scripts/audit-api-parity.mjs --core-next --literals --records --signatures --strict-signatures > .tools/review/next-release.json
-pnpm release:github
-pnpm release:verify --browser
+git clone --depth 1 --branch v0.7.23 https://github.com/meta/astryx.git .tools/upstream-0.7.23
+pnpm --silent run audit:api > astryx-api.json
+pnpm check:themes
 pnpm check
-PARITY_VISUAL_OUTPUT_DIR=.tools/review/visual pnpm parity:visual
-PARITY_VISUAL_OUTPUT_DIR=.tools/review/states pnpm parity:visual:states
-pnpm test:browser --output .tools/review/matrix
-node scripts/parity/a11y-tree-compare.mjs --output .tools/review/trees
+pnpm exec playwright install chromium firefox webkit
+pnpm parity:visual --threshold=0 --channel=0
+pnpm parity:visual:states --threshold=0 --channel=0
+pnpm test:browser
 ```
 
-## 严格检查差异清单
+## 旧项目
 
-下表按符号合并多处入口，保留各入口的路径。标记 `.` 表示模块根入口。
+0.7.17 与 0.7.23 的接口不同。保留部分旧版入口和调用方式，例如 Lab 的 `TourStep` 组件以及迁入 Core 的 `CommentPin`、`SelectableCardGroup`、`TransferList` 家族。使用旧版的项目需要复核升级变化，尤其是筛选、表格插件、图标和主题。若要单独评估旧版，请在另一个目录检出 v0.7.17 并执行以下命令。这个报告与当前发布门槛分开。
 
-### 0.7.23 Core
-
-| 模块 | 结果 | 入口 | 涉及符号 |
-| --- | --- | --- | --- |
-| core | 导出缺失 | `./internal/reorder` | `isReorderHandle` |
-| core | 导出缺失 | `./internal/reorderHandle.stylex` | `reorderHandle` |
-| core | 导出缺失 | `./internal/touch` | `ReducedMotionCrossFade`、`playReducedMotionCrossFade`、`useFocusAcrossSwap` |
-| core | 导出缺失 | `./internal/module-loader` | `ModuleLoader`、`createModuleLoader` |
-| core | 导出缺失 | `./internal/tour` | `containsAlongFlatTree`、`deepActiveElement`、`focusRegionAround`、`getActiveModalOutlet`、`getFocusableElements`、`isHTMLElement`、`isModalDialog`、`isShownAsPopover`、`layerClickBoundary`、`matchesMediaQuery`、`precedes`、`readsPopoverSource`、`takesFocusAsIs`、`useIsomorphicLayoutEffect`、`usePopoverInternal` |
-| core | 对象类型 | `.`、`./CommentPin` | `CommentUser` |
-| core | 调用签名 | `.` | `createAnimator` |
-| core | 调用签名 | `.`、`./CommentPin` | `CommentPin` |
-| core | 调用签名 | `.`、`./Collapsible` | `useCollapsible` |
-| core | 调用签名 | `.`、`./SelectableCard` | `SelectableCard` |
-| core | 调用签名 | `.`、`./SelectableCardGroup` | `SelectableCardGroup` |
-| core | 调用签名 | `.`、`./Icon` | `getIconRegistry` |
-| core | 调用签名 | `.`、`./Table` | `toSearchFilters`、`useTableFiltering` |
-| core | 调用签名 | `.`、`./PowerSearch` | `PowerSearch`、`PowerSearchFilterEditor`、`PowerSearchToken`、`createPowerSearchConfig`、`resolveOperatorLabel`、`usePowerSearchConfig` |
-| core | 调用签名 | `.`、`./TransferList` | `TransferList`、`TransferListSelector` |
-| core | 调用签名 | `.`、`./Layer`、`./Popover` | `usePopover` |
-| core | 调用签名 | `.`、`./hooks` | `useAnimator` |
-| core | 调用签名 | `.`、`./theme` | `Theme` |
-| core | 调用签名 | `./PowerSearch/utils` | `formatFilterValue` |
-| core | 调用签名 | `./internal/reorder` | `ListReorderScope`、`useListReorderScope` |
-| core | 调用签名 | `./internal/touch` | `animatorFor`、`createMotionEngine`、`mapProgress`、`prepareFocusReturnOnRemoval` |
-| core | 调用签名 | `./internal/line-clamp` | `TruncationTooltip`、`useTruncationTooltipInterest` |
-| core | 未解析 | `./internal/reorder` | `isReorderHandle` |
-| core | 未解析 | `./internal/touch` | `playReducedMotionCrossFade`、`useFocusAcrossSwap` |
-| core | 未解析 | `./internal/module-loader` | `createModuleLoader` |
-| core | 未解析 | `./internal/tour` | `containsAlongFlatTree`、`deepActiveElement`、`focusRegionAround`、`getActiveModalOutlet`、`getFocusableElements`、`isHTMLElement`、`isModalDialog`、`isShownAsPopover`、`layerClickBoundary`、`matchesMediaQuery`、`precedes`、`readsPopoverSource`、`takesFocusAsIs`、`usePopoverInternal` |
-
-### 0.7.17 五个模块
-
-| 模块 | 结果 | 入口 | 涉及符号 |
-| --- | --- | --- | --- |
-| core | 字面量 | `.`、`./Icon` | `IconName` |
-| core | 字面量 | `.`、`./theme`、`./theme/tokens.stylex` | `ColorVarName` |
-| core | 对象类型 | `.`、`./Icon` | `ComponentIconSlotMap` |
-| core | 调用签名 | `.` | `createReorderable` |
-| core | 调用签名 | `.`、`./Avatar` | `Avatar`、`resolveSize` |
-| core | 调用签名 | `.`、`./AvatarGroup` | `AvatarGroup`、`useAvatarGroup` |
-| core | 调用签名 | `.`、`./Carousel` | `Carousel` |
-| core | 调用签名 | `.`、`./DateRangeInput` | `DateRangeInput` |
-| core | 调用签名 | `.`、`./SelectableCard` | `SelectableCard` |
-| core | 调用签名 | `.`、`./Icon` | `Icon`、`getExtendedIcon`、`getIcon`、`getIconRegistry`、`registerIcons`、`useIcon` |
-| core | 调用签名 | `.`、`./TabList` | `TabList` |
-| core | 调用签名 | `.`、`./Timestamp` | `Timestamp` |
-| core | 调用签名 | `.`、`./theme` | `Theme`、`defineTheme`、`generateAdaptationCSS`、`generateOnMediaCSS`、`generateThemeCSS`、`generateThemeRulesSplit`、`getRegisteredTheme`、`getRegisteredThemes`、`isDefinedTheme`、`registerTheme` |
-| core | 调用签名 | `.`、`./theme`、`./theme/tokens` | `resolveThemeToken`、`resolveThemeTokens`、`tokenVar` |
-| core | 调用签名 | `./internal/reorder` | `adaptReorderable`、`reorderableOptions` |
-| lab | 对象类型 | `.` | `CommentPinParticipant` |
-| lab | 调用签名 | `.` | `CommentPin`、`SelectableCardGroup`、`TransferList`、`TransferListSelector`、`getChartColors` |
-| charts | 调用签名 | `.` | `getChartColors` |
+```sh
+node scripts/audit-api-parity.mjs --legacy --entries .tools/upstream-0.7.17 --literals --records --signatures --strict > legacy-api.json
+```

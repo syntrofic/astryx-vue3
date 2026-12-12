@@ -26,7 +26,7 @@ export const fixtures = [
   {name: 'steppers-at-min', props: {label: 'Qty', value: 0, min: 0, hasNumberSteppers: true}},
   {name: 'steppers-at-max', props: {label: 'Qty', value: 10, max: 10, hasNumberSteppers: true}},
   {name: 'clear-null', props: {label: 'Qty', value: null, hasClear: true}},
-  // 清除按钮可见：Button tooltip="Clear" 的 SSR 注入（悬空 aria-describedby + 哨兵）。
+  // 清除按钮的可访问名称包含本地化提示，保留浮层标记并省略重复描述。
   {name: 'clear-with-value', props: {label: 'Qty', value: 5, hasClear: true}},
   {name: 'status-error', props: {label: 'Qty', value: 5, status: {type: 'error', message: 'Bad'}}},
   {name: 'status-warning', props: {label: 'Qty', value: 5, status: {type: 'warning', message: 'Careful'}}},

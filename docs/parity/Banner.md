@@ -44,31 +44,28 @@
 
 | 偏差 | 原因 | 影响 |
 | --- | --- | --- |
-| （无）内置控件 tooltip 已随 Button 接线完成 | — | 关闭/展开按钮的 `aria-describedby`、惰性 `<template>` 哨兵与浮层行为均与官方一致 |
+| 内置控件提示 | 复用 Button 的名称去重 | 关闭与展开按钮保留可见提示，避免重复朗读。 |
 | 富 ReactNode props 映射为同名插槽 | ADR-5 | 标量 props（parity fixtures 形态）行为一致 |
 | 内部类 `astryx-banner__*` | ADR-1 | 不承诺稳定；主题契约在 8 个 `.astryx-banner*` target 类 + data-* |
 | title/description 间的空格文本节点 | 官方为 Flex 单行主题保留 | Vue 用条件文本节点复刻，归一化后不影响 parity |
 
 ## 内置控件（Button tooltip）的 SSR 注入
 
-官方 Banner 给两个内置按钮传 `tooltip`（`Banner.tsx:767-820`）：展开/收起按钮的 tooltip 与可访问名
-相同（都是 "Expand"/"Collapse"），关闭按钮的 tooltip 是 "Dismiss" 而可访问名是
-"{dismiss} {title}"（非字符串 title 时两者相同）。因此 SSR 分别为：
+0.7.23 的 Banner 让关闭按钮使用包含匹配。例如 `Dismiss Update` 已经包含 `Dismiss`，
+因此按钮有可见提示，但不追加描述 ID，也不输出隐藏描述副本。展开和收起按钮的提示与名称相同。
+两类按钮各保留一个 `<template>` 供浮层首次展示时使用。
 
 | fixture | React（官方） | Vue | 结果 |
 | --- | --- | --- | --- |
-| `is-dismissable` | 关闭按钮 `aria-describedby` + 1 个 `<template>` | 同 | ✅ |
+| `is-dismissable` | 关闭按钮无额外描述，1 个 `<template>` | 同 | ✅ |
 | `collapsible-with-content` | 开关按钮**无** describedby + 1 个 `<template>` | 同 | ✅ |
-| `collapsible-dismissable` | 开关（无 describedby）+ 关闭（有 describedby）+ 2 个 `<template>` | 同 | ✅ |
+| `collapsible-dismissable` | 开关及关闭按钮均无额外描述，2 个 `<template>` | 同 | ✅ |
 | `collapsible-default-open` | 内容区 `id` + 开关 `aria-controls` 指向它 | 同（L2 按文档顺序归一化 id） | ✅ |
 | `dismissable-non-string-title` | 关闭按钮无 describedby + 1 个 `<template>` | 同 | ✅ |
 
-这正是 w9-parity-ids 撤回的 3 条 fixture 被撤回的原因（当时 Vue Button 的 tooltip 注入是
-（当时 Button 的 tooltip 注入尚未接线，真实缺口而非归一化问题）；Button 接线后全部转绿，并额外锁定 2 条边界分支。
-实现与 id 归一化说明见 `docs/parity/Button.md`「tooltip 的 SSR 注入」。
+早期撤回的 3 条用例在接入 Button 后已恢复。当前描述规则见 [Button](Button.md)。
 
 ## 未覆盖 / 后续
 
-- 内置控件的 tooltip **浮层交互**（hover 后 hint 出现/关闭）继承 Tooltip 子系统的裁剪版语义
-  （触摸手势细节、按住 pin/播报未移植，见 `docs/parity/Tooltip.md`）；SSR/DOM 与 ARIA 连线已逐字符一致。
+- 真实触摸动作及辅助技术播报需要真机复核。提示交互由 [Tooltip](Tooltip.md) 处理。
 - 关闭/展开的交互行为（emit dismiss、焦点返还、可折叠受控/非受控）由 `Banner.test.ts` 覆盖。

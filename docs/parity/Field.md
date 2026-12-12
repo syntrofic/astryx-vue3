@@ -21,10 +21,11 @@
      从 `Field/index.ts` 导出（与官方导出集合一致）。实现：Button ghost/sm/icon-only +
      `.astryx-input-clear-button` 主题 target（`height:20px; flex-shrink:0` 声明在本组件
      SFC，inputStyles.css 的共享副本保留）+ `.astryx-input-clear-icon` 图标 target +
-     `useFieldTranslator` 的 `@astryx.inputClearButton.tooltip`（"Clear"）+ 真实
-     `components/Tooltip`（sibling 模式，hover/focus/Escape/外部按下）+ 官方
-     `isTooltipName` 规则（tooltip 文案 === 可访问名时省略 `aria-describedby`）+
-     非触摸 pointerdown 的 `preventDefault` 语义。parity:dom 3/3、单测 8 例。
+     `useFieldTranslator` 的 `@astryx.inputClearButton.tooltip`（英文为 “Clear”）。
+     0.7.23 的 `InputClearButton` 通过 `buttonTooltipInName` 启用包含匹配。
+     当可访问名称为 “Clear Search” 时，提示已经在名称中，不追加 `aria-describedby`。
+     若名称为 “Reset value”，则引用隐藏的 “Clear” 文本，首次显示后引用浮层内容。
+     非触摸 pointerdown 仍调用 `preventDefault`。历史记录为 parity:dom 3/3、单测 8 例。
      **触摸命中带已接线（W11-hitArea，2026-11-25）**：`Button/buttonHitArea.ts` →
      `composables/buttonHitArea.ts`（InjectionKey + `provideButtonHitArea`）；
      `InputClearButton.vue` 提供 `CLEAR_BUTTON_HIT_AREA`（`PART_REACH=2` +

@@ -3,7 +3,7 @@
 本项目是 [Astryx Design System](https://astryx.atmeta.com/)（Meta 开源，React 19 + StyleX，174 个组件）的 **Vue 3 迁移版**。
 目标是：**与官方在 API、DOM 结构、数据属性、视觉表现（设计令牌/主题）上完全一致**，同时符合 Vue 的惯用写法。
 
-> 当前工作树的停工点、剩余项和接手步骤见 [2026-11-26 状态交接](12-status-handover.md#接手入口)。本文的实测统计对应 2026-11-25 的验收快照。
+> 当前实现以 [Astryx v0.7.23](https://github.com/meta/astryx/tree/v0.7.23) 为准。见[兼容性复核](17-compatibility.md)与[GitHub 接入](15-github-release.md)。下方带日期的统计及[旧交接记录](12-status-handover.md)是此前的开发快照。
 
 ---
 
@@ -17,14 +17,14 @@
 | L4 主题可换肤 | 使用官方 `theme.css` 后，`data-variant`/`data-size` 等反射属性驱动的主题覆盖生效 | 主题快照用例 + L5 视觉回归（7 套 theme.css 逐字节 vendor） |
 | L5 视觉一致 | 同一 fixtures 的官方 React SSR 与 Vue SSR 当场渲染、逐像素比对（首帧）；交互态由独立 harness 覆盖 10 个代表组件 | `pnpm parity:visual`（实测 2371 ✅ / 0 ❌ / 51 ➖）+ `parity:visual:states`（623 ✅ / 0 ❌，10/10）；方法与限制见 [06-verification.md](06-verification.md) §3 |
 
-> 一致性以**官方 npm 包 `@astryxdesign/core@0.7.17` 的源码与预构建 CSS** 为唯一事实来源，不靠截图猜测。
+> 一致性以**官方 npm 包 `@astryxdesign/core@0.7.23` 的源码与预构建 CSS** 为唯一事实来源，不靠截图猜测。
 
 ## 2. 事实来源（Reference）
 
 `.reference/` 下安装了官方包（已 gitignore，可重建）：
 
 ```bash
-pnpm run setup:reference   # 在 .reference/ 中安装 @astryxdesign/core@0.7.17 等
+pnpm run setup:reference   # 在 .reference/ 中安装 @astryxdesign/core@0.7.23 等
 ```
 
 | 路径 | 内容 |

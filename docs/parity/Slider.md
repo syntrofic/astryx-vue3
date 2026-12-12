@@ -31,26 +31,16 @@
     Vue 同形态内联 `--x-transform: translate(-50%, 0px)` + 类规则；
   - mark 位置：**内联属性** `inset-inline-start: calc(25% + 5px)` / `bottom: ...`；
   - 触摸目标 inset：仅在粗指针（客户端）内联，SSR 与官方同为无内联。
-- 值 tooltip（默认 `valueDisplay="tooltip"`）：每个 thumb 先渲染一个
-  `aria-hidden` 的值锚点 `span`（`--_slider-progress`），thumb 之后是官方 useTooltip +
-  Layer 的惰性 `<template></template>` 哨兵；thumb 的 `aria-describedby` 指向该层 id
-  （关闭态为悬空引用，与官方 SSR 逐字符一致）。
-- `disabledMessage`：aria-describedby 指向禁用原因 tooltip 层（`_R_0H5_`），值 tooltip
-  被抑制；`isRequired` 追加 VisuallyHidden "Required" 的 id；`description` / `status`
-  的 describedby 顺序与官方一致。
+### 0.7.23 的数值和禁用说明
 
-### 悬空 layer id 的处理（与官方逐字符对齐）
+默认 `valueDisplay="tooltip"` 为每个滑块渲染独立定位锚点、值描述和浮层标记。
+`useSliderIds()` 使用 Vue `useId()` 为两个滑块分别分配可水合的 ID。
+`aria-describedby` 先引用服务端输出的隐藏文本。首次打开后，同一个 ID 由
+`role="tooltip"` 的首个内容元素接替。关闭时内容仍在 DOM 中。
+指针命中和触摸位移通过内容节点找到所属浮层，范围包含浮层内边距。
 
-官方 layer id = `useId()`（React 19 SSR）。Slider 自身 body 内的 useId 顺序是
-generatedId → label → description → statusMessage → required → （useTooltip 的）禁用原因
-tooltip，Vue 版用 `useSliderIds()` 生成同形 `_R_<root>H<n>_`（同 `Layer/layerId.ts`、
-`Selector/hooks.ts` 的既有做法）。
-
-值 tooltip 的层 id 来自**嵌套组件** `SliderValueTooltip`，React 19 给它的是组件树编码的
-tree-id（实测 `_R_69d_` / `_R_a9d_`，与 prop 分支无关），无法用 useId 复现；而关闭态
-`aria-describedby` 是悬空引用，L2 只能逐字符比较。Vue 版按 Typeahead `_R_2ddH1_` 的
-先例：根实例（root `0`）使用官方实测值，其它实例用带 root 前缀的等价形状保持唯一。
-id 不透明，不影响运行时与可访问性；打开后 Layer 使用同一 id。
+有禁用原因时，滑块引用禁用说明，省略数值提示。描述、状态、必填提示和禁用原因
+按各自出现的条件依次加入 `aria-describedby`。
 
 ## parity:css（L3）
 
@@ -69,11 +59,11 @@ importedStyleModules，按 L3 规则作为共享模块声明允许内联。
 | # | 位置 | 原因 | 影响 |
 | --- | --- | --- | --- |
 | 1 | 触控/笔手势（`sliderTouchController.ts`） | 已接入官方纯控制器和共享手势宿主。支持 10px 拖动阈值、延迟按压、轨道触摸点按、当前值惯性和 thumb/fill 的联动。Vue 在下一次 DOM 提交后归还动画样式并发出结束值。 |
-| 2 | 值 tooltip 状态机 | ✅ **已收口（2026-11-25，w16-slider-tt）**：官方语义为 `useTooltip({delay: 0, focusTrigger: 'always'})` + 拖拽期间受控 `isOpen`。Vue 版 Tooltip 的受控/非受控在 setup 时固定（无法表达「拖拽时受控、其余非受控」的动态切换，且受控模式旁路 Tooltip 自身 hover/focus 计时器），因此状态机落在 Slider：受控 `isOpen` + 同一组计时值（显示 delay 0、隐藏 100ms hover 桥接），覆盖 hover 立即显示 / 离开延迟隐藏 / focus 显示与移出关闭 / 拖拽强制显示（另一 thumb 强制关闭）/ 释放后延迟隐藏 / 外部按下与 Escape 立即关闭 | 已补浮层 hover 桥接、焦点模态门控与独立位置锚点；真实输入与浮层定位待浏览器验证 |
-| 2a | `labelTooltip`（FieldLabel → InfoTip） | ✅ **已接线（2026-11-25）**：`Slider` 透传 `labelTooltip` 给 `Field`，`FieldLabel` 渲染 `InfoTip`（sibling `<Tooltip>`），按钮输出 `aria-describedby` |
+| 2 | 值提示状态机 | Slider 管理受控开关、聚焦、悬停和拖拽。在滑块与浮层之间保留 100ms 的移动时间。 | 真实触摸手感仍需真机复核 |
+| 2a | `labelTooltip` | 通过 FieldLabel 的 InfoTip 展示帮助 | 说明按钮引用提示内容，显示时另用 `aria-controls` 指向浮层。 |
 | 3 | 重合 thumb 的拖动交接 | 鼠标从重合点按下后按首次有效移动选择 thumb，越过另一个 thumb 时转交拖动、焦点和值提示 | 宽刻度标签、RTL 和真实指针捕获待核验 |
 | 4 | 输入模态追踪 | 使用共享的 `useInteractionModalityTracking`，监听绑定到控件所属文档 | iframe 与 PiP 的真实焦点待核验 |
-| 5 | 值 tooltip 关闭态层 id | 见上文「悬空 layer id 的处理」：嵌套 tree-id 无法用 useId 复现 | id 不透明；Parity 已对齐，运行时引用正确 |
+| 5 | 数值提示 ID | 每个滑块有独立的描述 ID | 同一 ID 在首次显示前后始终指向描述节点。 |
 | 6 | i18n | `Minimum value`、`Maximum value` 和 `Required` 通过 `useComponentTranslator()` 读取 Provider 语言 | 英文兜底来自生成的 Slider 目录 |
 | 7 | Vue 增补 `defaultValue` / `update:value` | 官方 Slider 是受控-only（无 useControllableState）；Vue 习惯 v-model | 纯增补，不影响官方用法与 SSR DOM（fixtures 全部走受控 `value`） |
 
@@ -81,9 +71,7 @@ importedStyleModules，按 L3 规则作为共享模块声明允许内联。
 
 - `formatValue` 是函数，不可 JSON 序列化，不进 L2 fixtures；由单测覆盖
   （`aria-valuetext` 与文本展示）。
-- `labelTooltip` 分支由 `Field`/`FieldLabel` 渲染，其 InfoTip 层 id 是嵌套 tree-id
-  （实测 `_R_j_`），关闭态为悬空引用，无法在 L2 逐字符对齐；该分支不进 fixtures，
-  由 Field 的测试与 README 覆盖（Slider 只负责透传）。
+- `labelTooltip` 由 `Field`、`FieldLabel` 和 `InfoTip` 组合渲染，Slider 的透传由单测覆盖。
 - 本轮未运行验证。共享宿主通过 Pointer Events 接收触摸输入，移动端原生滚动仲裁和触摸惯性尚待真机验证。
 
 ## P4 接线（2026-11-25，w14-wiring）
@@ -113,13 +101,8 @@ Slider 内状态机，状态与迁移：
 | 外部按下 / Escape | 立即关闭（document capture 收口） | Tooltip 的 Layer 关闭栈；受控态需调用方收口 |
 | valueDisplay 切走 / 卸载 | 清计时器 + 收回浮层 | useTooltip 卸载清理 |
 
-**为什么状态机在 Slider 而不是直接用 Tooltip 的 delay/hideDelay**：Vue `Tooltip.vue` 在
-setup 时按 `isOpen !== undefined` 决定受控分支并把它固定下来；官方在同一实例上从
-`undefined` 切到 `true/false`（拖拽），Vue 版无法用 props 表达该动态切换。同时受控
-分支会旁路 `useTooltip` 的 hover/focus 计时器，`delay`/`hideDelay` 传入也不生效。
-Slider 因此用受控 `isOpen` + 与官方逐值相同的计时常量（0 / 100ms 桥接）实现同一状态机；
-Tooltip 侧仍保留官方参数（`:delay="0"` / `:hide-delay="0"` / `focus-trigger="always"`）
-作为契约记录。未改共享 `Tooltip` 组件。
+0.7.23 中 `useTooltip` 会跟踪受控值的变化。Slider 仍由自身管理受控显示状态，
+以协调两个滑块的拖拽交接、悬停桥接和焦点。显示延迟为 0，移出后保留 100ms。
 
 单测：`Slider.test.ts` 的「值 tooltip 状态机（delay / hold / 关闭）」8 例，覆盖
 hover 打开/桥接隐藏、focus/blur、拖拽保持、释放延迟、悬停保持、外部按下、Escape、

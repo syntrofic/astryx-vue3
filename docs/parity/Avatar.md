@@ -2,7 +2,7 @@
 
 - 官方来源：`.reference/.../@astryxdesign/core/src/Avatar/Avatar.tsx`（965 行）+ `src/Avatar/index.ts` + `Avatar.doc.mjs`
 - Vue 实现：`packages/core/src/components/Avatar/`
-- 结论：**DOM ✅（SSR）/ 样式 ✅（无 ❌；6 条已批准 ⚠️）/ 行为 ✅（tooltip 为占位投影，见偏差）**
+- 结论为 DOM ✅（SSR）、样式 ✅（无 ❌，6 条已批准 ⚠️）和行为 ✅（共享 Tooltip）。
 - 覆盖：fixtures 30 条；variants：回退链 7 形态（无 name / name / 单单词 / 标点 / emoji / 多空白 / 仅 alt）、src 与 fallbackSrc 分支、命名尺寸 5 值 + 数值尺寸 3 值、shape 3 值（含默认）、tooltip 开关、href/href+target+rel、调用方 ARIA/`data-testid`
 - 验收（2026-11-24）：
   - `node scripts/parity/parity-dom.mjs Avatar AvatarStatusDot` → fixtures 39/39 ✅（Avatar 30 + AvatarStatusDot 9）
@@ -29,7 +29,7 @@
 - 根：稳定类 `astryx-avatar` + `data-size` + `data-shape`（默认值也输出）✅
 - 语义：有可访问名 → `role="img"` + `aria-label`；否则 `role="presentation"` + `aria-hidden="true"` ✅
 - tooltip 关闭/组内不输出 `tabindex`；有名称 tooltip 时静态根 `tabindex="0"` ✅
-- 官方 `useTooltip` 的 SSR `<template>` 哨兵 ✅（同一位置、每头像一个）
+- 启用且内容非空的提示输出隐藏文本与 `<template>`。默认名称提示不追加 `aria-describedby`。
 - 图片：`<img src alt="">`（React 19 的 `<link rel=preload>` 由 L2 归一化忽略）✅
 - 状态点容器：`position:absolute` 包裹层；圆形用 `bottom/inset-inline-end` 动态变量（`size × 0.14644660940672627`）+ `translate(50%,50%)`，方形/圆角用角定位 `translate(25%,25%)` ✅
 - 元素切换：`href` → `<a href>`；`onClick` → `<button type="button">`（fixtures 不含函数，单测覆盖）✅
@@ -49,8 +49,10 @@
 
 ## 已登记偏差
 
-1. **内置 Tooltip（行为）**：官方 `useTooltip({placement:'above'})` 基于 Layer（portal + CSS anchor positioning + 触摸/焦点触发 + hoverable）；Tooltip/Layer 尚未移植。Vue 版 `AvatarTooltip.vue` 是最小投影：hover/focus 显示、Escape/滚动/缩放隐藏、above 定位、`role="tooltip"`；**表面样式为内联占位**（不写 SFC 样式块，避免污染 Avatar 的 L3 spec）。官方 tooltip 的触摸长按、aria-describedby 之外的可访问性细节、视觉主题未覆盖。
-2. **i18n runtime（文案）**：`useComponentTranslator` 未移植，`@astryx.avatar.nameWithStatus` 内联官方英文目录默认值 `"{name}, {status}"`；自定义 locale 不生效。
+1. **0.7.23 内置提示**。`Avatar.vue` 使用共享 `useTooltip`，在头像上方展示提示。
+   自定义非空字符串会在调用方已有的 `aria-describedby` 后追加描述 ID。
+   该 ID 从首帧的隐藏描述转移到首次展示的浮层内容节点。默认名称提示保留原有引用。
+2. **国际化**。`useComponentTranslator` 读取 `@astryx.avatar.nameWithStatus`，英文回退为 `{name}, {status}`。
 3. **键盘焦点环**：官方 `focusOutlineProps.focusVisible(...)` 已按共享类 `astryx-focus-outline--focus-visible` 组合在根元素（见 `utils/focusOutline.css`），census/oracle 已对齐，早期的内联 outline 复刻已移除。
 4. **`Avatar.StatusDot` 复合挂载**：官方组件无静态子组件属性；Vue 版按 docs/02 契约额外挂载（不改动具名导出）。
 5. **`status`/`icon` 的 ReactNode prop**：Vue 版分别为 `#status` 具名插槽 / 默认插槽（ADR-5）。
@@ -59,7 +61,7 @@
 
 - **parity:dom 限制**：fixtures harness 只把 `slots.default` 传给 React 侧的 children，不支持节点型 prop/具名插槽，因此：
   - `status={<AvatarStatusDot label>}` 的可访问名合成（"Jane Doe, Online"）不在 L2 中，改由 `Avatar.test.ts`（真实组件插槽）覆盖；
-  - 自定义 tooltip 字符串的 `aria-describedby` 指向框架生成 id（React `_R_*` vs Vue `v-*`），L2 只归一化文档内 id，故不入 fixtures、由单测覆盖；
+  - 自定义提示在 SSR 与键盘聚焦后指向的描述节点由 `Avatar.test.ts` 单独验证。
   - `onClick` / `as`（函数/组件）不可 JSON 序列化，按钮分支与自定义链接组件由单测覆盖。
 - **图片加载失败回退**、**tooltip 显隐**属客户端行为，由 jsdom 单测覆盖；`AvatarStatusDot` 的 medium/large 尺寸档位通过 `<Avatar size>` 组合单测覆盖。
 - 虚拟化/测量类行为：无。

@@ -7,10 +7,7 @@
  *   props 必须可 JSON 序列化（禁止函数 / xstyle / VNode）。
  *
  * 有意排除（见 docs/parity/Selector.md「L2 未覆盖」）：
- * - hasClear：官方清除按钮内嵌 Button + Tooltip，SSR 输出悬空 tooltip id
- *   （`aria-describedby="_R_21d_"`）与 Tooltip 的惰性 `<template>` 哨兵，
- *   无法在 Vue 侧无损对齐（Tooltip 子系统未移植）；
- * - statusVariant='tooltip' / disabledMessage：同上（Tooltip 哨兵 + 悬空 id）；
+ * - hasClear / statusVariant="tooltip" / disabledMessage 复用共享清除按钮和提示描述；
  * - renderOption / renderValue / startIcon：函数或 ReactNode 不可 JSON 序列化；
  * - presentation='bottom-sheet'：SSR 的 activePresentation 由媒体查询决定，
  *   Node 环境下两侧都解析为 popover，但与真实浏览器不一致，故不纳入 L2。

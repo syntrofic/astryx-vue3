@@ -2,8 +2,10 @@
 // CommentRow reaction/menu 行为回归：对照固定版 Comments.test.tsx 的同名单元路径。
 
 import {afterEach, describe, expect, it, vi} from 'vitest';
-import {nextTick, type Component} from 'vue';
+import {h, nextTick, type Component} from 'vue';
 import {mount, type VueWrapper} from '@vue/test-utils';
+import {OverflowList} from '@syntrofic/core/OverflowList';
+import {Tooltip} from '@syntrofic/core/Tooltip';
 import CommentRow from './CommentRow.vue';
 import type {CommentData, CommentReactionOption, CommentThreadSharedProps} from './types';
 
@@ -13,6 +15,7 @@ afterEach(() => {
   while (mounted.length) mounted.pop()?.unmount();
   document.body.innerHTML = '';
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 async function settle() {
@@ -55,6 +58,7 @@ function mountRow(hostProps: Partial<CommentThreadSharedProps> = {}) {
 function buttonByAria(name: string | RegExp): HTMLButtonElement {
   const node = Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
     .find(button => {
+      if (button.closest('[inert],[hidden],[aria-hidden="true"]')) return false;
       const label = button.getAttribute('aria-label') ?? '';
       return typeof name === 'string' ? label === name : name.test(label);
     });
@@ -93,6 +97,7 @@ describe('CommentRow reaction toggle / picker / menu open state', () => {
     expect(reactions).toEqual([['c1', 'like', like]]);
     expect(document.querySelector('[data-reaction-picker="true"]')).toBeNull();
     expect(add.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(buttonByAria('Add reaction'));
   });
 
   it('read-only 或 actionsBusy 下 reaction 不改变数据', async () => {
@@ -131,8 +136,9 @@ describe('CommentRow reaction toggle / picker / menu open state', () => {
 
 it('passes focus from Resolve to Reopen and respects focus moved outside the changing row', async () => {
   const {wrapper} = mountRow({onResolveThread: vi.fn(), onReopenThread: vi.fn()});
-  const button = (action: string) => wrapper.findAll<HTMLButtonElement>(`[data-comment-action="${action}"]`)
-    .find(item => !item.element.closest('[inert],[hidden],[aria-hidden="true"]'))!.element;
+  const button = (action: string) => wrapper.get<HTMLButtonElement>(
+    `[data-comment-actions-list] [data-comment-action="${action}"]`,
+  ).element;
   const resolve = button('resolve');
   resolve.focus();
   expect(document.activeElement).toBe(resolve);
@@ -146,4 +152,34 @@ it('passes focus from Resolve to Reopen and respects focus moved outside the cha
   await wrapper.setProps({comment: {...comment(), isResolved: false}});
   await settle();
   expect(document.activeElement).toBe(external);
+});
+
+it('reports clipboard failures, then confirms a retry with the full comment URL', async () => {
+  const writeText = vi.fn().mockRejectedValueOnce(new Error('clipboard denied')).mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', Object.create(navigator, {clipboard: {value: {writeText}}}));
+  mountRow({onDelete: undefined});
+  await settle();
+  await click(buttonByAria('Copy comment link'));
+  const failure = 'Failed to copy value to clipboard.';
+  const failed = buttonByAria(failure);
+  expect(failed.hasAttribute('data-link-copied')).toBe(false);
+  await vi.waitFor(() => {
+    expect(document.querySelector('[data-astryx-live-region="assertive"]')?.textContent).toContain(failure);
+  });
+  await click(failed);
+  expect(writeText).toHaveBeenCalledTimes(2);
+  expect(writeText).toHaveBeenLastCalledWith(new URL('#comment-c1', location.href).href);
+  expect(buttonByAria('Comment link copied').getAttribute('data-link-copied')).toBe('true');
+});
+
+it('keeps Copy link accessible when OverflowList collapses its tooltip wrapper', async () => {
+  const {wrapper} = mountRow({onDelete: undefined});
+  await settle();
+  expect(wrapper.find('[data-comment-more-menu]').exists()).toBe(false);
+  const child = h(Tooltip, {key: 'link', content: 'Copy comment link'});
+  wrapper.getComponent(OverflowList).props('onOverflowChange')!([{child, key: child.key, index: 1}]);
+  await settle();
+  await click(wrapper.get<HTMLButtonElement>('[data-comment-more-menu] button').element);
+  expect([...document.querySelectorAll('[role="menuitem"]')].map(item => item.textContent?.trim()))
+    .toContain('Copy comment link');
 });

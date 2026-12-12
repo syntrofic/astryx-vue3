@@ -5,13 +5,13 @@
 - 结论：DOM ✅ / 样式 ✅ / 行为 ⚠️（`statusVariant='tooltip'` 与 disabledMessage 的可见浮层已接线（w16）；清除按钮 tooltip 已随 Button 接线完成）
 - 覆盖：fixtures 35 条：6 种 type、3 种 size、4 种 status（含无 message 的 error fallback）、statusVariant attached/detached、disabled/readonly、required/optional、label 隐藏、description、placeholder、width、isLoading、键盘 trait、autocomplete、spellcheck、htmlName、autofocus。`hasClear` 两条（`clear-empty` / `clear-with-value`）：清除按钮经 Button 的 `tooltip="Clear"` 输出悬空 `aria-describedby` + 惰性 `<template>` 哨兵，L2 归一化后与官方一致（w9-button-tooltip）；清除行为（渲染条件/回调）另由单测覆盖。
 - 已登记偏差：
-1. **状态提示**：可聚焦状态按钮支持悬停和键盘焦点；无悬停设备点击切换，失焦或 Escape 交回预览逻辑。输入与状态按钮引用浮层 ID。该分支未纳入 parity fixtures。
+1. **状态提示**。可聚焦的状态按钮支持悬停和键盘焦点。无悬停设备点击切换，失焦或 Escape 恢复预览逻辑。输入与状态按钮都引用提示内容 ID。
 2. **禁用原因**：浮层定位在输入容器，输入通过 `aria-describedby` 引用禁用原因。禁用时悬停或键盘聚焦可查看。
   3. **i18n**：已接线。`registerEnglishFallback(TextInput.generated)` + `useComponentTranslator()`；清除按钮 `t('@astryx.textInput.clearLabel', {label})`、无 message 的 error 隐藏文案 `t('@astryx.field.errorFallback')` = "Invalid value"。无 Provider 时英文回退，DOM 不变。
   4. **useMobileKeyboard**：实际输入元素已使用共享键盘 composable，触摸设备聚焦时按键盘位置维护可见性。
   5. **changeAction 乐观值**：用本地 pending 状态表达 busy；官方 `useOptimistic/useTransition` 的调度差异不影响 SSR/DOM。
   6. **InputGroup / horizontal-labels**：走官方 `useFieldInputStyling` 的 `hasFieldBox` 判定；InputGroup 落地后可自动生效（尚未有集成测试）。
-- 未覆盖：hasClear 的 L2 parity（见上）；其余受控/非受控、v-model:value、clear、IME Enter 守卫、Enter/EnterKeyHint 由单测覆盖。
+- `hasClear` 已有 `clear-empty` 和 `clear-with-value` 用例。0.7.23 的 `InputClearButton` 在可访问名称已包含本地化提示时不再追加描述。受控与非受控、`v-model:value`、清除、IME Enter 守卫和 EnterKeyHint 由单测覆盖。
 
 ## L5 交互态修复记录（w12-bugfix，G31，2026-11-25）
 

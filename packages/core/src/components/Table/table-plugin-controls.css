@@ -1,0 +1,96 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+
+/* Styles shared by the Table column-resize and filtering plugins. */
+
+@layer astryx-base {
+  .astryx-table__resize-row {
+    --resize-hint: transparent;
+  }
+  .astryx-table__resize-handle {
+    --indicator-color: var(--resize-hint, transparent);
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    height: calc(var(--table-resize-height, 100%) - var(--table-resize-offset, 0px));
+    width: 8px;
+    cursor: ew-resize;
+    z-index: 1;
+    touch-action: none;
+    user-select: none;
+  }
+  .astryx-table__resize-handle::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--indicator-width, 1px);
+    background-color: var(--indicator-color, transparent);
+    transition: background-color 150ms ease, width 150ms ease;
+  }
+  .astryx-table__resize-handle:is(:disabled,[aria-disabled='true']) {
+    cursor: default;
+  }
+  .astryx-table__resize-handle:hover:where(:not(:disabled,[aria-disabled='true'])) {
+    --indicator-color: var(--resize-hint-gate, var(--color-accent));
+  }
+  .astryx-table__resize-handle:focus-visible {
+    --indicator-color: var(--color-accent);
+  }
+  @media (hover: hover) {
+    .astryx-table__resize-row:hover {
+      --resize-hint: var(--resize-hint-gate, var(--color-border));
+    }
+  }
+  @media (pointer: coarse) {
+    .astryx-table__resize-handle {
+      pointer-events: none;
+    }
+  }
+}
+
+@layer astryx-base {
+  .astryx-table__filter-trigger-slot {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .astryx-table__filter-inline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    margin-top: var(--spacing-1);
+    min-width: 0;
+  }
+  /* tableHeaderControlStyles.tiny: Button extends the coarse hit area. */
+  .astryx-table__filter-trigger.astryx-button {
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+  .astryx-table__filter-trigger--inactive {
+    opacity: 0.35;
+  }
+  th:hover .astryx-table__filter-trigger--inactive,
+  .astryx-table__filter-trigger--inactive:focus-visible {
+    opacity: 1;
+  }
+  .astryx-table__filter-popover {
+    width: 240px;
+  }
+  .astryx-table__filter-actions {
+    display: flex;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-2);
+  }
+  .astryx-table__filter-spacer {
+    flex: 1;
+  }
+  .astryx-table__filter-placeholder {
+    height: 32px;
+  }
+  .astryx-table__filter-placeholder--compact {
+    height: 28px;
+  }
+}

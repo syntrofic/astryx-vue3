@@ -2,6 +2,7 @@
   <div
     ref="handle"
     class="astryx-table__resize-handle"
+    :style="dragging ? {'--indicator-color': 'var(--color-accent)', '--indicator-width': '2px'} : undefined"
     data-resize-handle=""
     :data-resizing="dragging ? 'true' : undefined"
     role="separator"
@@ -238,53 +239,3 @@ function moveWithKeyboard(event: KeyboardEvent) {
 
 onBeforeUnmount(() => cancelDrag?.());
 </script>
-
-<style>
-@layer astryx-base {
-  .astryx-table__resize-row {
-    --resize-hint: transparent;
-  }
-  .astryx-table__resize-handle {
-    --indicator-color: var(--resize-hint, transparent);
-    position: absolute;
-    inset-inline-end: 0;
-    top: 0;
-    height: calc(var(--table-resize-height, 100%) - var(--table-resize-offset, 0px));
-    width: 8px;
-    cursor: ew-resize;
-    z-index: 1;
-    touch-action: none;
-    user-select: none;
-  }
-  .astryx-table__resize-handle::after {
-    content: '';
-    position: absolute;
-    inset-inline-end: 0;
-    top: 0;
-    bottom: 0;
-    width: var(--indicator-width, 1px);
-    background-color: var(--indicator-color, transparent);
-    transition: background-color 150ms ease, width 150ms ease;
-  }
-  .astryx-table__resize-handle:hover {
-    --indicator-color: var(--resize-hint-gate, var(--color-accent));
-  }
-  .astryx-table__resize-handle:focus-visible,
-  .astryx-table__resize-handle[data-resizing='true'] {
-    --indicator-color: var(--color-accent);
-  }
-  .astryx-table__resize-handle[data-resizing='true'] {
-    --indicator-width: 2px;
-  }
-  @media (hover: hover) {
-    .astryx-table__resize-row:hover {
-      --resize-hint: var(--resize-hint-gate, var(--color-border));
-    }
-  }
-  @media (pointer: coarse) {
-    .astryx-table__resize-handle {
-      pointer-events: none;
-    }
-  }
-}
-</style>

@@ -7,8 +7,7 @@
  *   description / hasSearch / sections 分支。props 全部 JSON 可序列化。
  *
  * 有意排除（docs/parity/MultiSelector.md）：
- * - hasClear / statusVariant='tooltip' / disabledMessage：官方清除按钮与
- *   Tooltip 的惰性哨兵 + 悬空描述 id 无法在 Vue 侧无损对齐；
+ * - hasClear / statusVariant="tooltip" / disabledMessage 复用共享清除按钮和提示描述；
  * - renderTrigger / renderOption / formatValue：函数不可 JSON 序列化（单测覆盖）。
  */
 

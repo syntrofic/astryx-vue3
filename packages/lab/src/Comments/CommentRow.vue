@@ -232,10 +232,9 @@ watch(() => thread.value?.isResolved, () => {
   void nextTick(() => {
     if (active.isConnected || !isFocusDetached(doc)) return;
     const header = actionsCluster.value;
-    const direct = header?.querySelectorAll<HTMLElement>(
-      '[data-comment-action="resolve"],[data-comment-action="reopen"]',
-    );
-    const target = Array.from(direct ?? []).find(button => !button.closest('[hidden],[inert],[aria-hidden="true"]'))
+    const target = header?.querySelector<HTMLElement>(
+      '[data-comment-actions-list] :is([data-comment-action="resolve"],[data-comment-action="reopen"])',
+    )
       ?? header?.querySelector<HTMLElement>('[data-comment-more-menu] button');
     if (target?.isConnected) focusForLastInput(target, {preventScroll: true});
   });
@@ -264,8 +263,8 @@ const managementActions = computed<DropdownMenuOption[]>(() => [
 ].filter(action => action != null));
 const linkInMenu = computed(() => managementActions.value.length > 0);
 const canCopyLink = computed(() => isReady.value && !props.comment.progress);
-const copyIcon = computed(() => isFailed.value ? h(Icon, {icon: 'close'})
-  : isCopied.value ? h(Icon, {icon: 'check'}) : commentIcon('copyLink'));
+const copyIcon = computed(() => isFailed.value ? h(Icon, {icon: 'close', color: 'secondary'})
+  : isCopied.value ? h(Icon, {icon: 'check', color: 'secondary'}) : commentIcon('copyLink'));
 const copyItem = computed(() => ({id: 'copy-link', label: linkLabel.value, icon: copyIcon.value, onClick: copyLink}));
 const menuItems = computed<DropdownMenuOption[]>(() => [
   ...(canCopyLink.value && linkInMenu.value ? [copyItem.value] : []),
@@ -291,7 +290,8 @@ const allMenuItems = computed<DropdownMenuOption[]>(() => [
 ]);
 function changeOverflow(items: OverflowItem[]) {
   overflowed.value = new Set(items.flatMap(({child}) => {
-    const action = child.props?.['data-comment-action'];
+    // Copy link is wrapped by its controlled Tooltip, which owns the item key.
+    const action = child.props?.['data-comment-action'] ?? child.key;
     return typeof action === 'string' ? [action] : [];
   }));
 }

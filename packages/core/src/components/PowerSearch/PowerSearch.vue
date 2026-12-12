@@ -24,19 +24,15 @@
             class="astryx-power-search__sheet-content-section">
             <span
               v-if="startIconNode != null"
-              class="astryx-power-search__start-icon"
               :class="{
                 'astryx-power-search__sheet-start-icon-with-tokens':
                   chips.length > 0,
               }">
               <component :is="startIconNode" />
             </span>
-            <span
-              v-for="item in tokenizerItems"
-              :key="item.id"
-              class="astryx-power-search__token">
+            <template v-for="item in tokenizerItems" :key="item.id">
               <component :is="renderToken(item)" />
-            </span>
+            </template>
             <button
               ref="triggerEl"
               type="button"
@@ -73,7 +69,9 @@
             <PowerSearchContent
               v-if="endContent != null"
               :content="endContent" />
-            <component :is="sheetStatusIcon" v-if="sheetStatusIcon" />
+            <span ref="sheetStatusIconEl" class="astryx-power-search__sheet-status-icon-slot">
+              <component :is="sheetStatusIcon" v-if="sheetStatusIcon" />
+            </span>
           </div>
         </div>
         <Tooltip
@@ -271,6 +269,7 @@ import {useCalendarSystem} from '../../i18n';
 import {useIsHydrating} from '../../composables/useIsHydrating';
 import {Tooltip} from '../Tooltip';
 import {useInputStatusIcon} from '../../composables/useInputStatusIcon';
+import {hasInteractiveAncestor} from '../../composables/useClickableContainer';
 import type {SearchableItem} from '../Typeahead';
 import {useAnnounce, useDevWarning} from '../../composables';
 import {useImperativeHandle} from '../../composables/useMergedRefs';
@@ -396,6 +395,7 @@ const triggerLabelId = useId();
 const triggerContentId = useId();
 const triggerEl = shallowRef<HTMLButtonElement | null>(null);
 const sheetEndLaneEl = shallowRef<HTMLDivElement | null>(null);
+const sheetStatusIconEl = shallowRef<HTMLSpanElement | null>(null);
 const sheetWrapperEl = shallowRef<HTMLDivElement | null>(null);
 const sheetDisabledMessageId = useId();
 
@@ -498,8 +498,11 @@ function handleSheetSave(edits: DraftEdit[]): void {
 function handleSheetTriggerWrapperClick(event: MouseEvent): void {
   const target = event.target;
   if (!(target instanceof Element)) return;
-  // end lane（resultCount / endContent）自己的交互不打开 flow。
-  if (sheetEndLaneEl.value?.contains(target) === true) return;
+  // A plain status glyph belongs to the trigger. Result counts, caller
+  // actions and an interactive status tooltip have their own tap targets.
+  if (sheetEndLaneEl.value?.contains(target) &&
+      (!sheetStatusIconEl.value?.contains(target) || !sheetWrapperEl.value ||
+        hasInteractiveAncestor(target, sheetWrapperEl.value))) return;
   if (triggerEl.value?.contains(target) === true) return;
   openSheet();
 }
@@ -729,7 +732,7 @@ const resultCountText = computed<string | null>(() => {
   return count;
 });
 
-const startIconNode = computed(() => renderIconSlot(props.startIcon));
+const startIconNode = computed(() => renderIconSlot(props.startIcon, {size: 'sm', color: 'secondary'}));
 const hasStaticEndLane = computed(
   () => props.endContent != null || resultCountText.value != null || sheetStatusIcon.value != null,
 );
@@ -1233,11 +1236,8 @@ if (import.meta.env.DEV) {
 </script>
 
 <style>
-@import './power-search-runtime.css';
-
 @layer astryx-base {
-  /* 官方 PowerSearch / PowerSearchEditPopover / PowerSearchToken 的 StyleX 声明
-     （逐条照抄 docs/specs/css/PowerSearch.json；bottom-sheet 声明为 TEMP-PENDING）。 */
+  /* Shared trigger, bottom sheet and editor styles. */
   .astryx-power-search__token-value {
     font-weight: var(--font-weight-bold);
   }
@@ -1507,24 +1507,24 @@ if (import.meta.env.DEV) {
   .astryx-power-search__edit-value-editor--full {
     flex-basis: 100%;
   }
-  .astryx-power-search__edit-nested-root-label {
+  .astryx-power-search__nested-root-label {
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);
   }
-  .astryx-power-search__edit-nested-field-selector {
+  .astryx-power-search__nested-field {
     flex-shrink: 0;
     width: 200px;
     max-width: 100%;
   }
-  .astryx-power-search__edit-nested-operator-selector {
+  .astryx-power-search__nested-operator {
     flex-shrink: 0;
     width: 180px;
     max-width: 100%;
   }
-  .astryx-power-search__edit-nested-row {
+  .astryx-power-search__nested-row {
     width: 100%;
   }
-  .astryx-power-search__edit-nested-row-value-editor {
+  .astryx-power-search__nested-value {
     flex-grow: 2;
     flex-shrink: 1;
     min-width: 0;

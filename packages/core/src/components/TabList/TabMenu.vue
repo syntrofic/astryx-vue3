@@ -50,6 +50,7 @@ import {Icon, renderIconSlot} from '../Icon';
 import {useMenuPress} from '../../composables/useMenuPress';
 import {MENU_ITEM_SELECTOR, useMenuOverflow} from '../DropdownMenu';
 import {usePopoverInternal} from '../Popover';
+import {tabEdgeStop} from '../Layout/edgeCompensation.internal.stylex';
 import {useTabListContext} from './TabListContext';
 import type {TabMenuProps} from './TabMenu.types';
 
@@ -172,7 +173,7 @@ const rootAttrs = computed(() => {
 const rootClass = computed(() =>
   cx(
     themedData.value.class,
-    'astryx-tab-list__edge-stop',
+    tabEdgeStop.stop,
     hasSelectedOption.value && 'astryx-tab-menu--selected',
     `astryx-tab-menu--size-${ctx.size}`,
   ),

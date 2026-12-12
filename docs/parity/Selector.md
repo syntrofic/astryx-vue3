@@ -33,8 +33,7 @@
     readOnly 去掉 popup 属性并加 `aria-readonly`；disabled 保留 `tabindex=0` +
     `aria-disabled`；`aria-required` 依 resolveSearchTriggerRequired 规则
     （搜索态的必填在名字/label marker 或隐藏描述里，不放在 trigger）。
-  - id：Vue `useId()` 经 `useSelectorIds` 映射 React 形状（`_R_0_`/`_R_0H1_`…），
-    使关闭态悬空 `aria-controls` 与官方逐字符一致（L2 只归一化存在的 id）。
+  - `useSelectorIds` 依据每个实例的 Vue `useId()` 生成列表 ID。SSR 关闭态的 `aria-controls` 在列表挂载后指向该列表。比较器只为符合完整框架 ID 形态的未挂载目标分配编号，显式引用保留原文。
 - 已登记偏差：
   1. **浮层与选中项覆盖**：默认无搜索时测量选中项、列表和锚点。定位前隐藏列表，重排和滚动后重新计算。负 block-start 边距受视口和软键盘约束，入场方向按完成定位的几何写入。显式 placement 或搜索保留标准间距。
   2. **呈现**：Popover、BottomSheet 与 adaptive 已接线。BottomSheet 管理焦点归还和退出期间的挂载。

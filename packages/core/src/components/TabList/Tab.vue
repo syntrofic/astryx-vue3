@@ -52,6 +52,7 @@ import {withholdCallerHandlers} from '../../utils/disabledInteraction';
 import {useDevWarning} from '../../composables/useDevWarning';
 import {usePressFeedback} from '../../composables/usePressFeedback';
 import {resolveAnchor} from '../Layer';
+import {tabEdgeStop} from '../Layout/edgeCompensation.internal.stylex';
 import {useLinkComponent} from '../Link';
 import {useTabListContext} from './TabListContext';
 import type {TabProps} from './Tab.types';
@@ -190,7 +191,7 @@ const rootClass = computed(() =>
     // !isDisabled && interactionOverlayStyles.pressedAlpha)：按压强度与释放动画
     // 写在 tab 自身，hover 层继承强度变量涂装（见 tab-extra.css 与下方 hover 规则）。
     focusOutlineStyles.focusVisible,
-    'astryx-tab-list__edge-stop',
+    tabEdgeStop.stop,
     !isDisabled.value && interactionOverlayStyles.pressedAlpha,
     isSelected.value && 'astryx-tab--selected',
     isFill.value ? 'astryx-tab--fill' : 'astryx-tab--hug',

@@ -85,13 +85,10 @@
 
 见 `docs/parity/FileInput.md`。摘要：
 
-1. `statusVariant='tooltip'`：已接线（w16）——可聚焦状态按钮 + `Tooltip` sibling 可见浮层。
-   `aria-describedby` 挂在按钮上；该分支不进入 parity fixtures（Layer 的悬空 id 无法归一化）。
-2. `disabledMessage` tooltip 用 Tooltip sibling 模式：`aria-describedby` 落在可见容器而非
-   视觉隐藏 trigger（官方落在 trigger）。
-3. i18n：i18n 子系统**已移植**（`src/i18n` + `InternationalizationProvider`），本组件尚未接线；
-   文案为官方英文目录兜底，`Intl.ListFormat` locale 固定 `en`。
-4. 触摸命中带（`ButtonHitArea`）与 iOS 滚动修正只在清除按钮焦点恢复里做了 `preventScroll`。
+1. `statusVariant="tooltip"` 由可聚焦状态按钮触发。按钮和文件触发器都引用状态提示内容。
+2. `disabledMessage` 为禁用文件触发器提供原因。0.7.23 在 SSR 时使用隐藏描述，首次打开时由浮层内容接替。
+3. 组件通过 `useComponentTranslator` 和 `useListFormatter` 读取语言与文件列表格式。
+4. 清除按钮复用 `InputClearButton`，名称中已包含本地化提示时不重复描述。
 
 ## 示例
 

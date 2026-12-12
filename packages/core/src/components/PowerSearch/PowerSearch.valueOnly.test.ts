@@ -31,6 +31,47 @@ afterEach(() => {
 });
 
 describe('PowerSearch 0.7.23', () => {
+  it('wraps a date and time pair on its own line, then remounts the editor on a field change', async () => {
+    const {config} = setup([
+      field('Created', {type: 'date_absolute', isDateOnly: false}),
+      field('Deadline', {type: 'date_absolute'}),
+    ]);
+    const wrapper = mount(PowerSearchEditPopover as Component, {
+      attachTo: document.body,
+      props: {config, filter: {field: 'Created', operator: 'eq'}, mode: 'create',
+        onSave: vi.fn(), onCancel: vi.fn()},
+    });
+    try {
+      const pair = wrapper.get('.astryx-power-search__edit-row--wrapped .astryx-power-search__edit-value-editor--full');
+      expect(pair.find('.astryx-time-input').exists()).toBe(true);
+      await wrapper.setProps({filter: {field: 'Deadline', operator: 'eq'}});
+      expect(wrapper.find('.astryx-power-search__edit-row--wrapped').exists()).toBe(false);
+      const date = wrapper.get('.astryx-power-search__edit-value-editor');
+      expect(date.element).not.toBe(pair.element);
+      expect(date.find('.astryx-time-input').exists()).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('renders an editable nested filter with the same wrapping row as the popover', () => {
+    const {config} = setup([field('Group', {type: 'nested'}), field('Title', {type: 'string'})]);
+    const wrapper = mount(PowerSearchEditPopover as Component, {
+      props: {config, filter: {field: 'Group', operator: 'eq', value: {type: 'nested',
+        value: [{field: 'Title', operator: 'eq', value: {type: 'string', value: 'Ada'}}]}},
+        mode: 'edit', onSave: vi.fn(), onCancel: vi.fn()},
+    });
+    try {
+      expect(wrapper.get('.astryx-power-search__nested-root-label').text()).toBe('is');
+      const row = wrapper.get('.astryx-power-search__nested-row.astryx-power-search__edit-row');
+      expect(row.get('.astryx-power-search__nested-field').text()).toContain('Title');
+      expect(row.get('.astryx-power-search__nested-operator').text()).toContain('is');
+      expect(row.get<HTMLInputElement>('.astryx-power-search__nested-value input').element.value).toBe('Ada');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('ranks whole enum matches before prefixes and word starts, independently of the typed-row limit', async () => {
     const values = ['Science Fiction', 'Fictional', 'fiction', 'Non-fiction', 'metafiction']
       .map((label, index) => ({label, value: String(index)}));

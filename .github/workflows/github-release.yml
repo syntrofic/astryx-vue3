@@ -112,6 +112,23 @@ jobs:
           pnpm test
           pnpm test:cli
       - if: matrix.suite == 'typecheck'
+        uses: actions/checkout@v7
+        with:
+          repository: meta/astryx
+          ref: 3141e144832bf0e10a9ab9ffceb3b5e2dac395d1 # v0.7.23
+          path: .tools/upstream-0.7.23
+          persist-credentials: false
+      - name: Gate exports, literals, records and renderer signatures
+        if: matrix.suite == 'typecheck'
+        run: pnpm --silent run audit:api > "$RUNNER_TEMP/astryx-api.json"
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.suite == 'typecheck'
+        with:
+          name: astryx-api
+          path: ${{ runner.temp }}/astryx-api.json
+          if-no-files-found: error
+          retention-days: 14
+      - if: matrix.suite == 'typecheck'
         run: |
           node scripts/gen-index.mjs --check
           node scripts/gen-icons.mjs --check
@@ -145,9 +162,9 @@ jobs:
       - run: pnpm setup:reference
       - run: pnpm exec playwright install --with-deps chromium
       - if: matrix.suite == 'visual'
-        run: pnpm parity:visual
+        run: pnpm parity:visual --threshold=0 --channel=0
       - if: matrix.suite == 'states'
-        run: pnpm parity:visual:states
+        run: pnpm parity:visual:states --threshold=0 --channel=0
       - if: matrix.suite == 'interactions'
         run: |
           pnpm exec playwright install --with-deps firefox webkit

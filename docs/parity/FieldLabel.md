@@ -12,7 +12,7 @@
   optional / labelIcon / description / description（hidden）/ required+disabled+description /
   group label + description / labelTooltip（普通 / 带 description / 隐藏 label）。单测覆盖：
   description 点击转发（含 group label 不转发）、`data-pressable-container` 挂载后写入、
-  真实 InfoTip（aria-label "About {label}" / aria-describedby / aria-expanded=false）、
+  真实 InfoTip（0.7.23 的 `aria-label` 默认为 “About {label}”，`aria-describedby` 指向内容，显示时 `aria-controls` 指向浮层）、
   隐藏 label 的 info 按钮内部类、官方文案（` ∙ Required` / ` ∙ Optional` 的空格与 U+2219 逐字一致）。
 - 已登记偏差：
   1. **`labelTooltip` 的 InfoTip 已接线（本条已清）**：官方渲染

@@ -33,8 +33,6 @@ export interface UseTableStickyColumnsConfig {
   endKeys?: string[];
 }
 
-const STICKY_BACKGROUND = 'var(--table-sticky-background, var(--color-background-card))';
-
 const PINNED_ATTRIBUTE = 'data-astryx-table-pinned';
 const CARRY = 'carry';
 const CARRY_WIDTH = 'width';
@@ -172,30 +170,6 @@ function computeEndOffsets(
   return offsets;
 }
 
-function stickyStyle(
-  offset: string,
-  isHeader: boolean,
-  edge: 'start' | 'end',
-): Record<string, unknown> {
-  return edge === 'start'
-    ? {
-        position: 'sticky',
-        insetInlineStart: offset,
-        zIndex: isHeader ? 3 : 1,
-        overflow: 'visible',
-        backgroundColor: STICKY_BACKGROUND,
-        backgroundClip: 'padding-box',
-      }
-    : {
-        position: 'sticky',
-        insetInlineEnd: offset,
-        zIndex: isHeader ? 3 : 1,
-        overflow: 'visible',
-        backgroundColor: STICKY_BACKGROUND,
-        backgroundClip: 'padding-box',
-      };
-}
-
 /**
  * useTableStickyColumns — 固定列插件。
  */
@@ -218,7 +192,6 @@ export function useTableStickyColumns<
   const withStickyStyle = (
     htmlProps: Record<string, unknown>,
     key: string,
-    isHeader: boolean,
     columns: ReadonlyArray<TableColumn<T>> | undefined,
   ): Record<string, unknown> => {
     const offsets = offsetsFor(columns);
@@ -239,7 +212,10 @@ export function useTableStickyColumns<
       ...htmlProps,
       style: {
         ...((htmlProps.style as Record<string, unknown>) ?? {}),
-        ...stickyStyle(sticky.offset, isHeader, sticky.edge),
+        // A resizable column also supplies position: relative. The pinned
+        // position wins while its computed inset follows the column widths.
+        position: 'sticky',
+        [sticky.edge === 'start' ? 'insetInlineStart' : 'insetInlineEnd']: sticky.offset,
       },
       'data-astryx-sticky-column': sticky.edge,
       [PINNED_ATTRIBUTE]: '',
@@ -328,7 +304,7 @@ export function useTableStickyColumns<
     ): HeaderCellRenderProps {
       return {
         ...props,
-        htmlProps: withStickyStyle(props.htmlProps, column.key, true, columns),
+        htmlProps: withStickyStyle(props.htmlProps, column.key, columns),
       };
     },
     transformBodyCell(
@@ -340,7 +316,7 @@ export function useTableStickyColumns<
     ): BodyCellRenderProps {
       return {
         ...props,
-        htmlProps: withStickyStyle(props.htmlProps, column.key, false, columns),
+        htmlProps: withStickyStyle(props.htmlProps, column.key, columns),
       };
     },
   };

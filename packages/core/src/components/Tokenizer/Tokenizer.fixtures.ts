@@ -8,9 +8,8 @@
  * 有意排除（docs/parity/Tokenizer.md）：
  * - `onChange` / `renderItem` / `renderToken` / `startIcon` / `endContent`：
  *   函数或内容型，不可 JSON 序列化（单测覆盖）；
- * - `hasClear`：官方内嵌 InputClearButton（Button + Tooltip 惰性哨兵 + 悬空
- *   aria-describedby），Vue 无法无损对齐（同 Typeahead 的既有结论）；
- * - `disabledMessage` / `statusVariant='tooltip'`：Tooltip 子系统未移植；
+ * - `hasClear` 由共享 InputClearButton 处理，清除行为由单测覆盖；
+ * - `disabledMessage` / `statusVariant="tooltip"` 使用共享提示描述；
  * - `presentation='bottom-sheet'`：SSR 为 trigger 字段，sheet 内容不渲染（打开后才挂载）。
  */
 

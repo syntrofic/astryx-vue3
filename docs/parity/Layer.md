@@ -142,7 +142,7 @@ Layer 在首次呈现时检查实际高度。大于上下可用空间且达到�
 | 8 | surface-scoped context | `LayerContentBoundary` 使用 `createLayerScopedContext` 注册默认值 | 浮层中的组件会复位已登记的祖先上下文 |
 | 9 | 打开栈深度 | Layer 内容进入 `LayerDepthProvider`；共享关闭栈按文档、层深度及注册顺序路由 | 嵌套层与不同 document 组合待核验 |
 | 10 | hover/focus 延迟 | 官方 v0.7.17 用 JS 计时器（`delay`/`hideDelay`），无 CSS `--hover-delay` 变量 | 与官方一致用 JS 计时器；`hideDelay=0` 的 100ms hover 桥接保留 |
-| 11 | id 归一化 | SSR 关闭态层不渲染，`aria-describedby` 是悬空引用；L2 无法按文档顺序归一化 | `useLayerId()` 把 Vue `v-N` 映射成 React 同形 `_R_N_`，使悬空引用一致；id 不透明，无运行时影响 |
+| 11 | ID 归一化 | `useLayerId()` 从 Vue `useId()` 生成独立层 ID。0.7.23 的 Tooltip 在层挂载前另有隐藏描述。 | 未挂载的目标仅在完整框架 ID 形态下按出现顺序映射。显式引用保留原文。 |
 
 ## 未覆盖 / 后续
 

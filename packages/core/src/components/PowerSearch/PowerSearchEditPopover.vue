@@ -62,7 +62,10 @@
     @keydown.capture="resetEditorSave"
     @keydown="handleKeyDown">
     <div class="astryx-power-search__edit-content">
-      <HStack :gap="2" class="astryx-power-search__edit-row">
+      <HStack
+        :gap="2"
+        class="astryx-power-search__edit-row"
+        :class="{'astryx-power-search__edit-row--wrapped': hasDateTimeValue}">
         <div class="astryx-power-search__edit-field-selector">
           <Selector
             :label="strings.editor.field"
@@ -87,8 +90,10 @@
         </div>
         <div
           v-if="operatorValue && !isEmptyType"
+          :key="valueEditorKey"
           ref="valueEditorCellRef"
-          class="astryx-power-search__edit-value-editor">
+          class="astryx-power-search__edit-value-editor"
+          :class="{'astryx-power-search__edit-value-editor--full': hasDateTimeValue}">
           <PowerSearchValueEditor
             :operator-value="operatorValue"
             :filter-value="partialFilter.value"
@@ -228,6 +233,9 @@ const operatorValue = computed<OperatorValue | undefined>(
   () => currentOperator.value?.value,
 );
 const isEmptyType = computed(() => operatorValue.value?.type === 'empty');
+const hasDateTimeValue = computed(() =>
+  operatorValue.value?.type === 'date_absolute' && operatorValue.value.isDateOnly === false,
+);
 const isNestedType = computed(() => operatorValue.value?.type === 'nested');
 const isSaveDisabled = computed(
   () => !partialFilter.value.operator || !partialFilter.value.value,
@@ -242,11 +250,14 @@ const saveButtonLabel = computed(
 
 // 官方 ValueEditorCell：打开/切换 field+operator 后把焦点交给第一个可聚焦控件。
 const valueEditorCellRef = ref<HTMLElement | null>(null);
+const valueEditorKey = computed(() =>
+  `${partialFilter.value.field}\u0000${partialFilter.value.operator ?? ''}`,
+);
 onMounted(() => {
   void nextTick(() => focusFirstInValueEditor());
 });
 watch(
-  () => `${partialFilter.value.field}\u0000${partialFilter.value.operator ?? ''}`,
+  valueEditorKey,
   () => {
     void nextTick(() => focusFirstInValueEditor());
   },
