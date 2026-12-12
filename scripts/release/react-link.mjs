@@ -15,13 +15,13 @@ const {values: {check, help}} = parseArgs({options: {
   help: {type: 'boolean', short: 'h'},
 }});
 if (help) {
-  console.log('Usage: node vendor/astryx-react/link.mjs [--check]\n' +
-    'Link the 13 @astryxdesign packages and the astryx and cli commands in this React app.\n' +
+  console.log('Usage: node .astryx-vendor/astryx-react/link.mjs [--check]\n' +
+    'Link the 14 @astryxdesign packages and the astryx and cli commands in this React app.\n' +
     'Run with --check to verify the links and resolved entry points without writing anything.');
   process.exit(0);
 }
 
-const names = ['core', 'lab', 'charts', 'richtext', 'vega', 'cli',
+const names = ['core', 'lab', 'charts', 'richtext', 'vega', 'cli', 'build',
   'theme-butter', 'theme-chocolate', 'theme-gothic', 'theme-matcha',
   'theme-neutral', 'theme-stone', 'theme-y2k'];
 const commands = ['astryx', 'cli'];
@@ -40,7 +40,7 @@ const inside = (root, file) => {
 assert(stat(join(project, 'package.json'))?.isFile(), 'Run link.mjs from the React app root');
 // Node resolves peers from each real package directory, even when imported
 // through a symlink. The app's node_modules must be an ancestor lookup.
-assert(inside(project, vendor), 'Extract the React archive inside this project, e.g. vendor/astryx-react');
+assert(inside(project, vendor), 'Extract the React archive inside this project, e.g. .astryx-vendor/astryx-react');
 assert(stat(packages)?.isDirectory(), 'Missing React archive packages directory');
 
 const pending = [];

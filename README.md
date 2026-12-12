@@ -4,13 +4,13 @@
 
 ## 从 GitHub 获取
 
-[GitHub Releases](https://github.com/syntrofic/astryx-vue3/releases) 直接提供两种独立归档。下载同一版的归档和校验清单，按[接入指南](docs/15-github-release.md)校验并解压到项目的 `vendor/`。项目无需从 npm 安装 Astryx。
+[GitHub Releases](https://github.com/syntrofic/astryx-vue3/releases) 直接提供两种独立归档。下载同一版的归档和校验清单，按[接入指南](docs/15-github-release.md)校验并解压到项目内。项目无需从 npm 安装 Astryx。
 
 | 使用场景 | 构建归档与校验清单 | 在项目根目录执行 |
 | --- | --- | --- |
 | Vue 3.5 使用 `@syntrofic/*` | `astryx-vue3-vX.Y.Z.tar.gz` 和 `SHA256SUMS` | `node vendor/astryx-vue3/link.mjs` |
 | Vue 3.5 同时使用 `@astryxdesign/*` 路径 | 同一份 Vue 归档 | `node vendor/astryx-vue3/link.mjs --astryx` |
-| 现有 React 19 项目保留 JSX、Hooks 和 `@astryxdesign/*` | `astryx-react-vX.Y.Z.tar.gz` 和 `REACT-SHA256SUMS` | `node vendor/astryx-react/link.mjs` |
+| 现有 React 19 项目保留 JSX、Hooks 和 `@astryxdesign/*` | `astryx-react-vX.Y.Z.tar.gz` 和 `REACT-SHA256SUMS` | `node .astryx-vendor/astryx-react/link.mjs` |
 
 Vue 与 React 各自使用项目已有的运行时。只在一个项目中为 `@astryxdesign/*` 选用一种实现。链接器会保护已有安装。重建 `node_modules` 后需重跑链接命令。
 

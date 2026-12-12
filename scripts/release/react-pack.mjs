@@ -23,7 +23,7 @@ const filename = 'astryx-react-v' + release + '.tar.gz';
 mkdirSync(output, {recursive: true});
 const work = mkdtempSync(join(tmpdir(), 'astryx-react-pack-'));
 const root = join(work, 'astryx-react');
-const directories = ['core', 'lab', 'charts', 'richtext', 'vega',
+const directories = ['core', 'lab', 'charts', 'richtext', 'vega', 'build',
   ...['neutral', 'butter', 'chocolate', 'gothic', 'matcha', 'stone', 'y2k'].map(slug => 'themes/' + slug), 'cli'];
 
 // Retain pnpm's actual, locked dependency graph, including multiple versions
@@ -50,6 +50,9 @@ function copyRuntime(source, dest, pkg, top = false) {
   }
   for (const name of Object.keys(dependencies).sort()) {
     if (external.test(name)) continue;
+    // The Vite plugin loads the native Lightning CSS binding. A Linux-only
+    // binding from the build runner cannot be shipped as a portable dependency.
+    if (pkg.name === '@astryxdesign/build' && name === 'lightningcss') continue;
     const resolved = dependency(source, name);
     if (!resolved && name in (pkg.optionalDependencies ?? {})) continue;
     assert(resolved, 'Missing dependency ' + pkg.name + ' → ' + name);
@@ -90,8 +93,19 @@ try {
     assert.equal(pkg.version, version);
     assert.equal(pkg.license, 'MIT');
     if (dir === 'cli') chmodSync(join(pkgdir, pkg.bin.astryx), 0o755);
-    copyRuntime(source, pkgdir, pkg, true);
-    modules.push({name, version, path: relative(root, pkgdir), peers: pkg.peerDependencies ?? {}});
+    // Published Lab and Charts declarations refer to types provided only by
+    // the source checkout's devDependencies. Preserve their locked type graph
+    // with the package that uses them, including @types/d3-time and d3-path.
+    const types = dir === 'lab' || dir === 'charts'
+      ? Object.fromEntries(['@types/d3-scale', '@types/d3-shape'].map(id => {
+        assert(pkg.devDependencies?.[id], 'Missing declaration dependency ' + id);
+        return [id, pkg.devDependencies[id]];
+      })) : {};
+    copyRuntime(source, pkgdir, {...pkg, dependencies: {...pkg.dependencies, ...types}}, true);
+    modules.push({
+      name, version, path: relative(root, pkgdir), peers: pkg.peerDependencies ?? {},
+      ...(dir === 'build' ? {platformDependencies: {lightningcss: pkg.dependencies.lightningcss}} : {}),
+    });
     console.log(name, version);
   }
   copyFileSync(join(upstream, 'LICENSE'), join(root, 'LICENSE'));
@@ -102,8 +116,9 @@ try {
   }, null, 2) + '\n');
   writeFileSync(join(root, 'README.md'), [
     '# Astryx for React', '', 'Independent distribution built from https://github.com/meta/astryx/tree/' + ref,
-    'Keep existing host peers listed in release.json. Extract under vendor/ inside your React project.',
-    'Run `node vendor/astryx-react/link.mjs` and then `node vendor/astryx-react/link.mjs --check` from the app root.',
+    'Keep existing host peers listed in release.json. Extract under .astryx-vendor/ inside your React project.',
+    'Run `node .astryx-vendor/astryx-react/link.mjs` and then `node .astryx-vendor/astryx-react/link.mjs --check` from the app root.',
+    'For Astryx source builds, keep the build peers and install the host platform version of lightningcss listed in release.json.',
     'Existing installations are protected. Use a clean dependency directory without @astryxdesign packages.',
     'See LICENSE for Astryx and the bundled runtime directories for third-party notices.', '',
   ].join('\n'));

@@ -7,8 +7,9 @@ import {
 } from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {modules, writeJson} from './github-shared.mjs';
+import {modules as vueModules, writeJson} from './github-shared.mjs';
 
+const modules = [...vueModules, 'build'];
 const windows = process.platform === 'win32';
 const temporary = [];
 afterEach(() => {
@@ -18,7 +19,7 @@ afterEach(() => {
 function fixture() {
   const app = mkdtempSync(join(tmpdir(), 'astryx react '));
   temporary.push(app);
-  const vendor = join(app, 'vendor', 'astryx-react');
+  const vendor = join(app, '.astryx-vendor', 'astryx-react');
   const packages = join(vendor, 'packages');
   const deps = join(app, 'node_modules');
   const scope = join(deps, '@astryxdesign');
@@ -51,7 +52,7 @@ function fixture() {
   return {app, packages, scope, deps, command, run, link, vendor};
 }
 
-it('checks read-only, links 13 packages, uses the app React peer and keeps both command names', () => {
+it('checks read-only, links 14 packages, uses the app React peer and keeps both command names', () => {
   const {app, packages, deps, scope, command, run, link} = fixture();
   const manifest = readFileSync(join(app, 'package.json'), 'utf8');
   expect(link('--check').status).not.toBe(0);

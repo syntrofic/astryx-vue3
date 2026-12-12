@@ -4,11 +4,11 @@
 
 ## 选择归档
 
-- **保留已有 React 代码**。使用 `astryx-react-v0.7.20.tar.gz`。它包含从固定提交构建的 Core、Lab、Charts、Rich Text、Vega、七套主题和 CLI，保留原有入口、类型声明、JSX、Hooks、CSS、组件引用及程序式 CLI。切换依赖来源时保留项目自己的 React、React DOM、StyleX 与所需的集成依赖。
+- **保留已有 React 代码**。使用 `astryx-react-v0.7.20.tar.gz`。它包含从固定提交构建的 Core、Lab、Charts、Rich Text、Vega、七套主题、CLI 和构建插件，保留原有入口、类型声明、JSX、Hooks、CSS、组件引用及程序式 CLI。切换依赖来源时保留项目自己的 React、React DOM、StyleX 与所需的集成依赖。
 - **在 Vue 3.5 中使用**。使用 `astryx-vue3-v0.7.20.tar.gz`。现有 Vue 应用可继续导入 `@syntrofic/*`。运行 `node vendor/astryx-vue3/link.mjs --astryx` 还可使用 `@astryxdesign/*`。Vue 模式下的组件按 Vue 语义运行，子内容、回调、ref 和组合函数分别使用插槽、事件、模板引用及 Vue 响应式约定。原样运行 React 源码请选择上方 React 归档。
 - **纯静态示例**。Vue 归档自带运行时、主题、字体与 `browser.html`，可从本地 HTTP 服务加载。
 
-按[接入指南](15-github-release.md)下载对应的归档和 SHA-256 清单。链接器在本地运行，不从注册表下载 Astryx。重装项目依赖后要重建链接。两份归档不可同时占用同一个 `@astryxdesign/*` 命名空间。这里的范围是 Web 运行模块、主题和 CLI，单独的构建工具包和 React Native 不在归档内。
+按[接入指南](15-github-release.md)下载对应的归档和 SHA-256 清单。链接器在本地运行，不从注册表下载 Astryx。重装项目依赖后要重建链接。两份归档不可同时占用同一个 `@astryxdesign/*` 命名空间。范围涵盖 Web 运行模块、主题、CLI 和上游 Web 源码构建插件。React Native 不在该 Web 发行版内。
 
 ## Vue 静态接口审计
 
@@ -32,7 +32,7 @@
 - 对照同一版的官方组件、CSS、七套主题、图标和消息目录，执行 SSR DOM、样式声明、静态截图与交互态截图比对。SSR 只归一化框架生成的结构、标识符和样式表示，保留调用方 ID 和引用关系。像素对照使用 Chromium 的 neutral 浅色主题。隐藏层、无法独立渲染的子部件及不可触发的状态不算通过。
 - 执行 TypeScript、Vue 与 CLI 测试，以及 Chromium、Firefox、WebKit 的桌面和模拟触屏交互。真机输入法、辅助技术和系统手势仍需[设备验收](https://github.com/syntrofic/astryx-vue3/blob/syntrofic-ui/docs/14-manual-device-checklist.md)。
 - 从实际 Vue 归档新建消费项目，核对两个命名空间下的 264 个原生 ESM 导入、七套主题、字体、样式、SSR、类型、生产 Vite 构建、源码复制及断网 Chromium 点击。
-- 从实际 React 归档新建消费项目，核对上游构建文件与依赖来源、209 个原生 ESM 导入、原版 CLI 命令与程序式入口、主题、SSR、Rich Text、Vega 及 TSX 正反例。
+- 从实际 React 归档新建消费项目，核对上游构建文件与依赖来源、215 个原生 ESM 导入、Babel、PostCSS、Next.js 和 Vite 集成、原版 CLI 命令与程序式入口、主题、SSR、Rich Text、Vega 及 TSX 正反例。
 - 将两份归档放在同一个干净的临时项目中，用 Vite 编译 React JSX，并直接加载 Vue 版的静态页面。对照七套主题、浅色与深色下 14 组主按钮的尺寸、颜色、字体和截图 SHA-256，验证两端共 28 次断网点击。
 - 所有检查通过后，发布任务再次核对版本标签、提交和两个 SHA-256 校验值，仅上传到 GitHub Releases。
 

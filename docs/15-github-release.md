@@ -27,14 +27,16 @@ base="https://github.com/syntrofic/astryx-vue3/releases/download/$tag"
 file="astryx-react-$tag.tar.gz"
 curl -fL "$base/$file" -o "$file"
 curl -fL "$base/REACT-SHA256SUMS" -o REACT-SHA256SUMS
-shasum -a 256 -c REACT-SHA256SUMS && mkdir -p vendor && tar -xzf "$file" -C vendor
+shasum -a 256 -c REACT-SHA256SUMS && mkdir -p .astryx-vendor && tar -xzf "$file" -C .astryx-vendor
 ```
 
-请使用保留符号链接的解压工具。先将原有 Astryx 模块从项目依赖清单和锁文件中移除，保留宿主依赖，然后在干净的依赖目录上运行以下命令。链接器会拒绝覆盖已有安装，包括同名命令。只读检查会验证所有模块的解析路径。
+归档也包含 `@astryxdesign/build` 的全部六个入口。仅在使用 Astryx 源码编译时需要对应构建工具的宿主依赖，详见 `release.json` 中 build 模块的 `peers`。使用 Vite 源码插件时，项目还要提供适合本机平台的 `lightningcss`，版本范围见同一模块的 `platformDependencies`。使用预编译组件的应用无需这些构建插件。
+
+请使用保留符号链接的解压工具。建议保留 `.astryx-vendor/` 目录名，让原版 CLI 的项目扫描和常规 TypeScript 文件匹配跳过归档中的示例、模板和源码。先将原有 Astryx 模块从项目依赖清单和锁文件中移除，保留宿主依赖，然后在干净的依赖目录上运行以下命令。链接器会拒绝覆盖已有安装，包括同名命令。只读检查会验证所有模块的解析路径。
 
 ```sh
-node vendor/astryx-react/link.mjs
-node vendor/astryx-react/link.mjs --check
+node .astryx-vendor/astryx-react/link.mjs
+node .astryx-vendor/astryx-react/link.mjs --check
 node_modules/.bin/astryx --version
 ```
 
@@ -92,4 +94,4 @@ pnpm release:verify --browser
 
 上述命令验证 Vue 归档。输出在 `dist/github/`。独立消费验证会解压归档，检查模块导出、类型、CLI、Vue 构建和服务端渲染。`--browser` 另在 Chromium 中加载本地页面并触发交互。
 
-发布工作流还会独立检出固定的上游 Git 提交。在源码构建任务中安装锁定的开发依赖，运行上游构建和打包步骤，再由 `react-pack.mjs` 将 13 个模块及其依赖整理成独立归档。`react-verify.mjs` 从解压结果创建独立 React 应用，验证入口来源、SSR、TypeScript、主题和 CLI。所有发布文件仅通过 GitHub Releases 分发。
+发布工作流还会独立检出固定的上游 Git 提交。在源码构建任务中安装锁定的开发依赖，运行上游构建和打包步骤，再由 `react-pack.mjs` 将 14 个模块及其依赖整理成独立归档。`react-verify.mjs` 从解压结果创建独立 React 应用，验证入口来源、SSR、TypeScript、主题和 CLI。所有发布文件仅通过 GitHub Releases 分发。

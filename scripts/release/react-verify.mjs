@@ -20,12 +20,13 @@ const manifest = dir => json(join(dir, 'package.json'));
 const digest = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 assert.equal(text(join(dirname(archive), 'REACT-SHA256SUMS')).trim(), digest(archive) + '  ' + basename(archive));
 const themes = ['neutral', 'butter', 'chocolate', 'gothic', 'matcha', 'stone', 'y2k'];
-const slugs = ['core', 'lab', 'charts', 'richtext', 'vega', 'cli', ...themes.map(name => 'theme-' + name)];
+const slugs = ['core', 'lab', 'charts', 'richtext', 'vega', 'cli', 'build', ...themes.map(name => 'theme-' + name)];
 const source = slug => join(upstream, 'packages', slug.replace(/^theme-/, 'themes/'));
 const app = realpathSync(mkdtempSync(join(tmpdir(), 'astryx-react-consumer-')));
-const vendor = join(app, 'vendor', 'astryx-react');
+const vendor = join(app, '.astryx-vendor', 'astryx-react');
 const deps = join(app, 'node_modules');
-const host = new Set(['react', 'react-dom', '@stylexjs/stylex']);
+const host = new Set(['react', 'react-dom', '@stylexjs/stylex', '@babel/core',
+  '@stylexjs/babel-plugin', '@stylexjs/unplugin', 'vite', 'lightningcss']);
 const integrationPeer = /^(?:@lexical\/[^/]+|lexical|vega(?:-lite|-util)?)$/;
 const env = {
   ...process.env, HOME: app, USERPROFILE: app, NODE_OPTIONS: '', NODE_PATH: '',
@@ -48,12 +49,15 @@ function extract() {
   assert.equal(release.ref, execFileSync('git', ['-C', upstream, 'rev-parse', 'HEAD'], options).trim());
   assert.equal(basename(archive), 'astryx-react-v' + release.release + '.tar.gz');
   assert.deepEqual(release.modules.map(item => item.name).sort(), slugs.map(slug => '@astryxdesign/' + slug).sort());
-  for (const {name, version, path, peers} of release.modules) {
+  for (const {name, version, path, peers, platformDependencies} of release.modules) {
     const slug = name.split('/')[1];
     const dir = join(vendor, 'packages', slug);
     assert.equal(realpathSync(join(vendor, path)), dir);
     assert.equal(version, manifest(dir).version);
     assert.deepEqual(peers, manifest(dir).peerDependencies ?? {});
+    if (slug === 'build') {
+      assert.deepEqual(platformDependencies, {lightningcss: manifest(dir).dependencies.lightningcss});
+    }
   }
   const bundled = new Set();
   for (const {name, version, path} of release.runtime) {
@@ -90,7 +94,7 @@ function verifyRuntimeGraph(bundled) {
 // directory, which would make a missing runtime dependency pass unnoticed.
 function supply(name) {
   assert(host.has(name) || ['@types/react', '@types/react-dom'].includes(name), name);
-  const roots = [upstream, ...slugs.map(source), join(upstream, 'packages/build')];
+  const roots = [upstream, ...slugs.map(source), join(upstream, 'apps/example-vite')];
   const found = roots.map(dir => join(dir, 'node_modules', name))
     .find(dir => existsSync(join(dir, 'package.json')));
   assert(found, 'Missing host peer in the upstream build: ' + name);
@@ -105,12 +109,22 @@ function verifyPackage(slug, bundled) {
   const dir = join(vendor, 'packages', slug);
   const pkg = manifest(dir);
   const original = manifest(source(slug));
+  if (slug === 'lab' || slug === 'charts') {
+    for (const id of ['@types/d3-scale', '@types/d3-shape']) {
+      const types = realpathSync(join(dir, 'node_modules', id));
+      assert(bundled.has(types) && manifest(types).name === id, 'Missing public types for ' + slug + ': ' + id);
+    }
+  }
   assert.equal(pkg.name, '@astryxdesign/' + slug);
   assert.equal(pkg.version, original.version, pkg.name);
   assert.deepEqual(pkg.exports, original.exports, 'Changed public imports for ' + pkg.name);
   assert.deepEqual(pkg.peerDependencies, original.peerDependencies);
   assert.deepEqual(Object.keys(pkg.dependencies ?? {}).sort(), Object.keys(original.dependencies ?? {}).sort());
   for (const name of Object.keys(pkg.dependencies ?? {})) {
+    if (slug === 'build' && name === 'lightningcss') {
+      assert(!existsSync(join(dir, 'node_modules', name)), 'Build runner native binary must stay external');
+      continue;
+    }
     const runtime = realpathSync(join(dir, 'node_modules', name));
     assert(bundled.has(runtime), 'Unbundled runtime dependency: ' + name);
     assert.equal(manifest(runtime).name, name);
@@ -131,7 +145,7 @@ function verifyPackage(slug, bundled) {
     const file = realpathSync(join(dir, target));
     assert(file.startsWith(dir + sep) && statSync(file).isFile(), file);
     // Generated CLI files are deliberately removed from the checkout by postpack.
-    if (slug !== 'cli' && (target.startsWith('./dist/') || target.endsWith('.css'))) {
+    if (slug !== 'cli' && (slug === 'build' || target.startsWith('./dist/') || target.endsWith('.css'))) {
       assert.equal(digest(file), digest(join(source(slug), target)), 'Changed build output: ' + file);
     }
   }
@@ -197,7 +211,7 @@ function verifyRuntime() {
     import {markdownToEditorStateJSON, editorStateJSONToMarkdown} from '@astryxdesign/richtext/markdown';
     import {component, hook} from '@astryxdesign/cli/api';
 
-    const root = join(process.cwd(), 'vendor/astryx-react/packages');
+    const root = join(process.cwd(), '.astryx-vendor/astryx-react/packages');
     let count = 0;
     for (const slug of ${JSON.stringify(slugs)}) {
       const dir = join(root, slug);
@@ -220,6 +234,15 @@ function verifyRuntime() {
         assert((await import(pkg.name + '/built'))[key].__built);
       }
     }
+    const {default: build} = await import('@astryxdesign/build');
+    assert.equal(typeof (await import('@astryxdesign/build/babel')).default, 'function');
+    assert.equal((await import('@astryxdesign/build/postcss')).default.postcss, true);
+    assert.equal((await import('@astryxdesign/build/next/postcss')).default.postcss, true);
+    assert.equal(typeof (await import('@astryxdesign/build/next')).default.withAstryx, 'function');
+    assert(build.babel(process.cwd()).plugins.length > 0);
+    assert.equal(Object.keys(build.postcss(process.cwd()).plugins).length, 2);
+    assert((await import('@astryxdesign/build/vite')).astryxStylex({dev: false}).length > 0);
+    assert((await import('lightningcss')).transform({filename: 'test.css', code: Buffer.from('.a{color:red}')}).code.length);
     assert.equal((await import('@astryxdesign/core')).Button, Button);
     const button = await component('Button');
     assert.equal(button.type, 'component.detail');
@@ -237,7 +260,7 @@ function verifyRuntime() {
     await import('@astryxdesign/core/locales/fr-FR.generated.js');
     const css = readFileSync(fileURLToPath(import.meta.resolve('@astryxdesign/core/astryx.css')), 'utf8');
     assert(css.includes('--color-border-control'));
-    console.log(count + ' native ESM imports, SSR, rich text, Vega, CLI, CSS and fonts passed.');
+    console.log(count + ' native ESM imports, build plugins, SSR, rich text, Vega, CLI, CSS and fonts passed.');
   `);
   process.stdout.write(run('consumer.mjs'));
 }
@@ -267,10 +290,10 @@ function verifyTypes() {
   write('tsconfig.json', {
     compilerOptions: {
       jsx: 'react-jsx', target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler',
-      strict: true, noEmit: true, noUncheckedSideEffectImports: true, skipLibCheck: true,
+      strict: true, noEmit: true, noUncheckedSideEffectImports: true, skipLibCheck: false,
       types: ['react', 'react-dom'],
     },
-    files: ['consumer.tsx'],
+    include: ['**/*.ts', '**/*.tsx'], exclude: ['node_modules'],
   });
   execFileSync(process.execPath, [join(upstream, 'node_modules/typescript/bin/tsc'), '-p', app],
     {...options, stdio: 'inherit'});
