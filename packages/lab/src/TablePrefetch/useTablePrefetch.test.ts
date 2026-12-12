@@ -13,7 +13,7 @@ function setup(scope: 'row' | 'cell' = 'row') {
   const wrapper = mount({
     setup() {
       const prefetch = useTablePrefetch<typeof item>({scope, onPrefetch, get isEnabled() { return enabled.value; }});
-      return () => h(Table, {columns, data: [item], idKey: 'id', plugins: {prefetch}});
+      return () => h(Table<typeof item>, {columns, data: [item], idKey: 'id', plugins: {prefetch}});
     },
   });
   return {wrapper, enabled, cells: wrapper.findAll('tbody td')};

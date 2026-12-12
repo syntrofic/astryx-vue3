@@ -201,6 +201,15 @@ describe('formatMessage — 引号与错误', () => {
     expect(formatMessage("'{literal}'", {}, 'en')).toBe('{literal}');
   });
 
+  it('按 IntlMessageFormat 的标签转义规则处理斜杠命令中的提示占位符', () => {
+    expect(formatMessage("/{command} '<prompt>'", {command: 'ask'}, 'en')).toBe('/ask <prompt>');
+    expect(formatMessage("'<foo>''s' '>'", {}, 'en')).toBe("<foo>'s >");
+  });
+
+  it('只在复数分支内将 # 识别为需要转义的特殊字符', () => {
+    expect(formatMessage("'#' {n, plural, other {'#' #}}", {n: 2}, 'en')).toBe("'#' # 2");
+  });
+
   it('不支持的 ICU 类型（date/time）抛错', () => {
     expect(() => formatMessage('{x, date}', {x: 1}, 'en')).toThrow(
       /unsupported ICU format type "date"/,

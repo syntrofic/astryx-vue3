@@ -1,10 +1,12 @@
 # InputGroup 一致性报告
 
-- 官方来源：`packages/core/src/InputGroup/InputGroup.tsx`（237 行）+ `InputGroupContext.ts`（37 行）+
-  `InputGroupInternalContext.ts`（19 行）+ `groupStyles.ts`（105 行）+ `InputGroup.doc.mjs`；
+**0.7.23 复核**　组合容器复用 Field 的单行高度，子控件填满该行。前缀和后缀使用控件边框令牌。中性浅色主题下 InputGroupText 的 5 组首屏逐像素对照均无差异。
+
+- 官方来源：`packages/core/src/InputGroup/InputGroup.tsx`（230 行）+ `InputGroupContext.ts`（37 行）+
+  `InputGroupInternalContext.ts`（19 行）+ `groupStyles.ts`（89 行）+ `InputGroup.doc.mjs`；
   组尺寸来自 `src/SizeContext/SizeContext.ts`
 - Vue 实现：`packages/core/src/components/InputGroup/`
-- 结论：DOM ✅（13 fixtures）/ 样式 ✅（keys 8 · ✅ 8 · ❌ 0，含 `groupStyles` 与 InputGroupText 的
+- 结论：DOM ✅（13 fixtures）/ 样式 ✅（keys 5 · ✅ 5 · ❌ 0，含 `groupStyles` 与 InputGroupText 的
   `text` 声明）/ 行为 ✅（单测 20 用例）
 - 覆盖：fixtures 13 条：默认 / size（sm、lg；默认 md 由 default 覆盖）/ description / required /
   optional / disabled / labelHidden / status（error、warning、success）/ status 无 message /

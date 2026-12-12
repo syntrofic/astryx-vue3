@@ -77,10 +77,13 @@ describe('IconButton', () => {
     expect(html).toContain('role="progressbar"');
   });
 
-  it('forwards the tooltip SSR injection from Button (dangling describedby + sentinel)', async () => {
+  it('forwards the tooltip SSR injection from Button (resolved describedby + sentinel)', async () => {
     const html = await render({label: 'Settings', icon: 'G', tooltip: 'Open settings'});
-    // icon-only 的可访问名 = label，tooltip 不同 → 输出悬空 aria-describedby + 惰性哨兵
-    expect(html).toMatch(/aria-describedby="_R_[0-9A-Za-z]+_"/);
+    // icon-only 的可访问名 = label，tooltip 不同 → 输出可解析的 aria-describedby + 惰性哨兵
+    const id = html.match(/aria-describedby="([^"]+-description)"/)?.[1];
+    expect(id).toBeTruthy();
+    expect(html).toContain(`id="${id}"`);
+    expect(html).toContain('>Open settings</span>');
     expect(html).toContain('<template></template>');
   });
 

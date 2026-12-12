@@ -1,7 +1,9 @@
 # MultiSelector 一致性报告
 
+**0.7.23 复核**　触发器与 Selector 复用行高规则，组合内由 InputGroup 确定行高。键盘高亮在选项内部描边，操作单元格获得焦点时移除整行描边。选中指示器放在末端时才添加自动起始边距。42 项样式检查全部通过。
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/MultiSelector/`
-  （`MultiSelector.tsx` 2897 行、`hooks.ts` 395、`types.ts`）+ `MultiSelector.doc.mjs`
+  （`MultiSelector.tsx` 3063 行、`hooks.ts` 481、`types.ts`）+ `MultiSelector.doc.mjs`
 - Vue 实现：`packages/core/src/components/MultiSelector/`
 - 结论：**DOM ✅ / 样式 ✅ / 行为 ✅（核心多选语义）**
 - 覆盖：fixtures 24 条
@@ -13,7 +15,7 @@
     hasSelectAll / isDefaultOpen（SSR 关闭）/ width
 - 自动化结果：
   - `parity:dom -- MultiSelector`：**fixtures ✅ 24 / ❌ 0 · 组件 1/1**
-  - `parity:css -- MultiSelector`：**keys 43 · ✅ 43 · ⚠️ 0 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
+  - `parity:css -- MultiSelector`：**keys 42 · ✅ 42 · ⚠️ 0 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
   - `vitest run packages/core/src/components/MultiSelector`：**20/20 ✅**
 - 键盘 / aria 对照结论：
   - trigger：`ArrowUp/Down` 打开并落点启用项；打开后循环移动；`Home/End/PageUp/PageDown`；
@@ -70,11 +72,9 @@
 5. **`listboxRef` 选项移除**：官方 `useHighlightedOptionScroll` 用 `document.getElementById`
    全局查找，本地曾加 `listboxRef` 参数。移除后统一走 document 回退，公共 API 与官方一致
    （官方在同源 iframe 场景同样不跨文档，行为无回归）。
-6. **`keyboardHighlight` 移出 hook**：官方该状态不在 `useMultiCombobox` 返回里，而是组件侧
-   `useKeyboardHighlight` 按共享交互模态（keyboard/pointer）包装 keydown/hover 得到。本地
-   改为在 `MultiSelector.vue` 内维护同名简化布尔（keydown 置 true、mouseenter/trigger 点击/
-   关闭置 false），hook 公共面与官方一致。**登记偏差**：模态级语义未移植（如滚动引发的
-   mouseenter 在官方不清除键盘高亮），与姊妹移植 `SelectorControl` 的简化一致。
+6. **键盘与指针高亮**。组件读取共享交互模态，单独记录指针进入或按下的选项。
+   键盘滚动导致当前行进入静止指针下方时保留焦点环。再次按键时清空悬停记录。
+   网格的操作单元格只显示自己的焦点环。
 
 剩余已定位 differences（诚实记录、非 unresolved）：`selectableItems` 等输入参数的
 `MaybeRefOrGetter` 包装属注册 Vue 适配；嵌套 `MultiSelectorOptionData` 的 `icon`/`action`/

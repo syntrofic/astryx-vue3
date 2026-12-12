@@ -1,8 +1,10 @@
 # FileInput 一致性报告
 
-- 官方来源：`packages/core/src/FileInput/FileInput.tsx`（1046 行）+ `index.ts` + `FileInput.doc.mjs`
+**0.7.23 复核**　紧凑模式按单行正文高度计算上下内边距，较长的提示和放大的文字可以撑开行高。两种模式都使用控件边框令牌，16 项样式检查全部通过。
+
+- 官方来源：`packages/core/src/FileInput/FileInput.tsx`（1056 行）+ `index.ts` + `FileInput.doc.mjs`
 - Vue 实现：`packages/core/src/components/FileInput/`
-- 结论：**DOM ✅（32 fixtures）/ 样式 ✅（keys 16 · ✅ 14 · ⚠️ 2 已解释）/ 行为 ✅（单测 28 用例）**
+- 结论：**DOM ✅（32 fixtures）/ 样式 ✅（keys 16 · ✅ 16 · ⚠️ 0）/ 行为 ✅（单测 28 用例）**
 - 覆盖：`FileInput.fixtures.ts` 32 条 —— 默认 / accept / multiple / placeholder（单/多）/
   disabled / required / optional / required+optional / description / labelHidden+description /
   status error/warning/success / 无 message error / status detached / status+description+required /
@@ -11,7 +13,7 @@
   调用方 aria-describedby / 调用方 aria-required。
 - 验收命令与结果（本轮）：
   - `node scripts/parity/parity-dom.mjs FileInput` → fixtures 32/32 ✅
-  - `node scripts/parity/parity-css.mjs FileInput` → keys 16 · ✅ 14 · ⚠️ 2（同一原因，见下）· ❌ 0 · 多余属性 0
+  - `node scripts/parity/parity-css.mjs FileInput` → keys 16 · ✅ 16 · ⚠️ 0· ❌ 0 · 多余属性 0
   - `node_modules/.bin/vitest run packages/core/src/components/FileInput/` → 28/28 ✅
 
 - 类型检查：`node_modules/.bin/vue-tsc --noEmit -p packages/core/tsconfig.json` → 本组件目录 0 错误
@@ -65,7 +67,7 @@
 | `dropzoneHover` | `…__dropzone-hover` | `@media (hover:hover)` 下 `:hover:where(:not(:disabled,[aria-disabled="true"]))` 的 inset box-shadow |
 | `dropzoneActive` | `…__dropzone-active` | `border-color: var(--color-accent)` + `background-color: var(--color-accent-muted)` |
 | `dropzoneDisabled` | `…__dropzone-disabled` | cursor/opacity + border 条件值（含 focus-within accent） |
-| `compact` | `.astryx-file-input__compact` | 24 条声明 + focus-within/hover/reduced-motion 条件值 |
+| `compact` | `.astryx-file-input__compact` | 25 条声明 + focus-within/hover/reduced-motion 条件值 |
 | `compactDisabled` | `…__compact-disabled` | 同 dropzoneDisabled |
 | `busy` | `…__busy` | `cursor: default; box-shadow: none` |
 | `hiddenInput` | `…__hidden-input` | 9 条视觉隐藏声明（clip 方案） |
@@ -75,15 +77,6 @@
 | `fileNameCompact` | `…__file-name-compact` | `text-align:start` |
 | `placeholderCompact` | `…__placeholder-compact` | `text-align:start; flex:1; min-width:0` |
 | `warning`/`error`/`success` | `…__status-*` | `border-color: var(--color-border-*)` |
-
-## L3 ⚠️ 说明（2 条，同一原因）
-
-`dropzone` 与 `compact` 的 `transition-duration`：官方 StyleX 的条件值是
-`{default: var(--duration-fast), '@media (prefers-reduced-motion: reduce)': '0s'}`；
-spec 抽取器把 `'0s'` 归一化成 `0`，而 parity:css 对我们的裸 CSS 值不做归一化
-（保留 `0s`），因此判为值不一致。语义完全等价（`0s` 是 `transition-duration` 的
-规范写法；写成 `0` 反而可能被部分浏览器丢弃），保留 `0s`。属工具归一化差异，
-不是实现缺陷。
 
 ## 已登记偏差
 

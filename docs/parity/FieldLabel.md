@@ -1,9 +1,11 @@
 # FieldLabel 一致性报告
 
-- 官方来源：`packages/core/src/Field/FieldLabel.tsx`（393 行）+ `FieldLabel.doc.mjs`
+**0.7.23 复核**　可见标签使用 `--font-weight-medium`，说明和可选性标记沿用正常字重。中性浅色主题下 15 组 Chromium 首屏逐像素对照均无差异。
+
+- 官方来源：`packages/core/src/Field/FieldLabel.tsx`（397 行）+ `FieldLabel.doc.mjs`
 - Vue 实现：`packages/core/src/components/Field/`（`FieldLabel.vue` + `FieldLabelElement.vue` +
   `useInputContainer.ts` + `useResolvedOptionality.ts` + `i18n.ts`）
-- 结论：DOM ✅（15 fixtures）/ 样式 ✅（part of Field keys 47 · label/labelDisabled/srOnly/
+- 结论：DOM ✅（15 fixtures）/ 样式 ✅（part of Field keys 57 · label/labelDisabled/srOnly/
   optionalRequired/description/descriptionClickable 全 ✅；`infoTipHidden` 由内部类承接，
   见偏差 1）/ 行为 ✅（单测 16 用例）
 - 覆盖：fixtures 15 条，覆盖默认 / labelID / group label / hidden / disabled / required /

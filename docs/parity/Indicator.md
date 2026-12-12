@@ -1,5 +1,7 @@
 # Indicator 一致性报告
 
+**0.7.23 复核**　未选中复选框和单选框采用 `--color-border-control`，悬停混色也取自该令牌。启用的宿主行复用 `indicatorScopeClass`。CheckboxIndicator 的 12 组和 RadioIndicator 的 9 组中性浅色首屏逐像素对照均无差异。
+
 - 官方来源：`packages/core/src/Indicator/`（CheckboxIndicator.tsx 264 行 +
   CheckIndicator.tsx 176 行 + RadioIndicator.tsx 223 行 + types.ts 213 行 +
   indicatorRegistry.ts 104 行 + themeIndicators.ts 29 行 + useIndicator.ts 39 行 +

@@ -174,17 +174,17 @@ describe('Tooltip (client)', () => {
     const wrapper = mount(Tooltip as Component, {
       attachTo: document.body,
       props: {content: ' Save '},
-      slots: {default: '<button aria-label="Save" aria-describedby="hint">Action</button>'},
+      slots: {default: '<button aria-label="Save" aria-describedby="hint hint">Action</button>'},
     });
     const button = wrapper.get('button');
-    expect(button.attributes('aria-describedby')).toBe('hint');
+    expect(button.attributes('aria-describedby')).toBe('hint hint');
     await wrapper.setProps({content: 'Save changes'});
     const ids = button.attributes('aria-describedby')?.split(' ') ?? [];
     expect(ids).toHaveLength(2);
     expect(ids[0]).toBe('hint');
     expect(document.getElementById(ids[1]!)?.textContent).toBe('Save changes');
     await wrapper.setProps({content: 'Save'});
-    expect(button.attributes('aria-describedby')).toBe('hint');
+    expect(button.attributes('aria-describedby')).toBe('hint hint');
     wrapper.unmount();
   });
 

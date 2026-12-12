@@ -169,6 +169,7 @@ import {Icon, renderIconSlot, type IconName} from '../Icon';
 import {Tooltip} from '../Tooltip';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {useFieldInputStyling, useResolvedRequired, type FieldProps} from '../Field';
+import {inputRowSizeStyles, inputRowStepperClass} from '../Field/inputStyles';
 import {groupStyles, inputGroupItemProps, InputGroupInternalContext, useInputGroupContext} from '../InputGroup';
 import {useControllableState} from '../../composables';
 import {registerEnglishFallback, useComponentTranslator, useLocale} from '../../i18n';
@@ -495,10 +496,10 @@ const wrapperClass = computed(() =>
     wrapperTheme.value.class,
     'astryx-field-input__box',
     'astryx-field-input__box--text-field',
-    `astryx-field-input__box--size-${size.value}`,
+    inputRowSizeStyles[size.value],
     'astryx-number-input__wrapper',
     props.hasNumberSteppers && 'astryx-number-input__wrapper--with-steppers',
-    props.hasNumberSteppers && !inputGroup.value && 'astryx-field-input__box--steppers',
+    props.hasNumberSteppers && !inputGroup.value && inputRowStepperClass,
     isDisabled.value && 'astryx-field-input__box--disabled',
     isDisabled.value && 'astryx-field-input__ring',
     fieldStatus.value && `astryx-field-input__box--status-${fieldStatus.value.type}`,

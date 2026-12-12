@@ -25,6 +25,9 @@
 /** indicator 祖先标记的属性名。CSS 侧按字面量引用（见 Indicator 目录样式）。 */
 export const INDICATOR_SCOPE_ATTRIBUTE = 'data-astryx-indicator-scope';
 
+/** Shared by the enabled hosts so hover works even before hydration. */
+export const indicatorScopeClass = 'astryx-indicator__scope';
+
 /**
  * 展开到「holder」元素上的属性。
  *

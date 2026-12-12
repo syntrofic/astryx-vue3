@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/Tooltip/Tooltip.tsx（407 行）+ useTooltip.tsx（1062 行，核心子集）
+// 移植自 @astryxdesign/core@0.7.23 src/Tooltip/Tooltip.tsx + useTooltip.tsx
 
 /**
  * @file Tooltip.vue
@@ -150,11 +150,19 @@ let describedId: string | undefined;
 let restoreDescription: (() => void) | undefined;
 function wireDescription(element: HTMLElement): () => void {
   const id = describedBy.value;
-  const ids = (element.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
-  if (ids.includes(id)) return () => {};
-  element.setAttribute('aria-describedby', [...ids, id].join(' '));
+  const previous = element.getAttribute('aria-describedby');
+  const ids = (previous ?? '').split(/\s+/).filter(Boolean);
+  const merged = [...new Set([...ids, id])].join(' ');
+  if (previous === merged) return () => {};
+  element.setAttribute('aria-describedby', merged);
   return () => {
-    const remaining = (element.getAttribute('aria-describedby') ?? '').split(/\s+/)
+    const current = element.getAttribute('aria-describedby');
+    if (current === merged && previous) {
+      element.setAttribute('aria-describedby', previous);
+      return;
+    }
+    if (ids.includes(id)) return;
+    const remaining = (current ?? '').split(/\s+/)
       .filter(value => value !== '' && value !== id);
     if (remaining.length > 0) element.setAttribute('aria-describedby', remaining.join(' '));
     else element.removeAttribute('aria-describedby');

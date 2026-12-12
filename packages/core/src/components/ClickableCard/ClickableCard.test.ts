@@ -66,7 +66,7 @@ describe('ClickableCard — SSR 结构（button / link 两个分支）', () => {
     expect(html).toContain('data-astryx-pressable');
     expect(html).not.toContain('data-astryx-pressable="false"');
     expect(html).toContain(
-      '<button type="button" aria-label="Open card" class="astryx-clickable-card__sr-only"></button>',
+      '<button data-astryx-focus-owner type="button" aria-label="Open card" class="astryx-clickable-card__sr-only"></button>',
     );
     // 隐藏交互元素在卡片内容之前、根元素之内
     const buttonIndex = html.indexOf('<button');

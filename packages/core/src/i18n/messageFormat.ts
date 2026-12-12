@@ -126,14 +126,14 @@ class MessageParser {
   }
 
   /** 读取一段单引号文本：ICU 的 `''` → `'`，`'…'` 内文本不解析。 */
-  private readQuoted(): string {
+  private readQuoted(inPlural: boolean): string {
     // 当前位置是 `'`
     if (this.source[this.position + 1] === "'") {
       this.position += 2;
       return "'";
     }
     const next = this.source[this.position + 1] ?? '';
-    if (next !== '{' && next !== '}' && next !== '#') {
+    if (next !== '{' && next !== '}' && next !== '<' && next !== '>' && !(inPlural && next === '#')) {
       // 单引号后面不是特殊字符时，就是普通字符（ICU 旧式 apostrophe 规则）。
       this.position += 1;
       return "'";
@@ -177,7 +177,7 @@ class MessageParser {
         break;
       }
       if (character === "'") {
-        text += this.readQuoted();
+        text += this.readQuoted(inPlural);
         continue;
       }
       if (character === '{') {

@@ -26,6 +26,7 @@ const app = realpathSync(mkdtempSync(join(tmpdir(), 'astryx-react-consumer-')));
 const vendor = join(app, 'vendor', 'astryx-react');
 const deps = join(app, 'node_modules');
 const host = new Set(['react', 'react-dom', '@stylexjs/stylex']);
+const integrationPeer = /^(?:@lexical\/[^/]+|lexical|vega(?:-lite|-util)?)$/;
 const env = {
   ...process.env, HOME: app, USERPROFILE: app, NODE_OPTIONS: '', NODE_PATH: '',
   CI: '1', NO_UPDATE_NOTIFIER: '1', NODE_DISABLE_COMPILE_CACHE: '1',
@@ -47,17 +48,42 @@ function extract() {
   assert.equal(release.ref, execFileSync('git', ['-C', upstream, 'rev-parse', 'HEAD'], options).trim());
   assert.equal(basename(archive), 'astryx-react-v' + release.release + '.tar.gz');
   assert.deepEqual(release.modules.map(item => item.name).sort(), slugs.map(slug => '@astryxdesign/' + slug).sort());
+  for (const {name, version, path, peers} of release.modules) {
+    const slug = name.split('/')[1];
+    const dir = join(vendor, 'packages', slug);
+    assert.equal(realpathSync(join(vendor, path)), dir);
+    assert.equal(version, manifest(dir).version);
+    assert.deepEqual(peers, manifest(dir).peerDependencies ?? {});
+  }
   const bundled = new Set();
   for (const {name, version, path} of release.runtime) {
     const dir = realpathSync(join(vendor, path));
     assert(dir.startsWith(join(vendor, 'runtime') + sep), path);
-    assert(!name.startsWith('@astryxdesign/') && !host.has(name), 'Bundled host peer ' + name);
+    assert(!name.startsWith('@astryxdesign/') && !host.has(name) && !integrationPeer.test(name),
+      'Bundled host peer ' + name);
     const pkg = manifest(dir);
     assert.equal(pkg.name, name);
     assert.equal(pkg.version, version);
     bundled.add(dir);
   }
   return bundled;
+}
+
+// A missing transitive dependency can be hidden by a lazy CLI command or by
+// npm's flatter layout. Walk the actual links, including multiple versions.
+function verifyRuntimeGraph(bundled) {
+  for (const dir of bundled) {
+    const pkg = manifest(dir);
+    const required = new Set(Object.keys(pkg.dependencies ?? {}));
+    for (const name of Object.keys(pkg.peerDependencies ?? {})) {
+      if (!pkg.peerDependenciesMeta?.[name]?.optional) required.add(name);
+    }
+    for (const name of required) {
+      if (host.has(name) || name.startsWith('@astryxdesign/') || pkg.optionalDependencies?.[name]) continue;
+      const target = realpathSync(join(dir, 'node_modules', name));
+      assert(bundled.has(target), 'Unexpected dependency outside runtime: ' + pkg.name + ' → ' + name);
+    }
+  }
 }
 
 // Resolve pnpm links by their physical paths. Don't copy an upstream node_modules
@@ -93,7 +119,7 @@ function verifyPackage(slug, bundled) {
     if (name.startsWith('@astryxdesign/')) {
       assert(slugs.includes(name.split('/')[1]), name);
     } else {
-      assert(host.has(name) || /^(?:@lexical\/[^/]+|lexical|vega(?:-lite|-util)?)$/.test(name), name);
+      assert(host.has(name) || integrationPeer.test(name), name);
       host.add(name);
     }
     assert(!existsSync(join(dir, 'node_modules', name)), 'Private peer copy: ' + name);
@@ -110,6 +136,15 @@ function verifyPackage(slug, bundled) {
     }
   }
   checkTarget(pkg.exports);
+  if (slug === 'core') {
+    for (const folder of ['locales', 'dist/i18n/generated-locales']) {
+      const files = readdirSync(join(source(slug), folder)).filter(file => /\.(?:json|js|d\.ts)$/.test(file));
+      assert(files.length > 0, folder);
+      for (const file of files) {
+        assert.equal(digest(join(dir, folder, file)), digest(join(source(slug), folder, file)), file);
+      }
+    }
+  }
   if (slug.startsWith('theme-')) {
     const urls = [...text(join(dir, 'fonts.css')).matchAll(/url\(['"]?(\.\/fonts\/[^'")]+)['"]?\)/g)];
     assert(urls.length > 0 && readdirSync(join(dir, 'fonts')).some(file => file.endsWith('.LICENSE.txt')), slug);
@@ -160,7 +195,7 @@ function verifyRuntime() {
     import {VegaChart, parseSchema} from '@astryxdesign/vega';
     import {RichTextEditor, RichTextView} from '@astryxdesign/richtext';
     import {markdownToEditorStateJSON, editorStateJSONToMarkdown} from '@astryxdesign/richtext/markdown';
-    import {component} from '@astryxdesign/cli/api';
+    import {component, hook} from '@astryxdesign/cli/api';
 
     const root = join(process.cwd(), 'vendor/astryx-react/packages');
     let count = 0;
@@ -174,7 +209,7 @@ function verifyRuntime() {
         assert(file.startsWith(dir + sep), 'Resolved outside the GitHub archive: ' + id);
         if (key.endsWith('.css')) {
           assert(readFileSync(file, 'utf8').trim().length > 0, id);
-        } else if (slug !== 'cli' && !key.endsWith('.mjs')) {
+        } else if (slug === 'cli' ? key !== '.' : !key.endsWith('.mjs')) {
           await import(id);
           count++;
         }
@@ -186,7 +221,11 @@ function verifyRuntime() {
       }
     }
     assert.equal((await import('@astryxdesign/core')).Button, Button);
-    assert.equal(typeof component, 'function');
+    const button = await component('Button');
+    assert.equal(button.type, 'component.detail');
+    assert.equal(button.package, '@astryxdesign/core');
+    assert.equal(button.data.name, 'Button');
+    assert.equal((await hook('useMediaQuery')).type, 'hook.detail');
     for (const value of [Tour, MediaPlayer, Chart, ChartAxis, VegaChart, RichTextEditor, RichTextView]) assert(value);
     assert.equal(parseSchema('https://vega.github.io/schema/vega-lite/v6.json').library, 'vega-lite');
     const state = markdownToEditorStateJSON('Archive **check**');
@@ -242,6 +281,7 @@ try {
   write('package.json', {name: 'astryx-react-consumer', type: 'module', private: true});
   const bundled = extract();
   for (const slug of slugs) verifyPackage(slug, bundled);
+  verifyRuntimeGraph(bundled);
   for (const name of host) supply(name);
   linkAndCheck();
   verifyRuntime();

@@ -22,7 +22,7 @@ function setup(options = base) {
   const wrapper = mount({
     setup() {
       state = useTableInfinityVirtualization(options);
-      return () => h(Table, {...state.tableProps, idKey: 'id'});
+      return () => h(Table<Item>, {...state.tableProps, idKey: 'id'});
     },
   }, {attachTo: document.body});
   async function frame() {

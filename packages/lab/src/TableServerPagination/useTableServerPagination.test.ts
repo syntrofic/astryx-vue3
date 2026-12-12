@@ -14,6 +14,18 @@ import {useTableTreeDataSource} from '../TableTreeDataSource/useTableTreeDataSou
 import {useTablePrefetch} from '../TablePrefetch/useTablePrefetch';
 
 type Row = {id: number};
+// These render-function contracts are checked by vue-tsc and never mounted.
+function checkRowContracts(page: UseTableServerPaginationResult<Row>, wrong: TablePlugin<{id: string}>) {
+  const plugins = {pagination: page.plugin};
+  h(Table<Row>, {data: page.data, idKey: 'id', plugins});
+  // @ts-expect-error The row ID is numeric.
+  h(Table<Row>, {data: [{id: '1'}], idKey: 'id', plugins});
+  // @ts-expect-error The plugin must operate on the same row type.
+  h(Table<Row>, {data: page.data, idKey: 'id', plugins: {pagination: wrong}});
+  // @ts-expect-error The ID column must exist in Row.
+  h(Table<Row>, {data: page.data, idKey: 'name', plugins});
+}
+
 it('exposes the public typed loader, callback and Table plugin contracts', () => {
   expectTypeOf(useTableServerPagination<Row>).parameter(0).toEqualTypeOf<UseTableServerPaginationConfig<Row>>();
   expectTypeOf(useTableServerPagination<Row>).returns.toEqualTypeOf<UseTableServerPaginationResult<Row>>();
@@ -33,7 +45,7 @@ it('renders a busy server table with at most five placeholders without starting 
   const render = (emptyState?: string) => renderToString(createSSRApp({
     setup() {
       const pages = useTableServerPagination<Row>({loadPage, pageSize: 10, formatLoadingLabel: String});
-      return () => h(Table, {
+      return () => h(Table<Row>, {
         columns: [{key: 'id'}], idKey: 'id', data: pages.data, emptyState,
         plugins: {pagination: pages.plugin},
       });

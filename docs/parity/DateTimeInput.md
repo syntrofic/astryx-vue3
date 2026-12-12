@@ -1,8 +1,10 @@
 # DateTimeInput 一致性报告
 
-- 官方来源：`packages/core/src/DateTimeInput/DateTimeInput.tsx`（2235 行）
-  + `NativeDateSegment.tsx`（379 行）+ `NativeTimeSegment.tsx`（399 行）
-  + `nativePickerSegmentStyles.ts`（136 行）+ `TouchDateTimeField.tsx`（1498 行）
+**0.7.23 复核**　日期和时间两段改用 Field 共享行高。WebKit 原生取值区域继承外层文本对齐方式，在字段方向和页面方向不一致时仍与页面对齐。57 项样式检查全部通过。
+
+- 官方来源：`packages/core/src/DateTimeInput/DateTimeInput.tsx`（2219 行）
+  + `NativeDateSegment.tsx`（386 行）+ `NativeTimeSegment.tsx`（406 行）
+  + `nativePickerSegmentStyles.ts`（138 行）+ `TouchDateTimeField.tsx`（1498 行）
   + `DateTimeInput.doc.mjs`
 - Vue 实现：`packages/core/src/components/DateTimeInput/`
 - 历史验收：34 个 DOM fixtures、63 个样式声明键和 36 个用例通过。该记录早于下面的触摸轮盘、校验和焦点更新。

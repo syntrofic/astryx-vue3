@@ -6,6 +6,7 @@ import {createSSRApp, defineComponent, h, nextTick, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {flushPromises, mount} from '@vue/test-utils';
 import Button from './Button.vue';
+import Tooltip from '../Tooltip/Tooltip.vue';
 
 async function render(
   props: Record<string, unknown> = {},
@@ -360,6 +361,59 @@ describe('Button', () => {
       wrapper.unmount();
     } finally {
       vi.useRealTimers();
+    }
+  });
+
+  it('shows a clipped label on keyboard focus without adding a duplicate accessible description', async () => {
+    const wrapper = mount(Button as Component, {
+      props: {label: 'A clipped label'},
+      attachTo: document.body,
+    });
+    try {
+      Object.defineProperties(wrapper.get('.astryx-button__label').element, {
+        clientWidth: {value: 20}, scrollWidth: {value: 180},
+      });
+      const button = wrapper.get('button').element;
+      document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', bubbles: true}));
+      button.focus();
+      await nextTick();
+      await nextTick();
+      const layer = document.querySelector('[role="tooltip"]');
+      expect(layer?.textContent).toBe('A clipped label');
+      expect(layer?.firstElementChild?.getAttribute('aria-hidden')).toBe('true');
+      expect(button.getAttribute('aria-describedby')).toBeNull();
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('yields to a wrapping tooltip both before and after its first display', async () => {
+    const wrapper = mount(Tooltip as Component, {
+      props: {content: 'Save the draft'},
+      slots: {default: () => h(Button as Component, {label: 'Save'})},
+      attachTo: document.body,
+    });
+    try {
+      Object.defineProperties(wrapper.get('.astryx-button__label').element, {
+        clientWidth: {value: 20}, scrollWidth: {value: 180},
+      });
+      const button = wrapper.get('button').element;
+      const id = button.getAttribute('aria-describedby')!;
+      expect(document.getElementById(id)?.hidden).toBe(true);
+      for (let focus = 0; focus < 2; focus++) {
+        document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', bubbles: true}));
+        button.focus();
+        await nextTick();
+        await nextTick();
+        const layers = document.querySelectorAll('[role="tooltip"]');
+        expect(layers).toHaveLength(1);
+        expect(layers[0]?.textContent).toBe('Save the draft');
+        expect(layers[0]?.firstElementChild).toBe(document.getElementById(id));
+        button.blur();
+        await nextTick();
+      }
+    } finally {
+      wrapper.unmount();
     }
   });
 

@@ -1,9 +1,11 @@
 # Selector / SelectorOption 一致性报告
 
+**0.7.23 复核**　选择器和 MultiSelector 共享行高规则。无边框和组内触发器使用不受尺寸上限约束的行框，箭头尊重减少动效设置。45 项样式检查全部通过。
+
 - 官方来源：`.reference/node_modules/@astryxdesign/core/src/Selector/`
-  （`Selector.tsx` 2558 行、`SelectorOption.tsx` 146、`hooks.ts` 874、
-  `useSelectorPresentation.ts` 287、`selectorPresentation.stylex.ts`、
-  `SelectorBottomSheet.tsx` 97）+ `Selector.doc.mjs` / `SelectorOption.doc.mjs`
+  （`Selector.tsx` 2564 行、`SelectorOption.tsx` 233、`hooks.ts` 950、
+  `useSelectorPresentation.ts` 437、`selectorPresentation.stylex.ts`、
+  `SelectorBottomSheet.tsx` 59）+ `Selector.doc.mjs` / `SelectorOption.doc.mjs`
 - Vue 实现：`packages/core/src/components/Selector/`
 - 结论：**DOM ✅ / 样式 ✅ / 行为 ✅（键盘与 aria 主体）**
 - 覆盖：fixtures 42 条（Selector 35 + SelectorOption 7）
@@ -17,7 +19,7 @@
     行结构由 `Item` 提供（`astryx-item` + data-density/data-align + start/content/end 槽）
 - 自动化结果：
   - `parity:dom -- Selector SelectorOption`：**fixtures ✅ 42 / ❌ 0 · 组件 2/2**
-  - `parity:css -- Selector`：**keys 46 · ✅ 46 · ⚠️ 0 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
+  - `parity:css -- Selector`：**keys 45 · ✅ 45 · ⚠️ 0 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
   - `vitest run packages/core/src/components/Selector`：**29/29 ✅**
 - 键盘 / aria 对照结论（与官方逐条）：
   - trigger 键位：`ArrowUp/Down`（打开落点 / 启用项间移动，不循环、边界夹紧）、

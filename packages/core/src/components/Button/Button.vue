@@ -1051,7 +1051,7 @@ defineExpose({
     border-inline-start-width: 0;
     border-inline-start-style: none;
   }
-  .astryx-button--group-horizontal:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+  .astryx-button--group-horizontal:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description])) {
     border-start-end-radius: var(--radius-element);
     border-end-end-radius: var(--radius-element);
   }
@@ -1070,7 +1070,7 @@ defineExpose({
     border-top-width: 0;
     border-top-style: none;
   }
-  .astryx-button--group-vertical:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+  .astryx-button--group-vertical:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description])) {
     border-end-start-radius: var(--radius-element);
     border-end-end-radius: var(--radius-element);
   }
@@ -1111,9 +1111,9 @@ defineExpose({
       border-inline-start-width: 1px;
       border-inline-start-style: solid;
     }
-    .astryx-button--group-horizontal[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
-    .astryx-button--group-horizontal[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
-    .astryx-button--group-horizontal[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+    .astryx-button--group-horizontal[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])),
+    .astryx-button--group-horizontal[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])),
+    .astryx-button--group-horizontal[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])) {
       border-inline-end-width: 1px;
       border-inline-end-style: solid;
     }
@@ -1132,9 +1132,9 @@ defineExpose({
       border-top-width: 1px;
       border-top-style: solid;
     }
-    .astryx-button--group-vertical[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
-    .astryx-button--group-vertical[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
-    .astryx-button--group-vertical[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+    .astryx-button--group-vertical[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])),
+    .astryx-button--group-vertical[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])),
+    .astryx-button--group-vertical[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])) {
       border-bottom-width: 1px;
       border-bottom-style: solid;
     }
@@ -1143,7 +1143,7 @@ defineExpose({
       border-top-color: CanvasText;
       border-bottom-color: CanvasText;
     }
-    .astryx-button--group-horizontal[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+    .astryx-button--group-horizontal[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])) {
       border-inline-end-color: CanvasText;
     }
     .astryx-button--group-horizontal[data-variant='primary'],
@@ -1151,15 +1151,15 @@ defineExpose({
       border-top-color: ButtonText;
       border-bottom-color: ButtonText;
     }
-    .astryx-button--group-horizontal[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
-    .astryx-button--group-horizontal[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+    .astryx-button--group-horizontal[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])),
+    .astryx-button--group-horizontal[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])) {
       border-inline-end-color: ButtonText;
     }
     .astryx-button--group-vertical[data-variant='destructive'] {
       border-inline-start-color: CanvasText;
       border-inline-end-color: CanvasText;
     }
-    .astryx-button--group-vertical[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+    .astryx-button--group-vertical[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])) {
       border-bottom-color: CanvasText;
     }
     .astryx-button--group-vertical[data-variant='primary'],
@@ -1167,8 +1167,8 @@ defineExpose({
       border-inline-start-color: ButtonText;
       border-inline-end-color: ButtonText;
     }
-    .astryx-button--group-vertical[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
-    .astryx-button--group-vertical[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
+    .astryx-button--group-vertical[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])),
+    .astryx-button--group-vertical[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]):not([hidden])) {
       border-bottom-color: ButtonText;
     }
   }

@@ -73,7 +73,7 @@
   }
 
   .astryx-date-time-input__native-input::-webkit-date-and-time-value {
-    text-align: start;
+    text-align: inherit;
     margin-block: 0;
     margin-inline: 0;
     padding-block: 0;

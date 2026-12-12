@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Vue port of Astryx Lab 0.7.23 useTableRowExpansionDataSource.
 
-import {computed, defineComponent, h, ref, shallowRef, watch, onMounted, onBeforeUnmount, type VNodeChild} from 'vue';
+import {computed, defineComponent, h, ref, shallowRef, watch, onMounted, onActivated, onDeactivated, onBeforeUnmount, type VNodeChild} from 'vue';
 import {createKeyedLoads} from './keyedLoads';
 import {LoadStatus} from './loadStatus';
 
@@ -61,7 +61,8 @@ export function useTableRowExpansionDataSource<T extends Record<string, unknown>
       if (state.value?.status === 'failed') state.value = undefined;
       const load = () => store.value.load(props.rowKey, signal => config.loadContent(props.item, {signal}));
       let stop: (() => void) | undefined;
-      onMounted(() => {
+      function connect() {
+        if (stop) return;
         stop = watch([store, () => props.rowKey], ([loads, key], _, onCleanup) => {
           const refresh = () => { state.value = loads.get(key); };
           const unsubscribe = loads.subscribe(refresh);
@@ -69,8 +70,15 @@ export function useTableRowExpansionDataSource<T extends Record<string, unknown>
           load();
           refresh();
         }, {immediate: true, flush: 'sync'});
-      });
-      onBeforeUnmount(() => stop?.());
+      }
+      function disconnect() {
+        stop?.();
+        stop = undefined;
+      }
+      onMounted(connect);
+      onActivated(connect);
+      onDeactivated(disconnect);
+      onBeforeUnmount(disconnect);
       return () => {
         const entry = state.value;
         return h('div', {ref: panel, tabindex: -1, 'aria-busy': !entry || entry.status === 'loading' || undefined}, [

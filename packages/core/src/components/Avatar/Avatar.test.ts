@@ -283,6 +283,8 @@ describe('Avatar', () => {
     const html = await renderSsr({name: 'A', tooltip: 'Staff Engineer'});
     const describedBy = attr(html, 'aria-describedby');
     expect(describedBy).toBeTruthy();
+    expect(html).toContain(`id="${describedBy}"`);
+    expect(html).toContain('>Staff Engineer</span>');
     expect(html).toContain('<template');
   });
 
@@ -320,7 +322,9 @@ describe('Avatar', () => {
     await nextTick();
     const tooltip = visibleTooltip();
     expect(tooltip?.textContent).toBe('Staff Engineer');
-    expect(tooltip?.id).toBe(root.attributes('aria-describedby'));
+    const description = document.getElementById(root.attributes('aria-describedby')!);
+    expect(description).toBe(tooltip?.querySelector('.astryx-tooltip__content'));
+    expect(description?.textContent).toBe('Staff Engineer');
     wrapper.unmount();
   });
 

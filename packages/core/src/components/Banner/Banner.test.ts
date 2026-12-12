@@ -185,10 +185,11 @@ describe('Banner — 可折叠与关闭行为', () => {
 });
 
 describe('Banner — 内置控件 tooltip（Button tooltip 的 SSR 注入）', () => {
-  it('isDismissable：关闭按钮带悬空 aria-describedby + <template> 哨兵', async () => {
+  it('isDismissable：关闭按钮可访问名已包含提示标签', async () => {
     const html = await renderSsr({status: 'info', title: 'Update', isDismissable: true});
-    // 官方 dismissName = "Dismiss Update" ≠ tooltip "Dismiss" → describedby
-    expect(html).toMatch(/aria-describedby="_R_[0-9A-Za-z]+_"/);
+    expect(html).toContain('aria-label="Dismiss Update"');
+    expect(html).not.toContain('aria-describedby');
+    expect(html).not.toContain('data-astryx-tooltip-description');
     expect(html).toContain('<template></template>');
   });
 
@@ -207,7 +208,9 @@ describe('Banner — 内置控件 tooltip（Button tooltip 的 SSR 注入）', (
       {default: () => 'body content'},
     );
     expect(html.match(/<template><\/template>/g)).toHaveLength(2);
-    expect(html).toMatch(/aria-describedby="_R_[0-9A-Za-z]+_"/);
+    expect(html).toContain('aria-label="Dismiss Update"');
+    expect(html).not.toContain('aria-describedby');
+    expect(html).not.toContain('data-astryx-tooltip-description');
   });
 
   it('非字符串 title：dismissName 不含标题 → 与 tooltip 相同，关闭按钮无 describedby', async () => {

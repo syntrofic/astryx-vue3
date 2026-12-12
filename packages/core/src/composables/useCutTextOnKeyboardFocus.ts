@@ -2,7 +2,7 @@
 // 移植自 @astryxdesign/core@0.7.17 src/Text/TruncationTooltip.tsx（`useCutTextOnKeyboardFocus` 部分）
 
 import {defineComponent, ref, watch, type PropType, type Ref} from 'vue';
-import {useTooltip} from '../components/Tooltip';
+import {useTooltipInternal} from '../components/Tooltip/useTooltip';
 import {useInteractionModalityTracking} from '../utils/interactionModality';
 import {isElement} from './nodeType';
 
@@ -144,8 +144,9 @@ export const CutTextTooltip = defineComponent({
   },
   emits: {hide: () => true},
   setup(props, {emit}) {
-    const tooltip = useTooltip({
+    const tooltip = useTooltipInternal({
       isOpen: true,
+      describes: false,
       placement: 'above',
       onHide: () => emit('hide'),
     });

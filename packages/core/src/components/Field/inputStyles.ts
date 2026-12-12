@@ -47,6 +47,9 @@ export const inputRowSizeStyles: Record<InputSize, string> = {
   lg: 'astryx-field-input__box--size-lg',
 };
 
+/** Fine-pointer stepper rows grow to fit two icons and the divider. */
+export const inputRowStepperClass = 'astryx-field-input__box--steppers';
+
 /** Both selectors share one line box. An InputGroup supplies its own row. */
 export function selectorTriggerClasses(
   size: InputSize,

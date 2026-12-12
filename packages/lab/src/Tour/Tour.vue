@@ -11,6 +11,11 @@ defineOptions({inheritAttrs: false});
 const props = withDefaults(defineProps<Partial<TourProps>>(), {hasScrollIntoView: true});
 const attrs = useAttrs();
 const controlled = computed(() => props.steps != null ? props as TourProps : null);
+// Preserve fallthrough listeners and data attributes on every parent render.
+// The public style prop has already been separated from Vue's fallthrough style.
+function tourBindings(value: TourProps): TourProps {
+  return {...attrs, ...value, style: value.style};
+}
 const legacy = computed(() => {
   const isActive = attrs.isActive ?? attrs['is-active'];
   const counter = attrs.isStepCountShown ?? attrs['is-step-count-shown'];
@@ -26,6 +31,6 @@ defineExpose({el: computed(() => handle.value?.el ?? null)});
 </script>
 
 <template>
-  <ControlledTour v-if="controlled" ref="handle" v-bind="{...attrs, ...controlled}" />
+  <ControlledTour v-if="controlled" ref="handle" v-bind="tourBindings(controlled)" />
   <LegacyTour v-else v-bind="legacy"><slot /></LegacyTour>
 </template>

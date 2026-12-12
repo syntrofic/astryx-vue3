@@ -286,6 +286,7 @@ describe('InputGroup — 样式契约', () => {
     }
     // 官方 :nth-last-child(1 of S) 最后一个成员规则
     expect(SFC_SOURCE).toContain(':nth-last-child(');
+    expect(SFC_SOURCE.match(/:not\(\[data-astryx-tooltip-description\]\)/g)).toHaveLength(2);
     // 组内加号规则只在组的直接成员上生效
     expect(SFC_SOURCE).toContain(
       '.astryx-input-group__item--button-addon:where(',

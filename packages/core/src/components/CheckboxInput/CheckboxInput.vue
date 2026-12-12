@@ -120,7 +120,7 @@ import {
   usePressFeedback,
 } from '../../composables';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
-import {INDICATOR_SCOPE_ATTRIBUTE} from '../Indicator';
+import {INDICATOR_SCOPE_ATTRIBUTE, indicatorScopeClass} from '../Indicator/indicatorScope';
 import {useIndicatorComponent} from '../Indicator/indicatorRegistry';
 import {Spinner} from '../Spinner';
 import {FieldStatus} from '../FieldStatus';
@@ -406,7 +406,7 @@ const rowClass = computed(() =>
   cx(
     props.isLabelHidden && 'astryx-checkbox-input__row--label-hidden',
     hasHitArea.value && 'astryx-checkbox-input__row--hit-area',
-    !props.isDisabled && 'astryx-indicator__scope',
+    !props.isDisabled && indicatorScopeClass,
     !props.isDisabled &&
       (isRowPressSurface.value
         ? 'astryx-checkbox-input__row--row-press'

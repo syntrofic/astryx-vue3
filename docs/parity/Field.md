@@ -1,12 +1,14 @@
 # Field 一致性报告
 
-- 官方来源：`packages/core/src/Field/Field.tsx`（363 行）+ `FieldLabel.tsx`（393 行）+
+**0.7.23 复核**　输入框默认边框、悬停阴影及焦点恢复改用 `--color-border-control`。单行高度按尺寸令牌与放大字号共同计算，数字步进列还为两个图标和分隔线保留空间。共享样式的行高和边框有独立回归用例。
+
+- 官方来源：`packages/core/src/Field/Field.tsx`（364 行）+ `FieldLabel.tsx`（397 行）+
   `fieldParts.ts`（174 行）+ `textEntryTraits.ts`（116 行）+ `fieldStatusPlacement.ts`（18 行）+
-  `types.ts`（40 行）+ `inputStyles.stylex.ts`（274 行）+ `inputDisabledFocus.ts`（104 行）+
-  `InputClearButton.tsx`（192 行）+ `PanelSearchInput.tsx`（312 行）+ `Field.doc.mjs`
+  `types.ts`（40 行）+ `inputStyles.stylex.ts`（373 行）+ `inputDisabledFocus.ts`（104 行）+
+  `InputClearButton.tsx`（222 行）+ `PanelSearchInput.tsx`（312 行）+ `Field.doc.mjs`
 - Vue 实现：`packages/core/src/components/Field/`
-- 结论：DOM ✅（Field 24 fixtures + FieldLabel 15 + InputClearButton 3）/ 样式 ✅（keys 47 ·
-  ✅ 46 · ⚠️ 1 已批准 ADR-4 模式）/ 行为 ✅（Field 21 + FieldLabel 16 + InputClearButton 8 用例；
+- 结论：DOM ✅（Field 24 fixtures + FieldLabel 15 + InputClearButton 3）/ 样式 ✅（keys 57 ·
+  ✅ 56 · ⚠️ 1 已批准 ADR-4 模式）/ 行为 ✅（Field 21 + FieldLabel 16 + InputClearButton 8 用例；
   InputClearButton 的触摸命中带已接线，见偏差 1）
 - 覆盖：fixtures 24 条，覆盖默认 / description（显式 id + 派生 id）/ required / optional /
   optional+required 并存 / disabled / labelHidden / labelHidden+description / labelIcon /

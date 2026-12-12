@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Integration probes against the Vue Table plugin protocol.
 import {mount, flushPromises} from '@vue/test-utils';
-import {h, nextTick, shallowRef} from 'vue';
+import {defineComponent, h, KeepAlive, nextTick, shallowRef} from 'vue';
 import {describe, expect, it} from 'vitest';
 import {Table, useTableTreeData, type TableColumn} from '@syntrofic/core/Table';
 import {Pagination} from '@syntrofic/core/Pagination';
@@ -21,6 +21,72 @@ function deferred<T>() {
 }
 
 describe('Table data sources', () => {
+  it('aborts pending loads while cached and restores expanded rows on activation', async () => {
+    const visible = shallowRef(true);
+    const requests: AbortSignal[] = [];
+    const children = [deferred<Item[]>(), deferred<Item[]>()];
+    const content = [deferred<string>(), deferred<string>()];
+    let treeCalls = 0;
+    let detailCalls = 0;
+    const source = defineComponent({
+      setup() {
+        const files = useTableTreeDataSource<Item>({
+          idKey: 'id', data: [root], isItemExpandable: item => item === root, ...labels,
+          loadChildren: (_, {signal}) => {
+            requests.push(signal);
+            return children[treeCalls++]!.promise;
+          },
+        });
+        const tree = useTableTreeData<Item>(files.treeConfig);
+        const details = useTableRowExpansionDataSource<Item, string>({
+          getRowKey: item => item.id, renderContent: text => text, ...labels,
+          loadContent: (_, {signal}) => {
+            requests.push(signal);
+            return content[detailCalls++]!.promise;
+          },
+        });
+        const pages = useTableServerPagination<Item>({
+          formatLoadingLabel: String, loadPage: ({signal}) => {
+            requests.push(signal);
+            return new Promise(() => {});
+          },
+        });
+        return () => h('div', [
+          h(Table<Item>, {columns, data: files.visibleData, idKey: 'id', plugins: {tree, status: files.plugin}}),
+          details.renderExpanded(root),
+          h('span', String(pages.page)),
+        ]);
+      },
+    });
+    const wrapper = mount({render: () => h(KeepAlive, () => visible.value ? h(source) : null)});
+    const show = async (value: boolean) => {
+      visible.value = value;
+      await nextTick();
+    };
+    await wrapper.get('tbody button[aria-expanded]').trigger('click');
+    expect(requests).toHaveLength(3);
+    await show(false);
+    expect(requests.every(signal => signal.aborted)).toBe(true);
+    await show(true);
+    expect(requests).toHaveLength(6);
+    children[0]!.resolve([{id: 'stale child'}]);
+    content[0]!.resolve('stale detail');
+    await flushPromises();
+    expect(wrapper.text()).not.toContain('stale');
+    children[1]!.resolve([{id: 'new child'}]);
+    content[1]!.resolve('new detail');
+    await flushPromises();
+    expect(wrapper.text()).toContain('new child');
+    expect(wrapper.text()).toContain('new detail');
+    await show(false);
+    await show(true);
+    expect(treeCalls).toBe(2);
+    expect(detailCalls).toBe(2);
+    expect(requests).toHaveLength(7);
+    wrapper.unmount();
+    expect(requests.at(-1)!.aborted).toBe(true);
+  });
+
   it('cancels a detail load on collapse, retries a failure, and invalidates cached details on reset', async () => {
     const open = shallowRef(true);
     const reset = shallowRef(1);
@@ -78,7 +144,7 @@ describe('Table data sources', () => {
           loadChildren: (_, {signal}) => results[signals.push(signal) - 1]!.promise, ...labels,
         });
         const tree = useTableTreeData<Item>(files.treeConfig);
-        return () => h(Table, {columns, data: files.visibleData, idKey: 'id', plugins: {tree, status: files.plugin}});
+        return () => h(Table<Item>, {columns, data: files.visibleData, idKey: 'id', plugins: {tree, status: files.plugin}});
       },
     });
     const toggle = () => wrapper.get('tbody button[aria-expanded]').trigger('click');
@@ -122,7 +188,7 @@ describe('Table data sources', () => {
           formatLoadingLabel: page => 'Loading page ' + page,
           loadPage: request => results[requests.push(request) - 1]!.promise,
         });
-        return () => h(Table, {columns, data: pages.data, idKey: 'id', plugins: {pagination: pages.plugin}});
+        return () => h(Table<Item>, {columns, data: pages.data, idKey: 'id', plugins: {pagination: pages.plugin}});
       },
     });
     await nextTick();

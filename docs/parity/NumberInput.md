@@ -1,6 +1,8 @@
 # NumberInput 一致性报告
 
-- 官方来源：`src/NumberInput/NumberInput.tsx`（1628 行）+ `numberInputCommit.ts`（147）+ `numberParser.ts`（365）+ `NumberInput.doc.mjs`
+**0.7.23 复核**　单行高度随字号放大。精细指针下显示步进按钮时，至少为两个图标、分隔线和上下边框留出空间。粗指针下使用普通行高。11 项样式检查全部通过。
+
+- 官方来源：`src/NumberInput/NumberInput.tsx`（1625 行）+ `numberInputCommit.ts`（147）+ `numberParser.ts`（378）+ `NumberInput.doc.mjs`
 - Vue 实现：`packages/core/src/components/NumberInput/`
 - 结论：长按步进、按压层和共享字段错误报告已接入。此前的 DOM 和样式结果为历史基线，最新焦点和读屏路径待核验。
 - 覆盖：fixtures 32 条：value null/0/负数/小数、三档 size、min/max/step、isIntegerOnly、units、hasNumberSteppers（含 min/max 边界 aria-disabled）、hasClear、status 四态、statusVariant、disabled/readonly、loading、htmlName、width、autocomplete、autofocus

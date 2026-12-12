@@ -1,5 +1,7 @@
 # TimeInput 一致性报告
 
+**0.7.23 复核**　输入控件的最小宽度保持 120px。行高由 Field 共享声明计算，字号放大时为一行正文和两侧边框留出空间。15 项样式检查全部通过。
+
 - 官方来源：`src/TimeInput/TimeInput.tsx`（1085 行）+ `useTypedTime.ts`（~380）+ `TouchTimeField.tsx`（18KB）+ `TimeWheels.tsx` + `timeWheelRules.ts` + `utils/timeParser.ts`（459）+ `utils/timeFormat.ts`（401）+ `TimeInput.doc.mjs`
 - Vue 实现：`packages/core/src/components/TimeInput/`
 - 结论：既有文本表面保留原验证记录。底部轮盘和原生表面已按官方源码接线，本轮仅核对源码。

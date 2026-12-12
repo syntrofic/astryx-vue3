@@ -2,7 +2,7 @@
   <Item
     ref="itemEl"
     v-bind="itemAttrs"
-    :class="!isDisabled && 'astryx-indicator__scope'"
+    :class="!isDisabled && indicatorScopeClass"
     :interactive-el="rowControl"
     :is-disabled="isDisabled"
     :align="props.align"
@@ -108,7 +108,7 @@ import {
 import {cx, themeProps} from '../../utils';
 import {useIndicatorFocusRing} from '../../composables/useIndicatorFocusRing';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
-import {INDICATOR_SCOPE_ATTRIBUTE} from '../Indicator';
+import {INDICATOR_SCOPE_ATTRIBUTE, indicatorScopeClass} from '../Indicator/indicatorScope';
 import {useIndicatorComponent} from '../Indicator/indicatorRegistry';
 import {Item} from '../Item';
 import {useRadioListContext, useRadioListReasonRef} from './RadioListContext';

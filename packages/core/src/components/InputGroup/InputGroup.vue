@@ -196,7 +196,7 @@ const fieldProps = computed(() => ({
      `:nth-last-child(1 of S)` 而非 `:not(:has(~ S))`：全局样式表下 WebKit 的
      兄弟相对 :has() 会二次方重算（ButtonGroup FR3）。 */
   .astryx-input-group__item--in-group:nth-last-child(
-      1 of :not([popover]):not(template):not(dialog)
+      1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description])
     ) {
     border-start-end-radius: var(--radius-element);
     border-end-end-radius: var(--radius-element);
@@ -226,7 +226,7 @@ const fieldProps = computed(() => ({
   .astryx-input-group__item--button-addon:where(
       .astryx-input-group > [data-astryx-input-group-item]
     ):not(
-      :nth-last-child(1 of :not([popover]):not(template):not(dialog))
+      :nth-last-child(1 of :not([popover]):not(template):not(dialog):not([data-astryx-tooltip-description]))
     ) {
     border-start-end-radius: 0;
     border-end-end-radius: 0;

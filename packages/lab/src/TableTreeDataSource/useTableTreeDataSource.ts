@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Vue port of Astryx Lab 0.7.23 useTableTreeDataSource.
 
-import {computed, h, nextTick, onScopeDispose, shallowRef, useId, watch} from 'vue';
+import {computed, h, nextTick, onActivated, onDeactivated, onScopeDispose, shallowRef, useId, watch} from 'vue';
 import {
   TableCell,
   TableRow,
@@ -139,6 +139,20 @@ export function useTableTreeDataSource<T extends Record<string, unknown>>(
       });
     }
     return {rows: attach(config.data), byId};
+  });
+
+  // KeepAlive retains the expansion state even while the table is detached.
+  // Cancel pending work then restart only the loads that were interrupted.
+  onDeactivated(() => {
+    expanded.value.forEach(id => scope.value.release(id));
+    emptyResults.clear();
+  });
+  onActivated(() => {
+    const {byId} = tree.value;
+    expanded.value.forEach(id => {
+      const item = byId.get(id);
+      if (item && childrenOf(item) == null && !scope.value.get(id)) load(id, item);
+    });
   });
 
   const state = useTableTreeState<T>({

@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Vue port of Astryx Lab 0.7.23 useTableServerPagination.
 
-import {computed, h, onBeforeUnmount, onMounted, shallowRef, watch, type VNodeChild} from 'vue';
+import {computed, h, onActivated, onBeforeUnmount, onDeactivated, onMounted, shallowRef, watch, type VNodeChild} from 'vue';
 import type {TablePlugin, UseTablePaginationConfig} from '@syntrofic/core/Table';
 import {useAnnounce} from '@syntrofic/core/composables';
 import {useComponentTranslator} from '@syntrofic/core/i18n';
@@ -114,23 +114,35 @@ export function useTableServerPagination<T extends Record<string, unknown>>(
       if (!signal.aborted) loading.value = false;
     }
   }
-  onMounted(() => {
-    watch(
+  let stop: (() => void) | undefined;
+  function connect() {
+    if (stop) return;
+    const stopRequests = watch(
+      [() => config.resetKey, pageSize],
+      () => { void request(1); },
+      {immediate: true},
+    );
+    const stopAnnouncing = watch(
       () => (loading.value ? config.formatLoadingLabel(latest.value) : null),
       (label) => {
         if (label) announce(label, 'polite');
       },
       {immediate: true},
     );
-    watch(
-      [() => config.resetKey, pageSize],
-      () => {
-        void request(1);
-      },
-      {immediate: true},
-    );
-  });
-  onBeforeUnmount(() => current?.abort());
+    stop = () => {
+      stopRequests();
+      stopAnnouncing();
+      current?.abort();
+    };
+  }
+  function disconnect() {
+    stop?.();
+    stop = undefined;
+  }
+  onMounted(connect);
+  onActivated(connect);
+  onDeactivated(disconnect);
+  onBeforeUnmount(disconnect);
 
   const snapshot = computed(() => Object.freeze({isLoading: loading.value}));
   const listeners = new Set<() => void>();
