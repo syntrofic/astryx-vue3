@@ -1,5 +1,6 @@
 <template>
   <Item
+    ref="row"
     :class="[themed.class, className]"
     :style="style"
     :layout="effectiveLayout"
@@ -48,6 +49,7 @@ import {
   h,
   isVNode,
   useSlots,
+  useTemplateRef,
   type VNode,
   type VNodeChild,
 } from 'vue';
@@ -61,6 +63,8 @@ import {
 import type {SelectorOptionProps} from './SelectorOption.types';
 
 defineOptions({name: 'AstryxSelectorOption', inheritAttrs: true});
+const row = useTemplateRef<{el: HTMLElement | null}>('row');
+defineExpose({el: computed(() => row.value?.el ?? null)});
 
 const props = withDefaults(defineProps<SelectorOptionProps>(), {
   icon: undefined,

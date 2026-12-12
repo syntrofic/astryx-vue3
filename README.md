@@ -30,7 +30,7 @@ import '@syntrofic/theme-neutral/theme.css';
 
 ## 兼容范围
 
-主要对照 [Astryx 0.7.17](https://github.com/meta/astryx/tree/v0.7.17)。新版移入 Core 的 `CommentPin`、`SelectableCardGroup`、`TransferList` 家族及 `drag` 图标另按 [0.7.23](https://github.com/meta/astryx/tree/v0.7.23) 核对，保留原 Lab 入口。Vue 用组件插槽、事件和组合函数实现相应行为。React JSX、Hooks 和 StyleX 构建需要迁移，无法直接把 React 代码的包名换成 Vue 包名。
+主要对照 [Astryx 0.7.17](https://github.com/meta/astryx/tree/v0.7.17)。新版移入 Core 的 `CommentPin`、`SelectableCardGroup`、`TransferList` 家族，以及拖拽手柄、标签栏边距、时间戳链接、日期范围底部面板和聊天发送图标另按 [0.7.23](https://github.com/meta/astryx/tree/v0.7.23) 核对，保留原 Lab 入口。Vue 用组件插槽、事件和组合函数实现相应行为。React JSX、Hooks 和 StyleX 构建需要迁移，无法直接把 React 代码的包名换成 Vue 包名。
 
 [本轮复核](docs/17-compatibility.md) · [架构](docs/01-architecture.md) · [移植规范](docs/02-porting-conventions.md) · [验证方法](docs/06-verification.md) · [真机清单](docs/14-manual-device-checklist.md)
 

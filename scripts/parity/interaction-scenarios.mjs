@@ -152,6 +152,14 @@ function tableHoverScenario(fixture, striped) {
       const header = table.locator('thead tr').first();
       const rows = table.locator('tbody tr');
       await rows.nth(1).waitFor({state: 'visible'});
+      // Neutral light maps the stripe and hover tokens to the same color.
+      // Give them distinct values here to detect incorrect cascade priority.
+      if (striped) {
+        await table.evaluate(el => {
+          el.style.setProperty('--color-background-muted', 'rgb(224, 230, 240)');
+          el.style.setProperty('--color-overlay-hover', 'rgb(196, 210, 230)');
+        });
+      }
       // The acceptance canvas has 24px padding, so this exits every row
       // without entering a neighbour or relying on off-viewport mouse events.
       const leave = () => page.mouse.move(2, 2);

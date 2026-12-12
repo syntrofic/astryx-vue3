@@ -130,7 +130,7 @@ function stage(temp) {
   const dir = join(temp, folder);
   emitTypes(temp);
   for (const name of modules) stageModule(temp, name);
-  for (const path of ['LICENSE', 'LICENSES', 'ACKNOWLEDGEMENTS.md', 'docs/templates.md']) {
+  for (const path of ['LICENSE', 'LICENSES', 'ACKNOWLEDGEMENTS.md', 'docs/templates.md', 'docs/15-github-release.md', 'docs/17-compatibility.md']) {
     cpSync(join(root, path), join(dir, path), {recursive: true});
   }
   copyNotices(dir, 'd3-scale', core);
@@ -166,6 +166,7 @@ import '@syntrofic/theme-neutral/theme.css';
 Core can also be imported directly from ./core/dist/index.js without links.
 Use your app's Vue runtime to avoid loading two copies of Vue.
 Rich Text and Vega require their external libraries listed in release.json.
+For integration steps and known limitations, see docs/15-github-release.md and docs/17-compatibility.md.
 For usage details, run \`node vendor/astryx-vue3/cli/bin/syntrofic.mjs --help\`.
 See LICENSE, LICENSES/, ACKNOWLEDGEMENTS.md and theme-*/fonts/ for license notices.
 `);

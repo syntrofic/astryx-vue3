@@ -7,6 +7,8 @@
 
 历法与官方一致走 `InternationalizationProvider` 的 `calendar`：可见的 `date*`/`date_time`、相对格式 aria-label 的完整日期、默认/配置的 hover 卡片行中所有 date-bearing 输出都使用该历法；`time`、相对短语、`system_*` 与 `unix_seconds` 按官方保持原行为。相对/auto 的 SSR 占位仍固定为 Gregorian + UTC。
 
+传入安全的 `href` 可将时间放进链接，支持 `as`、`target` 和 `rel`。链接承担键盘焦点和悬停卡片触发，`_blank` 自动合入 `noopener noreferrer`。目标无效时保留非链接时间。Vue 模板 ref 的 `el` 仍指向 `time`。
+
 ## 文件
 
 | 文件 | 内容 |

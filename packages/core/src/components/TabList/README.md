@@ -9,6 +9,8 @@
 （`role="tab"` + `aria-selected` + `aria-controls` + panel 关联）。roving tabindex、方向键/Home/End、
 溢出滚动按钮、可折叠/滚动 indicator、可选溢出菜单触发器。
 
+新版 `edge` 支持 `padded`（默认）、`bleed`、`outset`、`outsetStart`、`outsetEnd`。与旧 `isFullBleed` 同时传入时优先使用 `edge`。`fill` 布局忽略 outset。自定义键盘停靠点可使用 `data-tab-value`，其内边距由调用方决定。
+
 ## 文件
 
 | 文件 | 内容 |

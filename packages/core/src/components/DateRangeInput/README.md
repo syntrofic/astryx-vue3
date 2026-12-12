@@ -10,7 +10,11 @@
 | `value` + `onChange`（完全受控） | `value` prop + `@change` / `@update:value`；额外 `defaultValue` 支持非受控（`v-model:value`） |
 | `FieldInputBaseProps`（`container*` / `control*`） | 同名 props，经 `useFieldInputStyling` 落到 Field 盒 / 控件盒 |
 | `children` | 无（无内容型子节点） |
-| `ref` → trigger button | 不转发（Vue 用模板 ref；需要时可经 `expose` 扩展） |
+| `ref` → trigger button | 模板 ref 暴露 `el`、`focus()` 和 `blur()` |
+
+### 0.7.23 的展示方式
+
+`presentation` 默认取 `popover`。传 `bottom-sheet` 可用底部面板编辑草稿并确认，`adaptive-bottom-sheet` 在触摸输入时使用底部面板。首次使用时加载面板资源。面板沿用双月 Calendar，未实现新版虚拟月份列表和固定星期标题。
 
 ### Props
 

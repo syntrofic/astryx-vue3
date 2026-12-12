@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // SelectorOption 测试：SSR 结构与 Item 等价 DOM / 图标 / 插槽 / 布局。
 
+import {mount} from '@vue/test-utils';
 import {describe, expect, it} from 'vitest';
 import {createSSRApp, h, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
@@ -17,6 +18,12 @@ async function render(
 }
 
 describe('SelectorOption', () => {
+  it('exposes the rendered item element through the Vue template ref', () => {
+    const row = mount(SelectorOption, {props: {label: 'Owner'}});
+    expect(row.vm.el).toBe(row.get('.astryx-selector-option').element);
+    row.unmount();
+  });
+
   it('SSR renders the item + selector-option DOM', async () => {
     const html = await render({label: 'Owner'});
     expect(html).toContain('astryx-item');

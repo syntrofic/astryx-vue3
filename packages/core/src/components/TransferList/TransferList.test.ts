@@ -54,6 +54,12 @@ describe('TransferList', () => {
     wrapper.unmount();
   });
 
+  it('exposes the selector trigger through the Vue template ref', () => {
+    const shell = mount(TransferListSelector as Component, {props});
+    expect((shell.vm as unknown as {el: HTMLElement}).el).toBe(shell.get('.astryx-complex-selector__trigger').element);
+    shell.unmount();
+  });
+
   it('forwards field container styling and test IDs to the selector', async () => {
     const html = await renderToString(h(TransferListSelector as Component, {
       ...props, containerClassName: 'test-shell', 'data-testid': 'columns',

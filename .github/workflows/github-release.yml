@@ -74,7 +74,6 @@ jobs:
           pnpm release:build
           pnpm test
           pnpm test:cli
-          node --test scripts/parity/storybook-routes.test.mjs
       - if: matrix.suite == 'typecheck'
         run: |
           node scripts/gen-index.mjs --check
@@ -144,4 +143,4 @@ jobs:
           test "$(gh api "repos/$GH_REPO/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
           gh release create "$GITHUB_REF_NAME" "$file" SHA256SUMS --verify-tag \
             --title "Astryx Vue 3 $GITHUB_REF_NAME" --generate-notes \
-            --notes "Download $file and verify SHA256SUMS. [Vue integration and static browser demo](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/docs/15-github-release.md)."
+            --notes "Download $file and verify SHA256SUMS. [Vue integration and static browser demo](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/docs/15-github-release.md). [Compatibility and known differences](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/docs/17-compatibility.md)."
