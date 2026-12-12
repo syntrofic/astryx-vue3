@@ -206,7 +206,8 @@ async function verifyConsumer() {
   writeFileSync(entry, `
     import {Button, Theme} from '@syntrofic/core';
     import {Button as AliasButton} from '@astryxdesign/core/Button';
-    import {Tour, type TourStep} from '@astryxdesign/lab';
+    import {SelectableCardGroup} from '@astryxdesign/core/SelectableCardGroup';
+    import {Tour, TourStep} from '@astryxdesign/lab';
     import {Chart as AliasChart} from '@astryxdesign/charts';
     import {RichTextView as AliasRichTextView} from '@astryxdesign/richtext';
     import {VegaChart as AliasVegaChart} from '@astryxdesign/vega';
@@ -238,15 +239,22 @@ async function verifyConsumer() {
     // @ts-expect-error The archive also ships the scale's real string-domain declarations.
     scale(42);
     type Typed<T> = 0 extends (1 & T) ? never : T;
+    const group: Typed<typeof SelectableCardGroup> = SelectableCardGroup;
+    const legacyStep: Typed<typeof TourStep> = TourStep;
+    // @ts-expect-error The component declaration must preserve the selection value type.
+    const invalidSelection: InstanceType<typeof SelectableCardGroup>['$props']['value'] = 42;
     const components: [Typed<typeof Button>, Typed<typeof MediaPlayer>, Typed<typeof Chart>,
       Typed<typeof RichTextView>, Typed<typeof VegaChart>] = [Button, MediaPlayer, Chart, RichTextView, VegaChart];
     const aliases: [typeof Button, typeof Chart, typeof RichTextView, typeof VegaChart, typeof neutralTheme] =
       [AliasButton, AliasChart, AliasRichTextView, AliasVegaChart, AliasTheme];
-    console.log(components, props, java.name, Theme, neutralTheme, aliases, step, Tour);
+    console.log(components, props, java.name, Theme, neutralTheme, aliases, step, Tour, group, legacyStep);
   `);
+  // Include the public subpaths that are not reachable from the main barrels.
+  writeFileSync(join(app, 'entries.ts'), imports.map((name, i) =>
+    `type Entry${i} = typeof import(${JSON.stringify(name)});`).join('\n'));
   writeJson(join(app, 'tsconfig.json'), {
-    compilerOptions: {strict: true, noEmit: true, skipLibCheck: true, noUncheckedSideEffectImports: true, target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler'},
-    files: ['consumer.ts'],
+    compilerOptions: {strict: true, noEmit: true, skipLibCheck: false, noUncheckedSideEffectImports: true, target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler'},
+    files: ['consumer.ts', 'entries.ts'],
   });
   execFileSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '-p', app], {cwd: app, stdio: 'inherit'});
   const builds = await build({

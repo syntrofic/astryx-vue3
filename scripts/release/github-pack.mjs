@@ -6,7 +6,7 @@ import {
   readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync,
 } from 'node:fs';
 import {createRequire} from 'node:module';
-import {dirname, join, relative} from 'node:path';
+import {basename, dirname, join, relative} from 'node:path';
 import {create} from 'tar';
 import ts from 'typescript';
 import {archive, folder, integrations, modules, output, readJson, root, sha256, version, writeJson} from './github-shared.mjs';
@@ -55,7 +55,7 @@ function stageModule(temp, name) {
     cpSync(join(source, file), join(dir, file), {
       recursive: true,
       filter: path => {
-        if (excluded.includes(path) || /(^|[/\\])(?:node_modules|\..+)$/.test(path)) return false;
+        if (excluded.includes(path) || basename(path) === 'node_modules' || basename(path).startsWith('.')) return false;
         assert(!lstatSync(path).isSymbolicLink(), `Unexpected symlink: ${path}`);
         return true;
       },
@@ -94,8 +94,18 @@ function stageModule(temp, name) {
     writeFileSync(guide, read(guide).replace('../../docs/templates.md', '../docs/templates.md'));
     writeFileSync(join(dir, 'dist/index.d.ts'), "export * from '../dist-types/index';\n");
   }
-  // A side-effect stylesheet is a module even under TypeScript's
-  // noUncheckedSideEffectImports. It has no JavaScript default export.
+  // vue-tsc keeps relative stylesheet imports in declarations, even though
+  // Vite bundles their contents. Type only files that exist in the source tree.
+  if (name === 'core' || integrations.includes(name)) {
+    const src = join(dir, 'src');
+    for (const file of readdirSync(src, {recursive: true})) {
+      if (!file.endsWith('.css')) continue;
+      const types = join(dir, 'dist-types', file + '.d.ts');
+      mkdirSync(dirname(types), {recursive: true});
+      writeFileSync(types, 'export {};\n');
+    }
+  }
+  // Public side-effect stylesheets also have no JavaScript default export.
   for (const [key, entry] of Object.entries(manifest.exports ?? {})) {
     if (!key.endsWith('.css') || typeof entry !== 'string') continue;
     const types = './dist-types/' + key.slice(2) + '.d.ts';

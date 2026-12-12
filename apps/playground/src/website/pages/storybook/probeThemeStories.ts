@@ -1,11 +1,10 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {h, ref, type VNodeChild} from 'vue';
-import {Badge, Button, Card, CheckboxInput, CodeBlock, Heading, Icon, Popover, RadioList, RadioListItem, Stack, Switch, Text, Theme, useTheme} from '@syntrofic/core';
+import {Badge, Button, Card, CheckboxInput, CodeBlock, Heading, Icon, Popover, RadioList, RadioListItem, Stack, Switch, Text, useTheme} from '@syntrofic/core';
 import type {Fixture} from './storyCatalog';
 
 import {view} from './themeStoryView';
-import {probeTheme} from './probeStoryTheme';
 
 const iconNames = [
     'close',
@@ -109,7 +108,7 @@ const AllAxesSheet = view<Record<string, never>>(() => {
                 h(Text, { type: "body" }, { default: () => [
                         "Select ",
                         h("strong", null, ["Probe (test fixture)"]),
-                        "in the Theme toolbar. Every axis should become unmistakably synthetic."
+                        " in the Theme toolbar. Every axis should become unmistakably synthetic."
                     ] })
             ]),
             h(Badge, { label: `${theme.name} · ${theme.mode}`, variant: theme.name === 'probe' ? 'success' : 'neutral' })
@@ -224,11 +223,8 @@ const styles = {
         backgroundColor: 'var(--color-border)',
     },
 } as const;
-function withProbe(component: NonNullable<Fixture['view']>) {
-    return view(() => () => h(Theme, {theme: probeTheme}, () => h(component)));
-}
-
-const fixtures: readonly Fixture[] = [{ name: 'AllAxes', view: withProbe(AllAxesView), title: 'All Axes', layout: 'fullscreen' },
-    { name: 'ComponentTargets', view: withProbe(ComponentTargetsView), title: 'Component Targets', layout: 'fullscreen' },
-    { name: 'Registries', view: withProbe(RegistriesView), layout: 'fullscreen' }];
+// The toolbar owns the theme so these stories can exercise every palette, including Probe.
+const fixtures: readonly Fixture[] = [{ name: 'AllAxes', view: AllAxesView, title: 'All Axes', layout: 'fullscreen' },
+    { name: 'ComponentTargets', view: ComponentTargetsView, title: 'Component Targets', layout: 'fullscreen' },
+    { name: 'Registries', view: RegistriesView, layout: 'fullscreen' }];
 export default fixtures;

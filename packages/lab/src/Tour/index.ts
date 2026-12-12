@@ -7,7 +7,7 @@ export type {TourProps, TourEndReason, TourMissingAnchorBehavior} from './Tour.t
 export type TourStep = StepData;
 
 // The former slot component remains a value export alongside the new data type.
-export const TourStep = LegacyStep;
+export const TourStep: typeof LegacyStep = LegacyStep;
 export {default as LegacyTour} from './LegacyTour.vue';
 export {useTour} from './useTour';
 export type {LegacyTourProps, TourDismissSource, TourStepProps, UseTourReturn} from './Tour.types';

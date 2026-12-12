@@ -64,7 +64,6 @@
           :class="{
             'astryx-tokenizer__sheet-trigger--with-tokens': items.length > 0,
             'astryx-tokenizer__sheet-trigger--empty': items.length === 0,
-            'astryx-tokenizer__sheet-trigger--disabled': isDisabled,
           }"
           @click.stop="openSheet"
           @keydown="handleSheetTriggerKeyDown"
@@ -788,7 +787,11 @@ function renderTokenNode(item: SearchableItem, isSheet = false): VNode {
     size: size.value,
     onRemove: removable && !isSheet ? onRemove : undefined,
     isDisabled: isDisabled.value,
-    class: 'astryx-tokenizer__token',
+    // The sheet trigger covers default tokens. Only custom token controls and
+    // inline tokens sit above it (Tokenizer.tsx, styles.token).
+    class: isSheet
+      ? isDisabled.value ? 'astryx-tokenizer__sheet-token--disabled' : undefined
+      : 'astryx-tokenizer__token',
   });
 }
 
@@ -1824,6 +1827,13 @@ defineExpose({
   }
   .astryx-tokenizer__sheet-field--disabled {
     cursor: default;
+    border-color: var(--color-border-control);
+  }
+  @media (forced-colors: active) {
+    .astryx-tokenizer__sheet-field--disabled {
+      border-color: GrayText;
+      color: GrayText;
+    }
   }
   .astryx-tokenizer__sheet-trigger {
     appearance: none;
@@ -1852,15 +1862,6 @@ defineExpose({
     position: absolute;
     inset: 0;
   }
-  .astryx-tokenizer__sheet-trigger--disabled {
-    border-color: var(--color-border-control);
-    color: GrayText;
-  }
-  @media (forced-colors: active) {
-    .astryx-tokenizer__sheet-trigger--disabled {
-      border-color: GrayText;
-    }
-  }
   .astryx-tokenizer__sheet-trigger--empty {
     padding-inline-end: var(--_tokenizer-end-lane-reserve, 0px);
   }
@@ -1880,7 +1881,8 @@ defineExpose({
     color: var(--color-text-primary);
   }
   @media (forced-colors: active) {
-    .astryx-tokenizer__sheet-token--disabled {
+    /* Override Token's own .astryx-token[data-color] declaration. */
+    .astryx-tokenizer__sheet-field .astryx-token.astryx-tokenizer__sheet-token--disabled {
       color: GrayText;
     }
   }

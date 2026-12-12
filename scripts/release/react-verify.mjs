@@ -303,6 +303,8 @@ function verifyTypes() {
     compilerOptions: {
       jsx: 'react-jsx', target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler',
       strict: true, noEmit: true, noUncheckedSideEffectImports: true, skipLibCheck: false,
+      // Lexical 0.52 uses Disposable in its public extension types.
+      lib: ['ES2022', 'DOM', 'DOM.Iterable', 'ESNext.Disposable'],
       types: ['react', 'react-dom'],
     },
     include: ['**/*.ts', '**/*.tsx'], exclude: ['node_modules'],

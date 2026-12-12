@@ -19,7 +19,7 @@ Linux 也可以用 `sha256sum -c SHA256SUMS`。下载页面的 Source code 不�
 
 ### React 19
 
-原版 CLI 需要 Node.js 22.13.0 或更高版本。此归档用固定的 [Meta Astryx v0.7.23](https://github.com/meta/astryx/tree/3141e144832bf0e10a9ab9ffceb3b5e2dac395d1) 源码构建。保留 `@astryxdesign/*`、JSX、React Hooks、ref、原 CSS 导入和原版 CLI。归档附带常规运行依赖与许可证，应用继续提供 React 19、React DOM、StyleX 等宿主依赖。Rich Text、Vega 等集成所需的宿主依赖和版本见 `release.json` 的 `modules[].peers`。
+原版 CLI 需要 Node.js 22.13.0 或更高版本。此归档用固定的 [Meta Astryx v0.7.23](https://github.com/meta/astryx/tree/3141e144832bf0e10a9ab9ffceb3b5e2dac395d1) 源码构建。保留 `@astryxdesign/*`、JSX、React Hooks、ref、原 CSS 导入和原版 CLI。归档附带常规运行依赖与许可证，应用继续提供 React 19、React DOM、StyleX 等宿主依赖。Rich Text、Vega 等集成所需的宿主依赖和版本见 `release.json` 的 `modules[].peers`。使用 Vega 时请保留 React 和 React DOM 19.2 或更高版本。使用 Rich Text 时，Lexical 0.52 的声明依赖 `Disposable`。若 TypeScript 项目的 `lib` 列表仅含 ES2022 和 DOM，请保留原有条目并加上 `ESNext.Disposable`。
 
 ```sh
 tag=v0.7.20

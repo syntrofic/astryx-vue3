@@ -1,4 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
+// Lexical's public extension types require Disposable, also in ES2022 consumers.
+/// <reference lib="esnext.disposable" preserve="true" />
 
 /**
  * @file markdownSerializers.ts

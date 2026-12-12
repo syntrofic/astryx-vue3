@@ -3,7 +3,8 @@ import type {VNodeChild} from 'vue';
 import type {FieldPartStyleProps} from '../Field/fieldParts';
 import type {SelectableCardProps} from '../SelectableCard';
 
-interface GroupOptions extends FieldPartStyleProps {
+// vue-tsc names this interface in the component's expanded union declaration.
+export interface GroupOptions extends FieldPartStyleProps {
   label: string;
   isLabelHidden?: boolean;
   description?: string;

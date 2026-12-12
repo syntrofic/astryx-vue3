@@ -148,6 +148,65 @@ describe('Tokenizer presentation (SSR)', () => {
 });
 
 describe('Tokenizer presentation (client)', () => {
+  it('sheet 默认 token 由触发器覆盖，禁用时保留焦点、选中值描述和强制色样式', async () => {
+    const wrapper = mount(Tokenizer as Component, {
+      attachTo: document.body,
+      props: {
+        label: 'Labels',
+        searchSource: SOURCE,
+        value: [{id: 'a', label: 'Alpha'}],
+        presentation: 'bottom-sheet',
+        isDisabled: true,
+      },
+    });
+    try {
+      const trigger = wrapper.get('button[aria-haspopup="dialog"]');
+      const token = wrapper.get('.astryx-token');
+      expect(token.classes()).not.toContain('astryx-tokenizer__token');
+      expect(token.classes()).toContain('astryx-tokenizer__sheet-token--disabled');
+      expect(trigger.attributes('aria-describedby')?.split(' ')).toContain(token.attributes('id'));
+      expect(trigger.attributes('aria-disabled')).toBe('true');
+      (trigger.element as HTMLButtonElement).focus();
+      await trigger.trigger('click');
+      expect(document.activeElement).toBe(trigger.element);
+      expect(trigger.attributes('aria-expanded')).toBe('false');
+
+      await wrapper.setProps({isDisabled: false});
+      expect(token.classes()).not.toContain('astryx-tokenizer__sheet-token--disabled');
+      expect(token.classes()).not.toContain('astryx-tokenizer__token');
+      expect(trigger.attributes('aria-disabled')).toBeUndefined();
+      await trigger.trigger('click');
+      expect(trigger.attributes('aria-expanded')).toBe('true');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('sheet 禁用仅作用于触发器，保留自定义 token 和末端控件的独立交互', async () => {
+    const clicked: string[] = [];
+    const control = (text: string) => h('button', {onClick: () => clicked.push(text)}, text);
+    const wrapper = mount(Tokenizer as Component, {
+      props: {
+        label: 'Labels',
+        searchSource: SOURCE,
+        value: [{id: 'a', label: 'Alpha'}],
+        presentation: 'bottom-sheet',
+        isDisabled: true,
+        renderToken: () => control('Alpha'),
+        endContent: control('More'),
+      },
+    });
+    try {
+      expect(wrapper.get('.astryx-tokenizer').attributes('aria-disabled')).toBeUndefined();
+      await wrapper.get('.astryx-tokenizer__token button').trigger('click');
+      await wrapper.get('.astryx-tokenizer__end-section button').trigger('click');
+      expect(clicked).toEqual(['Alpha', 'More']);
+      expect(wrapper.get('button[aria-haspopup="dialog"]').attributes('aria-expanded')).toBe('false');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('adaptive 在紧凑 + 粗指针下切换为 trigger，点击打开 sheet，Escape 关闭', async () => {
     stubMatchMedia({[COMPACT_TOUCH_QUERY]: true});
     const wrapper = mount(Tokenizer as Component, {
