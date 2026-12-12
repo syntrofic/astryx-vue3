@@ -13,7 +13,7 @@
  * - 受控 / 非受控：value + update:value、defaultValue（Vue 增补）；
  * - 键盘：方向键 / Home / End / PageUp / PageDown、RTL 箭头翻转、changeEnd；
  * - marks / 值 tooltip / 隐藏 input / 禁用 / 必填 / 状态 / 垂直；
- * - parity 无法覆盖的悬空 id（值 tooltip 层）与动态样式（内联变量形态）。
+ * - 值 tooltip 的无障碍描述与动态样式（内联变量形态）。
  */
 
 import {readFileSync} from 'node:fs';
@@ -36,6 +36,18 @@ const SFC_SOURCE = readFileSync(
 /** 去掉 Vue SSR 的插槽/片段注释标记，便于断言。 */
 function stripComments(html: string): string {
   return html.replace(/<!--[\s\S]*?-->/g, '');
+}
+
+function sliderReferences(html: string, key = 'aria-describedby') {
+  const root = document.createElement('div');
+  root.innerHTML = html;
+  const ids = root.querySelector('[role=slider]')!.getAttribute(key)!.split(' ');
+  return ids.map(id => {
+    const matches = [...root.querySelectorAll('[id]')].filter(el => el.id === id);
+    if (id === 'external') return id;
+    expect(matches).toHaveLength(1);
+    return matches[0]!.textContent!.trim();
+  });
 }
 
 async function renderSsr(props: Record<string, unknown>): Promise<string> {
@@ -92,13 +104,18 @@ describe('Slider — SSR 契约', () => {
     expect(html).toContain('aria-valuenow="50"');
     expect(html).toContain('aria-orientation="horizontal"');
     // 单值 thumb 用 aria-labelledby 引用 Field 标签（标签 id 存在且连线）。
-    expect(html).toMatch(/aria-labelledby="_R_0H1_"/);
+    expect(sliderReferences(html, 'aria-labelledby')).toEqual(['Volume']);
     // 值 tooltip（默认 valueDisplay=tooltip）：锚点 span + 惰性 <template> 哨兵。
     expect(html).toContain('astryx-slider__value-anchor');
     expect(html).toContain('--_slider-progress:0.5');
     expect(html).toContain('<template></template>');
-    // 关闭态层 id 是悬空引用（官方 useTooltip 的 layer id，逐字符对齐）。
-    expect(html).toContain('aria-describedby="_R_69d_"');
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    const copy = root.querySelector<HTMLElement>('[data-astryx-tooltip-description]')!;
+    expect(copy.hidden).toBe(true);
+    expect(copy.id).toBe(root.querySelector('[role=slider]')?.getAttribute('aria-describedby'));
+    expect(copy.textContent).toBe('50');
+    expect(copy.id).toMatch(/-description$/);
   });
 
   it('单值：value 钳制到 [min, max]（aria-valuenow 与填充一致）', async () => {
@@ -178,7 +195,7 @@ describe('Slider — SSR 契约', () => {
       isDisabled: true,
       disabledMessage: 'Locked',
     });
-    expect(html).toContain('aria-describedby="_R_0H5_"');
+    expect(sliderReferences(html)).toEqual(['Locked']);
     expect(html).not.toContain('astryx-slider__value-anchor');
     expect(html).toContain('<template></template>');
   });
@@ -247,13 +264,13 @@ describe('Slider — SSR 契约', () => {
     });
     expect(html).toContain('aria-invalid="true"');
     expect(html).toContain('astryx-field-status');
-    expect(html).toMatch(/aria-describedby="_R_0H3_ _R_69d_"/);
+    expect(sliderReferences(html)).toEqual(['Too loud', '50']);
   });
 
   it('isRequired：VisuallyHidden "Required" + 进入 describedby', async () => {
     const html = await renderSsr({label: 'V', value: 50, isRequired: true});
     expect(html).toContain('>Required</span>');
-    expect(html).toMatch(/aria-describedby="_R_0H4_ _R_69d_"/);
+    expect(sliderReferences(html)).toEqual(['Required', '50']);
   });
 
   it('description：describedby 顺序为 description → tooltip', async () => {
@@ -263,7 +280,7 @@ describe('Slider — SSR 契约', () => {
       description: 'Helper',
     });
     expect(html).toContain('>Helper</span>');
-    expect(html).toMatch(/aria-describedby="_R_0H2_ _R_69d_"/);
+    expect(sliderReferences(html)).toEqual(['Helper', '50']);
   });
 
   it('调用方 aria-labelledby：单值 thumb 上并到 label id 之后', async () => {
@@ -272,7 +289,7 @@ describe('Slider — SSR 契约', () => {
       value: 50,
       'aria-labelledby': 'external',
     });
-    expect(html).toContain('aria-labelledby="_R_0H1_ external"');
+    expect(sliderReferences(html, 'aria-labelledby')).toEqual(['V', 'external']);
   });
 
   it('data-testid / id 透传到单值 thumb（范围模式落到 group 容器）', async () => {
@@ -514,7 +531,7 @@ describe('Slider — 指针拖动（最小等价实现）', () => {
 });
 
 describe('Slider — 值 tooltip（Layer 浮层）', () => {
-  it('focus 打开值 tooltip：层 id 与 aria-describedby 一致 + role=tooltip', async () => {
+  it('focus 打开值 tooltip：描述 ID 从隐藏副本移到浮层内容', async () => {
     const wrapper = mount(Slider, {
       props: {label: 'V', value: 50},
       attachTo: document.body,
@@ -525,8 +542,9 @@ describe('Slider — 值 tooltip（Layer 浮层）', () => {
     await nextTick();
     const tooltip = document.querySelector('[role="tooltip"]');
     expect(tooltip).not.toBeNull();
-    // 打开后层 id 就是 thumb aria-describedby 指向的（悬空）id。
-    expect(thumb.attributes('aria-describedby')).toBe(tooltip?.id);
+    const descriptionId = thumb.attributes('aria-describedby')!;
+    expect(tooltip?.querySelector('.astryx-tooltip__content')?.id).toBe(descriptionId);
+    expect(document.getElementById(descriptionId)?.textContent).toBe('50');
     expect(tooltip?.className).toContain('astryx-tooltip');
     expect(tooltip?.textContent?.trim()).toBe('50');
     wrapper.unmount();

@@ -28,6 +28,11 @@
       :label="resolvedLabel"
       :items="items"
       :class="sheetClass"
+      :heading-classes="{
+        header: 'astryx-context-menu__sheet-header',
+        root: 'astryx-context-menu__sheet-root-heading',
+        view: 'astryx-context-menu__sheet-view-heading',
+      }"
       :style="[surfaceStyle, style]"
       data-autofocus
       :tabindex="0"

@@ -10,12 +10,13 @@ import {useTooltip} from '../Tooltip';
 import {focusOutlineProps, interactionOverlayStyles, themeProps, toStyle} from '../../utils';
 import {withholdCallerHandlers} from '../../utils/disabledInteraction';
 import {useDevWarning, usePressFeedback} from '../../composables';
-import type {CommentPinParticipant, CommentPinProps} from './CommentPin.types';
+import type {CommentPinParticipant, CompatibleCommentPinProps} from './CommentPin.types';
 
 defineOptions({inheritAttrs: false});
-const props = withDefaults(defineProps<CommentPinProps>(), {
+const props = withDefaults(defineProps<CompatibleCommentPinProps>(), {
   size: 'sm',
   isHighlighted: undefined,
+  isSelected: undefined,
   threadCount: 1,
   unreadCount: 0,
 });
@@ -45,15 +46,8 @@ const faces = computed(() => {
     overflowCount: distinct.length > 3 ? distinct.length - 2 : 0,
   };
 });
-// The pre-promotion Lab entry shares this implementation. Keep its optional
-// selection attributes away from the native button and the Core record.
-const selected = computed(() => legacyBoolean('isSelected', 'is-selected'));
-function legacyBoolean(name: string, kebab: string) {
-  const value = attrs[name] ?? attrs[kebab];
-  return value === undefined ? undefined : value === true || value === '' || value === kebab;
-}
-const highlighted = computed(() => props.isHighlighted ?? selected.value ?? false);
-const shown = computed(() => !legacyBoolean('isResolved', 'is-resolved') || selected.value);
+const highlighted = computed(() => props.isHighlighted ?? props.isSelected ?? false);
+const shown = computed(() => !props.isResolved || props.isSelected);
 const hasTooltip = computed(() => !props.isDisabled && props.label.trim() !== '');
 const tooltip = useTooltip({placement: 'above', get isEnabled() {return hasTooltip.value;}});
 watch([el, hasTooltip], ([button, enabled], _, cleanup) => {
@@ -96,20 +90,17 @@ const themed = computed(() => themeProps('comment-pin', {
   grouped: grouped.value ? 'grouped' : null,
   unread: hasUnread.value ? 'unread' : null,
   highlighted: highlighted.value ? 'highlighted' : null,
-  selected: selected.value ? 'selected' : null,
-  dimmed: legacyBoolean('isDimmed', 'is-dimmed') ? 'dimmed' : null,
-  resolved: legacyBoolean('isResolved', 'is-resolved') ? 'resolved' : null,
+  selected: props.isSelected ? 'selected' : null,
+  dimmed: props.isDimmed ? 'dimmed' : null,
+  resolved: props.isResolved ? 'resolved' : null,
   disabled: props.isDisabled ? 'disabled' : null,
 }));
 
 function buttonAttrs() {
-  const {
-    class: callerClass, style, isDimmed, isResolved, isSelected,
-    'is-dimmed': dimmed, 'is-resolved': resolved, 'is-selected': active, ...rest
-  } = attrs;
+  const {class: callerClass, style, ...rest} = attrs;
   return {
     ...withholdCallerHandlers(rest, !!props.isDisabled),
-    ...(selected.value === undefined ? {} : {'aria-pressed': selected.value}),
+    ...(props.isSelected === undefined ? {} : {'aria-pressed': props.isSelected}),
     ...press,
     ...themed.value,
     class: [themed.value.class, focus.class, callerClass, props.className],

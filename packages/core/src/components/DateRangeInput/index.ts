@@ -1,5 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/DateRangeInput/index.ts
+// 移植自 @astryxdesign/core@0.7.23 src/DateRangeInput/index.ts
 
 /**
  * @file index.ts

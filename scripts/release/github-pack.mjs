@@ -94,6 +94,15 @@ function stageModule(temp, name) {
     writeFileSync(guide, read(guide).replace('../../docs/templates.md', '../docs/templates.md'));
     writeFileSync(join(dir, 'dist/index.d.ts'), "export * from '../dist-types/index';\n");
   }
+  // A side-effect stylesheet is a module even under TypeScript's
+  // noUncheckedSideEffectImports. It has no JavaScript default export.
+  for (const [key, entry] of Object.entries(manifest.exports ?? {})) {
+    if (!key.endsWith('.css') || typeof entry !== 'string') continue;
+    const types = './dist-types/' + key.slice(2) + '.d.ts';
+    mkdirSync(dirname(join(dir, types)), {recursive: true});
+    writeFileSync(join(dir, types), 'export {};\n');
+    manifest.exports[key] = {types, default: entry};
+  }
   if (name === 'cli') chmodSync(join(dir, 'bin/syntrofic.mjs'), 0o755);
   assert(!JSON.stringify(manifest).includes('workspace:'), `Unresolved dependency in ${name}`);
   writeJson(join(dir, 'package.json'), manifest);

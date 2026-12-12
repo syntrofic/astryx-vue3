@@ -1,11 +1,11 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/DateRangeInput/DateRangeInput.tsx（类型面，行 108-546）
+// 移植自 @astryxdesign/core@0.7.23 src/DateRangeInput/DateRangeInput.tsx（类型）
 
 /**
  * @file DateRangeInput.types.ts
  * @input 无
  * @output DateRangeInputProps 及官方导出的全部类型（DateRange / DateRangePreset /
- *   DateRangeInputSize / DateRangeInputStatus / DateRangeInputStatusType）
+ *   DateRangeInputPresentation / DateRangeInputSize / DateRangeInputStatus / DateRangeInputStatusType）
  * @position DateRangeInput 类型唯一来源；与官方 .d.ts 逐条对齐。
  *
  * Vue 语义差异（ADR-5，见 README）：
@@ -88,7 +88,7 @@ export interface DateRangeInputProps extends FieldInputBaseProps {
 
   /**
    * Explains why the input is disabled. When set together with `isDisabled`,
-   * the input is described by this text (official renders it through a
+   * the input is described by this text, also shown in a
    * tooltip on hover or keyboard focus.
    */
   disabledMessage?: string;

@@ -107,7 +107,7 @@ node scripts/audit-contract.mjs                                                 
 
 - 官方 `stylex.props(inputWrapperStyles.base, …, inputDisabledFocusStyles.inputFocusRing, …)`
   里 ring 在 base **之后**：忙碌/禁用字段默认 `box-shadow: none`、边框回
-  `--color-border-emphasized`；只有 `:has(input:focus)` 时画 accent 环。
+  `--color-border-control`；只有 `:has(input:focus)` 时画 accent 环。
 - Vue 的共享类（`Field/inputStyles.css`）都是单类选择器：base 的
   `:focus-within`（0,2,0）与 `:hover:not(:focus-within)`（0,3,0）反压 ring 的
   `box-shadow: none` / 默认边框；焦点落在 toggle 按钮上时 `:focus-within` 命中，
@@ -117,7 +117,7 @@ node scripts/audit-contract.mjs                                                 
   以免 parity:css 记多余属性）里用
   `2 个稳定类 + .astryx-field-input__box + .astryx-field-input__ring--input-focus`
   的复合选择器（4 个简单选择器）显式压过 base 的 3 个，不依赖样式表拼接顺序：
-  - `:not(:has(input:focus))` → `border-color: var(--color-border-emphasized); box-shadow: none;`
+  - `:not(:has(input:focus))` → `border-color: var(--color-border-control); box-shadow: none;`
   - `:has(input:focus)` → `border-color: var(--color-accent); box-shadow: inset 0 0 0 2px var(--color-accent-muted);`
 
 ### B. 忙碌字段的 hover 阴影（hover / active）

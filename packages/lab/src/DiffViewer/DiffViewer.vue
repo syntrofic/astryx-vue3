@@ -10,7 +10,7 @@ import {useTranslator} from '@syntrofic/core/i18n';
 import {useScrollableArea} from '@syntrofic/core/ScrollableArea';
 import {SyntaxTheme} from '@syntrofic/core/theme/syntax';
 import {Token, type TokenColor} from '@syntrofic/core/Token';
-import {themeProps, toStyle} from '@syntrofic/core/utils';
+import {rtlStyles, themeProps, toStyle} from '@syntrofic/core/utils';
 import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
 import DiffViewerPane from './DiffViewerPane.vue';
 import type {DiffViewerProps} from './DiffViewer.types';
@@ -122,7 +122,9 @@ function renderMarker(tag: CellTag, cell: LineCell | null, offset: string) {
   return h(tag, {key: 'mark', role: tag === 'div' ? 'cell' : undefined, 'data-tint': tint(cell), 'data-kind': kind,
     class: ['diff-viewer__marker', !props.isWrapped && 'diff-viewer__pinned', !cell && 'diff-viewer__filler'], style: pin(offset)}, [
     changed && props.changeIndicator === 'classic' ? h('span', {'aria-hidden': 'true'}, kind === 'added' ? '+' : '-') : null,
-    changed && props.changeIndicator === 'bars' ? h('span', {'aria-hidden': 'true', 'data-diff-bar': ''}) : null,
+    changed && (props.changeIndicator === 'bars' || (props.changeIndicator === 'none' && props.hasChangeBackground))
+      ? h('span', {'aria-hidden': 'true', 'data-diff-bar': '', class: props.changeIndicator === 'none' ? 'diff-viewer__forced-bar' : null})
+      : null,
     changed ? hidden(translate(kind === 'added' ? '@astryx.diffViewer.added' : '@astryx.diffViewer.removed')) : null,
   ]);
 }
@@ -276,8 +278,9 @@ function renderHeader() {
   }), [
     canCollapse.value ? h('button', {type: 'button', class: 'diff-viewer__toggle', 'aria-expanded': !collapsed.value,
       'aria-controls': bodyId, onClick: toggleCollapsed}, [
-      h('span', {class: ['diff-viewer__chevron', !collapsed.value && 'diff-viewer__chevron--expanded']},
-        [h(Icon, {icon: 'chevronRight', size: 'xsm', color: 'inherit'})]),
+      h('span', {class: ['diff-viewer__chevron', rtlStyles.mirror]},
+        [h(Icon, {icon: 'chevronRight', size: 'xsm', color: 'inherit',
+          class: ['diff-viewer__chevron-icon', !collapsed.value && 'diff-viewer__chevron--expanded']})]),
       pathNode,
     ]) : pathNode,
     color ? h(Token, {size: 'sm', color, label: translate(status)}) : null,

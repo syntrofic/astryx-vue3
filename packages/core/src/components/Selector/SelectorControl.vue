@@ -209,6 +209,7 @@ import {
 import {isImeKeyEvent, themeProps, toStyle} from '../../utils';
 import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {InputClearButton, inputWrapperClasses, PanelSearchInput} from '../Field';
+import {selectorTriggerClasses} from '../Field/inputStyles';
 import {useMenuPress, usePressFeedback} from '../../composables';
 import {useAnnounceAt} from '../../composables/useAnnounce';
 import {useAnnounceRenderedText} from '../../composables/useAnnounceRenderedText';
@@ -991,6 +992,7 @@ const rootClasses = computed(() => [
       props.variant === 'input' && props.isDisabled ? 'ring' : null,
   }),
   'astryx-selector',
+  ...selectorTriggerClasses(props.size, props.variant, !!props.isInInputGroup, false),
   props.isInInputGroup && props.variant !== 'ghost' ? groupStyles.inGroup : null,
   props.isInInputGroup ? 'astryx-selector--in-group' : null,
   props.controlClassName,
@@ -1132,11 +1134,16 @@ defineExpose({
   .astryx-selector__trigger-icon {
     flex-shrink: 0;
   }
-  .astryx-selector__trigger-icon {
+  .astryx-selector-indicator-icon.astryx-selector__trigger-icon {
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
     transform-origin: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-selector-indicator-icon.astryx-selector__trigger-icon {
+      transition-duration: 0s;
+    }
   }
   .astryx-selector__trigger-icon--open {
     transform: rotate(180deg);
@@ -1147,7 +1154,6 @@ defineExpose({
     --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
-    line-height: max(var(--spacing-5), 20px, 1rem);
     background-color: transparent;
     box-shadow: none;
     font-weight: var(--font-weight-medium);
@@ -1179,7 +1185,6 @@ defineExpose({
     --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
-    line-height: max(var(--spacing-5), 20px, 1rem);
     background-color: var(--color-neutral);
     box-shadow: none;
     font-weight: var(--font-weight-medium);
@@ -1408,18 +1413,12 @@ defineExpose({
   /* ---- sizeStyles（trigger 尺寸，按 data-size 反射） ---------------------- */
   .astryx-selector[data-size='sm'] {
     min-height: var(--size-element-sm);
-    line-height: max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem);
-    padding-block: calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2);
   }
   .astryx-selector[data-size='md'] {
     min-height: var(--size-element-md);
-    line-height: max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem);
-    padding-block: calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2);
   }
   .astryx-selector[data-size='lg'] {
     min-height: var(--size-element-lg);
-    line-height: max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem);
-    padding-block: calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2);
   }
 
   /* ---- itemSizeStyles（选项行尺寸） --------------------------------------
@@ -1441,7 +1440,6 @@ defineExpose({
   .astryx-selector.astryx-selector--in-group {
     min-height: 0;
     padding-block: 0;
-    line-height: max(var(--spacing-5), 20px, 1rem);
   }
   .astryx-selector.astryx-selector--in-group .astryx-selector__trigger {
     align-self: stretch;
@@ -1452,7 +1450,7 @@ defineExpose({
 
   /* ---- pointerRestoredFocus（官方 selectorPresentationStyles） ------------ */
   .astryx-selector--pointer-focus-restored {
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     box-shadow: none;
     outline-width: 0;
     outline-style: none;

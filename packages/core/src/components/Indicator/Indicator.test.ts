@@ -459,7 +459,7 @@ describe('Indicator 目录样式 — 官方令牌逐项对齐', () => {
     expect(CHECKBOX_SRC).toContain('border-width: var(--border-width)');
     expect(CHECKBOX_SRC).toContain('var(--color-accent)');
     expect(CHECKBOX_SRC).toContain('var(--color-on-accent)');
-    expect(CHECKBOX_SRC).toContain('var(--color-border-emphasized)');
+    expect(CHECKBOX_SRC).toContain('var(--color-border-control)');
     expect(CHECKBOX_SRC).toContain('var(--color-background-surface)');
     expect(CHECKBOX_SRC).toContain('var(--color-background-muted)');
     expect(CHECKBOX_SRC).toContain('var(--color-tint-hover)');
@@ -484,6 +484,7 @@ describe('Indicator 目录样式 — 官方令牌逐项对齐', () => {
 
   it('radio：50% 圆圈、dot 比例 + round() 渐进增强', () => {
     expect(RADIO_SRC).toContain('border-radius: 50%');
+    expect(RADIO_SRC).toContain('border-color: var(--color-border-control)');
     expect(RADIO_SRC).toContain(
       'calc((100% + 2 * var(--border-width)) * 8 / 20)',
     );

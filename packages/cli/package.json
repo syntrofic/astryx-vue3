@@ -14,6 +14,10 @@
     "url": "https://github.com/syntrofic/astryx-vue3/issues"
   },
   "type": "module",
+  "exports": {
+    ".": "./bin/syntrofic.mjs",
+    "./*": "./*"
+  },
   "bin": {
     "syntrofic": "./bin/syntrofic.mjs"
   },

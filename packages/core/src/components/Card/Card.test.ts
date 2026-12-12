@@ -17,6 +17,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import Card from './Card.vue';
+import LayoutHeader from '../Layout/LayoutHeader.vue';
 import type {CardProps, CardVariant} from './Card.types';
 
 const SFC_SOURCE = readFileSync(
@@ -53,6 +54,12 @@ describe('Card — SSR 结构与默认反射', () => {
     expect(html).toContain('data-elevation="none"');
     expect(html).not.toContain('style=');
     expect(html).toContain('content');
+  });
+
+  it('publishes the card container to a nested layout header without an extra wrapper', async () => {
+    const html = await renderSsr({}, h(LayoutHeader, {}, {default: () => 'Title'}));
+    expect(html).toContain('data-container="card"');
+    expect(html).toContain('Title');
   });
 
   it('插槽内容原样渲染在根元素内（官方 LayoutContainerScope 不渲染额外 DOM）', async () => {

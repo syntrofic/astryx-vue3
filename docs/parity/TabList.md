@@ -1,5 +1,13 @@
 # TabList / Tab / TabMenu 一致性报告
 
+## Astryx 0.7.23 复核
+
+- Tab 与 TabMenu 通过 Layout 的边缘补偿规则继承宿主内边距，标签的实际 inset 同时控制指示线和首尾边缘。自定义导航项保留自有内边距。
+- 标签建立独立层叠上下文，悬停底色位于内容下方。键盘焦点环向内偏移一个轮廓宽度加 2px，避免被裁剪。菜单箭头响应系统和主题的减弱动画设置。
+- `TabList.test.ts` 覆盖边缘方向、填充布局及菜单触发器。审计旧登记中的 `itemCheckmark` 是上游未调用的样式键，两个实现选中时均直接渲染 `Icon(check, sm, accent)`。
+
+## 历史移植记录
+
 - 官方来源：`src/TabList/TabList.tsx`（775 行）、`Tab.tsx`（492 行）、`TabMenu.tsx`（487 行）、
   `TabListContext.ts`、`tab.markers.stylex.ts` + 三份 doc.mjs
 - Vue 实现：`packages/core/src/components/TabList/`

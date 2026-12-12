@@ -158,7 +158,7 @@ export function swizzle({values, positionals}, cwd, {targets: registry, plan}) {
   if (positionals.length > 1 || (list && (positionals.length || values.plan || values.overwrite || values.output))) {
     throw new Error('Usage: swizzle --list [--package PACKAGE] | swizzle COMPONENT [--package PACKAGE] [--output DIRECTORY] [--plan] [--overwrite]');
   }
-  const packageName = values.package ?? (list ? '@syntrofic/core' : undefined);
+  const packageName = values.package?.replace(/^@astryxdesign\//, '@syntrofic/') ?? (list ? '@syntrofic/core' : undefined);
   const targets = registry.filter(target => !packageName || target.packageName === packageName);
   if (targets.length === 0) throw new Error(`No Vue Swizzle targets are registered for ${packageName}.`);
   if (list) {

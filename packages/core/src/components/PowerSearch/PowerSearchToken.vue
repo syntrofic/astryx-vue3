@@ -5,8 +5,8 @@
     :is-disabled="isDisabled"
     :onClick="clickHandler"
     :onRemove="removeHandler">
-    <template #end>
-      <span v-if="valueStr" class="astryx-power-search__token-value">{{
+    <template v-if="valueStr" #end>
+      <span class="astryx-power-search__token-value">{{
         valueStr
       }}</span>
     </template>

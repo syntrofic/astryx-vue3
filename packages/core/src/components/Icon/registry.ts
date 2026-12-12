@@ -354,7 +354,7 @@ export function registerIcons(icons: Partial<Record<ExtendedIconName, IconEntry>
  * namespaced 键（无论库注册还是组件自带默认）不经该快照暴露，而由 getIcon/getExtendedIcon 解析。
  * 每个值都是可渲染值：函数条目以 `{size: 'md'}` 读取，与 {@link getIcon} 一致。
  */
-export function getIconRegistry(source?: DefinedTheme | string | null): Readonly<IconRegistry> {
+export function getIconRegistry(source?: IconRegistrySource): Readonly<IconRegistry> {
   const result: Record<string, IconNodeValue> = {};
   const names = new Set(Object.keys(defaultIconGlyphs));
   for (const name of Object.keys(getThemeIconEntries(getTheme(source ?? null)) ?? {})) {

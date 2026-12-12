@@ -7,13 +7,8 @@
  *   `Card`、`CardProps`、`CardVariant`、`SizeValue`、`CardVariantMap`
  * @position `@syntrofic/core/Card` 子路径入口。
  *
- * `container.css` 是官方 Card.tsx 从 `Layout/container.stylex.ts` +
- * `Layout/containerBlockBleed.stylex.ts` + `Layout/containerCorners.stylex.ts`
- * 引入的容器机制（不属 Card.tsx 自身 stylex，放 .vue 会被 parity:css 判为
- * 多余属性）。共享 Layout 模块补齐后应迁移过去（见 README §5）。
- *
- * 官方 0.7.17 没有 CardHeader/CardBody/CardFooter 复合子组件，本模块不产出
- * 命名空间挂载；header/content/footer 结构由 Layout 家族承担。
+ * Card/container.css 发布内边距与出血变量，Layout/containerCorners.css
+ * 将 Card 和 Dialog 的主题圆角按逻辑方向提供给首尾全出血子元素。
  */
 
 import Card from './Card.vue';

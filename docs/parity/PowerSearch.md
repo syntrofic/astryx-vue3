@@ -1,5 +1,14 @@
 # PowerSearch 一致性报告
 
+## Astryx 0.7.23 复核
+
+- 只输入值时，启用 `isValueOnlyMatchAllowed` 的操作符可以返回完整筛选项。枚举按完整匹配、前缀、词首排序。每个字段先展示三条，再通过 More 把 `openingQuery` 传给编辑器。多个操作符可共享一个异步来源，切换查询会取消旧请求。
+- 弹层与底部面板共用枚举、搜索项和相对日期的值转换。自定义编辑器可调用 `onSave`，Enter 保存时只提交一次。相对日期和日期范围沿用组件语言与时区。
+- `usePowerSearchConfig` 保留 Vue 的 `.value` 读取方式，同时直接暴露 `config` 和 `applyFilters`。新增用例见 `PowerSearch.valueOnly.test.ts`。
+- 本次样式核对覆盖 51 个键，仍有 6 个既有声明占位。下方原始报告列出嵌套编辑器及状态图标等剩余限制。
+
+## 历史移植记录
+
 - 官方来源：`packages/core/src/PowerSearch/`（`PowerSearch.tsx` 1749 行 +
   `PowerSearchBottomSheet.tsx` 2572 行 + `PowerSearchEditPopover.tsx` 1030 行 +
   `PowerSearchValueEditor.tsx` 1200 行 + `usePowerSearchConfig.ts` 636 行 +

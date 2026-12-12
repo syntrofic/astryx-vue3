@@ -55,3 +55,32 @@ it('separates Field and group styling and joins caller and generated label refer
     wrapper.unmount();
   }
 });
+
+it('waits for delayed additions and keeps focus where the user moved it', async () => {
+  let id = 0;
+  const props: ListInputProps<{id: number}> = {
+    label: 'Rows', value: [], onChange: vi.fn(), getItemKey: row => row.id,
+    createItem: () => ({id: ++id}),
+    columns: [{key: 'name', header: 'Name', renderInput: ({item}) => h('input', {'data-field': item.id})}],
+  };
+  const wrapper = mount(ListInput as Component, {props, attachTo: document.body});
+  const other = document.createElement('button');
+  document.body.appendChild(other);
+  try {
+    const add = wrapper.get('button[data-list-input-add]');
+    (add.element as HTMLButtonElement).focus();
+    await add.trigger('click');
+    expect(document.activeElement).toBe(add.element);
+    await wrapper.setProps({value: [{id: 3}]});
+    expect(document.activeElement).toBe(add.element);
+    await wrapper.setProps({value: [{id: 3}, {id: 1}]});
+    expect(document.activeElement).toBe(wrapper.get('[data-field="1"]').element);
+    await add.trigger('click');
+    other.focus();
+    await wrapper.setProps({value: [{id: 1}, {id: 2}, {id: 3}]});
+    expect(document.activeElement).toBe(other);
+  } finally {
+    wrapper.unmount();
+    other.remove();
+  }
+});

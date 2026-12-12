@@ -342,8 +342,11 @@ defineExpose({el: rootEl});
 
   .astryx-tab-menu__chevron > * {
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-tab-menu__chevron > * { transition-duration: 0s; }
   }
 
   .astryx-tab-menu[aria-expanded='true'] .astryx-tab-menu__chevron > * {

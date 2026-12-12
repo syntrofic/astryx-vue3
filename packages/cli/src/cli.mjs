@@ -62,6 +62,8 @@ Use a Vue 3.5+ app and Node.js 22+. Download the matching GitHub release from
 https://github.com/syntrofic/astryx-vue3/releases/tag/v${version} and verify its SHA-256.
 Extract the archive under vendor/ and run \`node vendor/astryx-vue3/link.mjs\` from
 the project root. This links Core, the themes and the CLI without a registry.
+To keep @astryxdesign imports in a Vue project, add \`--astryx\` to link.mjs.
+Both scopes point to the same Vue modules. Existing installations are left untouched.
 Run \`node vendor/astryx-vue3/cli/bin/syntrofic.mjs init\` to set up project guidance.
 
 Run \`syntrofic docs theme\` for the stylesheet imports and Theme wrapper.

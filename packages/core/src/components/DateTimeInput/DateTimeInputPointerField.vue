@@ -1284,17 +1284,5 @@ onBeforeUnmount(() => {
   .astryx-date-time-input[data-size='lg'] .astryx-date-time-input__time-option {
     padding-block: var(--spacing-2);
   }
-  /* 官方 DateTimeInput.sizeStyles.sm */
-  .astryx-date-time-input[data-size='sm'] .astryx-date-time-input__segment {
-    height: var(--size-element-sm);
-  }
-  /* 官方 DateTimeInput.sizeStyles.md */
-  .astryx-date-time-input[data-size='md'] .astryx-date-time-input__segment {
-    height: var(--size-element-md);
-  }
-  /* 官方 DateTimeInput.sizeStyles.lg */
-  .astryx-date-time-input[data-size='lg'] .astryx-date-time-input__segment {
-    height: var(--size-element-lg);
-  }
 }
 </style>

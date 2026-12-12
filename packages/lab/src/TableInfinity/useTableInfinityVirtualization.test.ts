@@ -24,7 +24,7 @@ function setup(options = base) {
       state = useTableInfinityVirtualization(options);
       return () => h(Table, {...state.tableProps, idKey: 'id'});
     },
-  });
+  }, {attachTo: document.body});
   async function frame() {
     frames.splice(0).forEach(callback => callback(0));
     await nextTick();
@@ -85,4 +85,47 @@ describe('useTableInfinityVirtualization', () => {
     expect(wrapper.find('[aria-label="Rows"]').exists()).toBe(false);
     wrapper.unmount();
   });
+});
+
+it('measures mounted copies, retains heights over a size generation, and forgets them for new data', async () => {
+  const observers = new Set<{targets: Set<Element>; callback: ResizeObserverCallback}>();
+  class TestObserver {
+    targets = new Set<Element>();
+    constructor(public callback: ResizeObserverCallback) { observers.add(this); }
+    observe(node: Element) { this.targets.add(node); }
+    unobserve(node: Element) { this.targets.delete(node); }
+    disconnect() { this.targets.clear(); }
+  }
+  vi.stubGlobal('ResizeObserver', TestObserver);
+  const measuredRows = useTableInfinityMeasuredRows({columnIndex: 3});
+  const data = shallowRef<string | number>('1');
+  const size = shallowRef(0);
+  const {wrapper, frame} = setup({
+    ...base, measuredRows, rowCount: 3, columnCount: 6,
+    get dataGeneration() { return data.value; },
+    get sizeGeneration() { return size.value; },
+  });
+  try {
+    await frame();
+    expect(wrapper.find('[aria-label="Rows"]').exists()).toBe(false);
+    const first = wrapper.get('tbody tr');
+    const copy = first.get('td:last-child').element;
+    const observer = Array.from(observers).find(item => item.targets.has(copy));
+    expect(observer).toBeDefined();
+    observer!.callback([
+      {target: copy, borderBoxSize: [{blockSize: 64}]} as unknown as ResizeObserverEntry,
+    ], observer as unknown as ResizeObserver);
+    await flushPromises();
+    await frame();
+    expect((first.element as HTMLElement).style.blockSize).toBe('64px');
+    expect(wrapper.get('[aria-label="Rows"]').attributes('role')).toBe('scrollbar');
+    size.value++;
+    await frame();
+    expect((first.element as HTMLElement).style.blockSize).toBe('64px');
+    data.value = 1;
+    await frame();
+    expect((first.element as HTMLElement).style.blockSize).toBe('32px');
+    expect(wrapper.find('[aria-label="Rows"]').exists()).toBe(false);
+  } finally { wrapper.unmount(); }
+  expect(Array.from(observers).every(observer => observer.targets.size === 0)).toBe(true);
 });

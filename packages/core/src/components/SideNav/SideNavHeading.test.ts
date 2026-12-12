@@ -76,6 +76,29 @@ describe('SideNavHeading', () => {
     expect(html).toContain('aria-label="App, Open menu"');
   });
 
+  it('keeps links in the heading and repeats their text without nested links in the menu button', async () => {
+    const wrapper = mount(SideNavHeading, {
+      props: {
+        heading: 'App', headingHref: '/app', menu: 'Menu',
+        superheading: 'Suite', superheadingHref: '/suite',
+        subheading: 'Account', subheadingHref: '/account',
+      },
+      attachTo: document.body,
+    });
+    try {
+      expect(wrapper.findAll('a').map(link => link.text())).toEqual(['Suite', 'App', 'Account']);
+      await wrapper.get('button').trigger('click');
+      await nextTick();
+      const button = document.querySelector('button.astryx-side-nav-heading__popover-heading')!;
+      expect(button.querySelector('a')).toBeNull();
+      expect(button.querySelector('.astryx-side-nav-heading__heading-link')?.textContent).toBe('App');
+      const support = Array.from(button.querySelectorAll('.astryx-side-nav-heading__link-line-label'));
+      expect(support.map(line => line.textContent)).toEqual(['Suite', 'Account']);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('打开菜单后浮层出现 role=menu 面板', async () => {
     const wrapper = mount(SideNavHeading, {
       props: {heading: 'App', menu: 'Menu'},

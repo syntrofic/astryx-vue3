@@ -293,7 +293,7 @@ defineExpose({el: rootEl});
       padding-inline: var(--spacing-2);
       border-width: var(--border-width);
       border-style: solid;
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       --_field-radius: var(--radius-element);
       border-radius: var(--_field-radius);
       background-color: var(--color-background-surface);
@@ -359,7 +359,7 @@ defineExpose({el: rootEl});
             .astryx-field-input__box--status-hover-success
           )
         ) {
-        box-shadow: inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent);
+        box-shadow: inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-control) 30%, transparent);
       }
     }
 
@@ -367,7 +367,7 @@ defineExpose({el: rootEl});
     .astryx-field-input__box--disabled {
       cursor: default;
       opacity: 0.5;
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       box-shadow: none;
     }
 
@@ -398,7 +398,7 @@ defineExpose({el: rootEl});
      * pointerRestoredFocus 之后，平级并列时 status 获胜）。
      * ========================================================================== */
     .astryx-field-input__box--pointer-restored-focus {
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       box-shadow: none;
       outline-width: 0;
       outline-style: none;
@@ -433,6 +433,45 @@ defineExpose({el: rootEl});
           height: max(var(--size-element-lg), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)));
         }
       }
+    }
+
+    /* A fine-pointer NumberInput reserves both stepper icons and their divider. */
+    @media not all and (pointer: coarse) {
+      .astryx-field-input__box--size-sm.astryx-field-input__box--steppers {
+        height: max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)));
+      }
+      .astryx-field-input__box--size-md.astryx-field-input__box--steppers {
+        height: max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)));
+      }
+      .astryx-field-input__box--size-lg.astryx-field-input__box--steppers {
+        height: max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)));
+      }
+    }
+
+    /* Selector and MultiSelector use the label line, not the body text line. */
+    .astryx-field-input__box.astryx-field-input__selector-line--sm {
+      line-height: max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem);
+      padding-block: calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2);
+    }
+    .astryx-field-input__selector-row--sm {
+      height: max(var(--size-element-sm), max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width));
+    }
+    .astryx-field-input__box.astryx-field-input__selector-line--md {
+      line-height: max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem);
+      padding-block: calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2);
+    }
+    .astryx-field-input__selector-row--md {
+      height: max(var(--size-element-md), max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width));
+    }
+    .astryx-field-input__box.astryx-field-input__selector-line--lg {
+      line-height: max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem);
+      padding-block: calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2);
+    }
+    .astryx-field-input__selector-row--lg {
+      height: max(var(--size-element-lg), max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width));
+    }
+    .astryx-field-input__box.astryx-field-input__selector-line--uncapped {
+      line-height: max(var(--spacing-5), 20px, 1rem);
     }
 
     /* ==========================================================================
@@ -538,7 +577,7 @@ defineExpose({el: rootEl});
      * 官方 inputDisabledFocusStyles：禁用态的焦点环恢复（spec:AST-085 FR6）
      * ========================================================================== */
     .astryx-field-input__ring {
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       box-shadow: none;
     }
 
@@ -556,7 +595,7 @@ defineExpose({el: rootEl});
     }
 
     .astryx-field-input__ring--nested {
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       box-shadow: none;
     }
 
@@ -576,7 +615,7 @@ defineExpose({el: rootEl});
     }
 
     .astryx-field-input__ring--self {
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       box-shadow: none;
     }
 
@@ -592,7 +631,7 @@ defineExpose({el: rootEl});
     }
 
     .astryx-field-input__ring--within {
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       box-shadow: none;
     }
 
@@ -608,7 +647,7 @@ defineExpose({el: rootEl});
     }
 
     .astryx-field-input__ring--input-focus {
-      border-color: var(--color-border-emphasized);
+      border-color: var(--color-border-control);
       box-shadow: none;
     }
 

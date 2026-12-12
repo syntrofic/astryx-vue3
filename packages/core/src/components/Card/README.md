@@ -88,11 +88,7 @@ import {Text} from '@syntrofic/core/Text';
 
 ## 容器机制（为什么有 `container.css`）
 
-官方 Card 的内边距/圆角/出血声明来自 `Layout/container.stylex.ts`、
-`Layout/containerBlockBleed.stylex.ts`、`Layout/containerCorners.stylex.ts`、`Layout/padding.stylex.ts`
-（不在 `src/Card/Card.tsx` 的 `stylex.create` 里）。parity:css 的官方声明集只抽取组件目录自身，
-这些声明若放进 `Card.vue` 的 `<style>` 会被判为「多余属性」❌，因此按独立 CSS 文件提供
-（与 `Section/container.css` 同一做法），由 `index.ts` 引入。
+卡片通过 LayoutContainerContext 提供 `card` 上下文。`container.css` 在根元素发布内边距和上下出血变量。Card 与 Dialog 共用 `Layout/containerCorners.css`，按逻辑角、物理角和统一圆角的顺序读取主题值，方向变化时交换物理角。嵌套容器独立维护自身的四个角。
 
 级联顺序用 `.astryx-card--padding-theme` / `.astryx-card--padding-<step>`（0,2,0）与
 `Card.vue` 的 `[data-variant='default']`（0,2,0）保证不依赖样式表加载顺序：
@@ -104,17 +100,11 @@ import {Text} from '@syntrofic/core/Text';
    （parity 归一化忽略）。稳定契约是 `astryx-card` + `data-variant` + `data-elevation`（逐字符一致）。
 2. **sizing 变量名**：官方 `--x-width` / `--x-height` / `--x-maxWidth` / `--x-minHeight`（哈希、
    无稳定契约）→ `--astryx-card-*`（ADR-4）。parity:css 对 4 条动态值给 ⚠️（已批准模式）。
-3. **独立 CSS 文件 `container.css`**：官方来自共享 Layout 模块；本仓库 Layout 的
-   `container.stylex.ts` / `containerCorners.stylex.ts` 尚未移植完成，按 README 约定先放组件
-   目录内，**待共享 Layout container 模块落地后迁移**（parity:css 只扫描 .vue，因此这些声明
-   不参与声明级比对）。
-4. **`xstyle`**：官方 StyleXStyles（支持条件键）；Vue 版普通 CSS 对象/数组（ADR-5 全局偏差）。
-5. **无 `displayName` 静态属性**：Vue 组件名通过 `defineOptions({name: 'Card'})`。
+3. **`xstyle`**：官方 StyleXStyles（支持条件键）；Vue 版普通 CSS 对象/数组（ADR-5 全局偏差）。
+4. **无 `displayName` 静态属性**：Vue 组件名通过 `defineOptions({name: 'Card'})`。
 
 ## 未覆盖 / 后续
 
-- `LayoutContainerScope`（卡片向内部 Layout 提供 `container="card"` 上下文）：Layout 结构组件
-  批次未完成，Card 不渲染额外 DOM，SSR 输出与官方一致；上下文接线待 Layout 移植后补。
 - L5 视觉：真实浏览器里的圆角裁剪、全出血子元素（Table/Divider）的圆角/出血补偿、
   海拔与选中环叠加效果。
 - 主题层：`--astryx-card-padding*` 覆盖与 `data-variant` 主题规则 — DOM/声明契约就绪，

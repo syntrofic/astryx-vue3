@@ -26,7 +26,7 @@ export type ThemeInput = DefinedTheme | BuiltTheme;
  */
 export interface ThemeProps {
   /** Theme from defineTheme() or a generated /built theme entry */
-  theme: DefinedTheme;
+  theme: ThemeInput;
   /**
    * Color mode. `system` takes the page's light or dark scheme: the reader's
    * preference, unless the page or its host sets the root's scheme.

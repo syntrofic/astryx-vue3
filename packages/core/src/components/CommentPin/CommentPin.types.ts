@@ -29,3 +29,11 @@ export interface CommentPinProps {
   style?: CSSProperties;
   xstyle?: XStyle;
 }
+
+/** The former Lab entry also accepts earlier selection and avatar props. */
+export interface CompatibleCommentPinProps extends CommentPinProps {
+  participants: readonly [CommentPinParticipant, ...CommentPinParticipant[]];
+  isSelected?: boolean;
+  isResolved?: boolean;
+  isDimmed?: boolean;
+}

@@ -1,5 +1,13 @@
 # Overlay 一致性报告
 
+## Astryx 0.7.23 复核
+
+- CSS 驱动的 hover 和 focus 揭示使用 `clip-path: inset(50%)` 排除隐藏内容的指针命中。操作控件留在 Tab 顺序中，容器获得焦点时立即解除裁剪。外部控制的关闭态继续使用 `inert`。
+- 裁剪在淡出结束时生效，悬停淡入后延迟一帧解除。系统偏好或主题关闭动画时不引入额外等待。
+- 样式核对覆盖 22 个键，无警告或缺失。新增用例检查三种自动揭示模式下焦点可达。jsdom 不测量动画帧及真实命中区域。
+
+## 历史移植记录
+
 - 官方来源：`src/Overlay/`（Overlay.tsx 147 行 + OverlayScrim.tsx 295 行 + useOverlay.tsx 243 行）
 - Vue 实现：`packages/core/src/components/Overlay/`
 - 结论：DOM ✅ / 样式 ✅ / 行为 ✅（含下方已登记差异）

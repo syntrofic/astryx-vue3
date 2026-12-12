@@ -237,6 +237,7 @@ export const OFFICIAL_NEUTRAL_STOPS: Readonly<
   '--color-icon-secondary': [{stop: 45}, {stop: 65}],
   '--color-icon-disabled': [{stop: 60}, {stop: 35}],
   '--color-border-emphasized': [{stop: 85}, {stop: 35}],
+  '--color-border-control': [{stop: 55}, {stop: 50}],
   '--color-skeleton': [{stop: 85}, {stop: 35}],
   '--color-on-dark': [{stop: 100}, {stop: 100}],
   '--color-on-light': [{stop: 5}, {stop: 5}],
@@ -305,6 +306,7 @@ export const NEUTRAL_STOPS: Record<string, [number, number]> = ownTable({
       '--color-icon-secondary',
       '--color-icon-disabled',
       '--color-border-emphasized',
+      '--color-border-control',
       '--color-skeleton',
       '--color-on-dark',
       '--color-on-light',
@@ -457,8 +459,8 @@ export function compositeOver(
   return over.map((c, i) => c * alpha + under[i]! * (1 - alpha)) as ColorTriple;
 }
 
-/** A ratio to two decimals. */
-export const round = (r: number): number => Math.round(r * 100) / 100;
+/** Truncate, so a failing contrast check can never be displayed as passing. */
+export const round = (r: number): number => Math.floor(r * 100 + 1e-9) / 100;
 
 /** A stop as text: a layout may hold 16.666666666666668. */
 export const shade = (s: number): string => String(round(s));

@@ -211,7 +211,7 @@ describe('FieldLabel — 样式契约', () => {
       'font-family: var(--font-family-body);',
       'font-size: var(--text-label-size);',
       'line-height: var(--text-label-leading);',
-      'font-weight: var(--font-weight-semibold);',
+      'font-weight: var(--font-weight-medium);',
       'color: var(--color-text-primary);',
       'cursor: pointer;',
       'color: var(--color-text-disabled);',

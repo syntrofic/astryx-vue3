@@ -60,10 +60,13 @@ describe('MultiSelector', () => {
     for (const size of ['sm', 'md', 'lg']) {
       const html = await render({label: 'x', options: ['a'], value: [], size});
       expect(html, size).toContain(`data-size="${size}"`);
+      expect(html, size).toContain(`astryx-field-input__selector-line--${size}`);
+      expect(html, size).toContain(`astryx-field-input__selector-row--${size}`);
     }
     for (const variant of ['input', 'secondary', 'ghost'] as const) {
       const html = await render({label: 'x', options: ['a'], value: [], variant});
       expect(html, variant).toContain(`data-variant="${variant}"`);
+      expect(html.includes('astryx-field-input__selector-line--uncapped')).toBe(variant !== 'input');
     }
   });
 
@@ -80,7 +83,12 @@ describe('MultiSelector', () => {
       value: ['A', 'B', 'C', 'D'],
       triggerDisplay: 'labels',
     });
-    expect(labels).toContain('A, B, C, +1');
+    const root = document.createElement('div');
+    root.innerHTML = labels;
+    const summary = root.querySelector('.astryx-multi-selector__text')!;
+    expect(summary.textContent).toBe('A, B, C, +1');
+    expect(Array.from(summary.querySelectorAll('span[dir="ltr"]'), el => el.textContent))
+      .toEqual(['A', 'B', 'C', '+1']);
     const badges = await render({
       label: 'x',
       options: ['A', 'B', 'C'],
@@ -194,6 +202,29 @@ describe('MultiSelector', () => {
     await nextTick();
     expect(wrapper.emitted('update:value')?.[0]).toEqual([['Apple']]);
     wrapper.unmount();
+  });
+
+  it('keeps the keyboard ring when the active row scrolls under the pointer and clears it on a press', async () => {
+    const wrapper = mountSelector({indicatorPosition: 'end'});
+    try {
+      const trigger = triggerOf(wrapper);
+      await trigger.trigger('keydown', {key: 'ArrowDown'});
+      await nextTick();
+      const first = options()[0]!;
+      const ring = 'astryx-multi-selector__option--keyboard-highlighted';
+      expect(first.classList.contains(ring)).toBe(true);
+      expect(first.querySelector('.astryx-multi-selector__checkbox-wrap--end')).not.toBeNull();
+      first.dispatchEvent(new MouseEvent('mouseenter'));
+      await nextTick();
+      expect(first.classList.contains(ring)).toBe(true);
+      first.dispatchEvent(new MouseEvent('pointerdown', {bubbles: true}));
+      await nextTick();
+      expect(first.classList.contains(ring)).toBe(false);
+      await trigger.trigger('keydown', {key: 'ArrowDown'});
+      expect(options()[1]!.classList.contains(ring)).toBe(true);
+    } finally {
+      wrapper.unmount();
+    }
   });
 
   it('Escape closes the panel', async () => {
@@ -468,6 +499,7 @@ describe('MultiSelector: grid cell keyboard navigation (AST-058)', () => {
       await settle();
       const cell = document.getElementById(actionActive!);
       expect(cell?.className).toContain('astryx-multi-selector__action-cell--active');
+      expect(cell?.closest('[role="row"]')?.classList.contains('astryx-multi-selector__option--keyboard-highlighted')).toBe(false);
       // Enter 触发 action 控件，不改变选中。
       key(trigger, 'Enter');
       await settle();

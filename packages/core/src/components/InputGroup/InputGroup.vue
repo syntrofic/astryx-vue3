@@ -44,7 +44,7 @@
 import {getDataTestId} from '../../utils/getDataTestId';
 import {computed, provide, useAttrs, useId, useTemplateRef, type StyleValue} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
-import {Field} from '../Field';
+import {Field, inputRowSizeStyles} from '../Field';
 import {provideSize, useSize} from '../SizeContext';
 import {
   InputGroupContext,
@@ -117,7 +117,7 @@ const groupThemeProps = computed(() =>
 /** 官方 styles.group / sizeStyles / disabled 的类名（内部类，不参与 parity）。 */
 const groupClasses = computed(() =>
   cx(
-    `astryx-input-group__size--${size.value}`,
+    inputRowSizeStyles[size.value],
     resolvedDisabled.value ? 'astryx-input-group--disabled' : null,
   ),
 );
@@ -165,18 +165,6 @@ const fieldProps = computed(() => ({
     background-color: transparent;
   }
 
-  .astryx-input-group__size--sm {
-    height: var(--size-element-sm);
-  }
-
-  .astryx-input-group__size--md {
-    height: var(--size-element-md);
-  }
-
-  .astryx-input-group__size--lg {
-    height: var(--size-element-lg);
-  }
-
   .astryx-input-group--disabled {
     cursor: default;
     opacity: 0.5;
@@ -186,7 +174,8 @@ const fieldProps = computed(() => ({
    * 官方 groupStyles.inGroup：组内输入控件（下游把 groupStyles.inGroup 类加在控件
    * wrapper 上；标记 `data-astryx-input-group-item` 用于组边缘规则）。
    * ========================================================================== */
-  .astryx-input-group__item--in-group {
+  .astryx-input-group__item--in-group,
+  .astryx-input-group__item--in-group.astryx-field-input__box {
     flex: 1;
     min-width: 0;
     height: 100%;

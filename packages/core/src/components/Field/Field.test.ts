@@ -327,6 +327,26 @@ describe('Field — 样式契约（SFC <style> 字符串）', () => {
     expect(INPUT_STYLES_SOURCE).toContain('@layer astryx-base {');
   });
 
+  it('边框和悬停阴影共用表单控件令牌，禁用焦点规则也保留该边框', () => {
+    for (const source of [INPUT_STYLES_SOURCE, SFC_SOURCE]) {
+      expect(source).toContain('border-color: var(--color-border-control);');
+      expect(source).toContain(
+        'color-mix(in srgb, var(--color-border-control) 30%, transparent)',
+      );
+      expect(source).not.toContain('var(--color-border-emphasized)');
+    }
+  });
+
+  it.each(['sm', 'md', 'lg'])('共享 %s 行高兼顾放大文本、步进器和选择器', size => {
+    const line = `max(min(var(--spacing-5), max(var(--size-element-${size}) - 2 * var(--border-width), 1.5em)), 20px, 1rem)`;
+    for (const source of [INPUT_STYLES_SOURCE, SFC_SOURCE]) {
+      expect(source).toContain(`height: max(var(--size-element-${size}), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)));`);
+      expect(source).toContain(`height: max(var(--size-element-${size}), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)));`);
+      expect(source).toContain(`line-height: ${line};`);
+      expect(source).toContain(`height: max(var(--size-element-${size}), ${line} + 2 * var(--border-width));`);
+    }
+  });
+
   it('共享 input 样式同时内联在 Field.vue（L3 只读取组件目录下 .vue 的 <style>）', () => {
     for (const selector of [
       '.astryx-field-input__box',

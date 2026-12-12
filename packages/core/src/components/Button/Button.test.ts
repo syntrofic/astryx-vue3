@@ -244,7 +244,7 @@ describe('Button', () => {
   });
 
   // ---------------------------------------------------------------------------
-  // tooltip：官方 useTooltip 的 context 层（SSR = 悬空 aria-describedby + 惰性哨兵）
+  // tooltip：官方 useTooltip 的 context 层（SSR = 隐藏描述 + 惰性哨兵）
   // ---------------------------------------------------------------------------
   it('renders no tooltip wiring without the tooltip prop (single root stays)', async () => {
     const html = await render({label: 'Save'});
@@ -254,10 +254,15 @@ describe('Button', () => {
     expect((mountButton({label: 'Save'}).element as Element).tagName).toBe('BUTTON');
   });
 
-  it('tooltip injects aria-describedby + inert <template> sentinel (SSR)', async () => {
+  it('links an SSR description before the inert layer marker', async () => {
     const html = await render({label: 'Save', tooltip: 'Save your work'});
-    // 悬空引用：关闭态层只输出哨兵，id 不在文档里（官方同形）
-    expect(html).toMatch(/aria-describedby="_R_[0-9A-Za-z]+_"/);
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    const description = root.querySelector<HTMLElement>('[data-astryx-tooltip-description]')!;
+    expect(description.hidden).toBe(true);
+    expect(description.textContent).toBe('Save your work');
+    expect(description.id).toBe(root.querySelector('button')?.getAttribute('aria-describedby'));
+    expect(html).toMatch(/aria-describedby="_R_[0-9A-Za-z]+_-description"/);
     expect(html).toContain('<template></template>');
     // 哨兵是按钮的兄弟节点、且在按钮之后（官方 Fragment：element + tooltip layer）。
     // SSR 会夹带片段/注释锚点（L2 归一化忽略），只校验相对顺序。
@@ -290,15 +295,18 @@ describe('Button', () => {
       const button = wrapper.get('button');
       expect(button.attributes('aria-label')).toBe('Close');
       expect(button.attributes('aria-describedby')).toBeUndefined();
-      const surface = wrapper.get('[role="tooltip"]');
-      expect(surface.text()).toBe('Close');
+      expect(wrapper.find('[data-astryx-tooltip-description]').exists()).toBe(false);
+      expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
 
       await wrapper.setProps({'aria-describedby': 'caller-hint', tooltip: 'Close this dialog'});
       await nextTick();
-      expect(button.attributes('aria-describedby')).toBe(`caller-hint ${surface.attributes('id')}`);
+      const description = wrapper.get('[data-astryx-tooltip-description]');
+      expect(description.text()).toBe('Close this dialog');
+      expect(button.attributes('aria-describedby')).toBe(`caller-hint ${description.attributes('id')}`);
       await wrapper.setProps({tooltip: ' Close '});
       await nextTick();
       expect(button.attributes('aria-describedby')).toBe('caller-hint');
+      expect(wrapper.find('[data-astryx-tooltip-description]').exists()).toBe(false);
     } finally {
       wrapper.unmount();
     }
@@ -310,7 +318,7 @@ describe('Button', () => {
       tooltip: 'Save your work',
       'aria-describedby': 'caller-hint',
     });
-    expect(html).toMatch(/aria-describedby="caller-hint _R_[0-9A-Za-z]+_"/);
+    expect(html).toMatch(/aria-describedby="caller-hint _R_[0-9A-Za-z]+_-description"/);
   });
 
   it('empty-string tooltip mirrors the official dangling reference without a sentinel', async () => {
@@ -331,15 +339,10 @@ describe('Button', () => {
       const button = wrapper.find('button');
       const describedBy = button.attributes('aria-describedby');
       expect(describedBy).toBeTruthy();
-      // 常驻层（官方 keepsMounted）：表面从挂载起就在 DOM，未悬停时隐藏
-      // （Popover API 关闭态 / display:none），aria-describedby 引用不悬空。
-      const resting = wrapper.element.ownerDocument.getElementById(describedBy!);
-      expect(resting).not.toBeNull();
-      if (typeof (resting as HTMLElement & {showPopover?: unknown}).showPopover === 'function') {
-        expect(resting!.matches(':popover-open')).toBe(false);
-      } else {
-        expect((resting as HTMLElement).style.display).toBe('none');
-      }
+      const resting = document.getElementById(describedBy!);
+      expect(resting?.hidden).toBe(true);
+      expect(resting?.textContent).toBe('Save your work');
+      expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
 
       await button.trigger('mouseenter');
       vi.advanceTimersByTime(250);
@@ -348,7 +351,9 @@ describe('Button', () => {
 
       const surface = document.getElementById(describedBy!);
       expect(surface).not.toBeNull();
-      expect(surface!.getAttribute('role')).toBe('tooltip');
+      expect(surface!.closest('[role="tooltip"]')).not.toBeNull();
+      expect(resting?.isConnected).toBe(false);
+      expect(document.querySelectorAll('[id="' + describedBy + '"]')).toHaveLength(1);
       expect(surface!.textContent).toContain('Save your work');
       // 哨兵始终保留在按钮之后（官方 ContextLayerSlot 语义）
       expect(wrapper.html()).toContain('<template></template>');

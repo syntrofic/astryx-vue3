@@ -6,7 +6,8 @@
 
 <script setup lang="ts">
 import '../Layout/containerCorners.css';
-import {computed, useTemplateRef} from 'vue';
+import {computed, provide, useTemplateRef} from 'vue';
+import {LayoutContainerContext, type LayoutContainer} from '../Layout/contexts';
 import type {CSSProperties} from 'vue';
 import {cssVar, cx, themeProps, toStyle} from '../../utils';
 import type {CardProps} from './Card.types';
@@ -14,7 +15,7 @@ import type {CardProps} from './Card.types';
 /**
  * Card — 带边框与主题样式的基础容器。
  *
- * 官方来源：`@astryxdesign/core@0.7.17 src/Card/Card.tsx`（366 行）。
+ * 官方来源：`@astryxdesign/core@0.7.23 src/Card/Card.tsx`（366 行）。
  * 官方 0.7.17 的 `src/Card/` 只导出 `Card`（`CardVariantMap` / `CardProps` /
  * `CardVariant` / `SizeValue`）；**没有** `CardHeader` / `CardBody` / `CardFooter`
  * 复合子组件（0.7.x 起由 `Layout` 家族承担 header/content/footer）。
@@ -42,6 +43,7 @@ const props = withDefaults(defineProps<CardProps>(), {
   elevation: 'none',
 });
 
+provide(LayoutContainerContext, computed<LayoutContainer>(() => 'card'));
 const rootEl = useTemplateRef<HTMLDivElement>('rootEl');
 
 /** spacing step → 类名后缀（0.5 → 0-5），与 Layout 模块命名一致。 */

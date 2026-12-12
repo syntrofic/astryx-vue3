@@ -498,6 +498,7 @@ const wrapperClass = computed(() =>
     `astryx-field-input__box--size-${size.value}`,
     'astryx-number-input__wrapper',
     props.hasNumberSteppers && 'astryx-number-input__wrapper--with-steppers',
+    props.hasNumberSteppers && !inputGroup.value && 'astryx-field-input__box--steppers',
     isDisabled.value && 'astryx-field-input__box--disabled',
     isDisabled.value && 'astryx-field-input__ring',
     fieldStatus.value && `astryx-field-input__box--status-${fieldStatus.value.type}`,
@@ -919,17 +920,6 @@ onBeforeUnmount(() => {
     .astryx-number-input__wrapper--with-steppers {
       padding-inline-end: var(--astryx-number-input-padding-inline-end, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))));
     }
-  }
-
-  /* 官方 sizeStyles：高度（wrapper 上按 data-size 选择） */
-  .astryx-number-input[data-size='sm'] {
-    height: var(--size-element-sm);
-  }
-  .astryx-number-input[data-size='md'] {
-    height: var(--size-element-md);
-  }
-  .astryx-number-input[data-size='lg'] {
-    height: var(--size-element-lg);
   }
 
   /* 官方 styles.input */

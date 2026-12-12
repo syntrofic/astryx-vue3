@@ -56,7 +56,7 @@
         :class="popoverContentClass"
         @mouseenter="panel.handlePanelEnter"
         @mouseleave="panel.handlePanelLeave">
-        <button type="button" :class="popoverHeadingClass" @click="panel.close()">
+        <button type="button" :class="[popoverHeadingClass, focusClass]" @click="panel.close()">
           <span :class="iconClass"><slot name="icon"><RenderNode :node="props.icon" /></slot></span>
           <span :class="textContainerClass">
             <span v-if="props.superheading" :class="superheadingClass">{{ props.superheading }}</span>
@@ -268,7 +268,7 @@
       :class="popoverContentClass"
       @mouseenter="panel.handlePanelEnter"
       @mouseleave="panel.handlePanelLeave">
-      <button type="button" :class="popoverHeadingClass" @click="panel.close()">
+      <button type="button" :class="[popoverHeadingClass, focusClass]" @click="panel.close()">
         <span v-if="hasIcon" :class="iconClass"><slot name="icon"><RenderNode :node="props.icon" /></slot></span>
         <RenderNode :node="popoverTextContent" />
       </button>
@@ -336,6 +336,7 @@ import {Layer, resolveAnchor} from '../Layer';
 import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {Link, useLinkComponent} from '../Link';
 import {Tooltip} from '../Tooltip';
+import {Text} from '../Text';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/SideNav/SideNavHeading.generated';
 import {useSideNavCollapse} from './sideNavContexts';
@@ -511,58 +512,36 @@ function inlineChevronTrigger(): VNode {
   );
 }
 
-function renderTextContent(inlineChevron?: VNode): VNode {
+function renderTextContent(inlineChevron?: VNode, linksLines = true): VNode {
   const children: VNodeChild[] = [];
+  const linked = (href?: string) => hasAnyHref.value && hasMenu.value && !!href;
+  function supportingLine(text: string, href: string | undefined, lineClass: string) {
+    if (!linked(href)) return h('span', {class: lineClass}, text);
+    if (linksLines) return h(Link, {href, color: 'secondary', size: 'xsm'}, () => text);
+    // The popover repeats the heading inside a button. Its text keeps the
+    // link typography and width without placing a link inside that button.
+    return h('span', {class: 'astryx-side-nav-heading__link-line-text'}, [
+      h(Text, {size: 'xsm', color: 'secondary', class: 'astryx-side-nav-heading__link-line-label'}, () => text),
+    ]);
+  }
   if (props.superheading) {
-    if (hasAnyHref.value && props.superheadingHref && hasMenu.value) {
-      children.push(
-        h(
-          Link,
-          {
-            href: props.superheadingHref,
-            color: 'secondary',
-            size: 'xsm',
-          },
-          () => props.superheading,
-        ),
-      );
-    } else {
-      children.push(h('span', {class: superheadingClass}, props.superheading));
-    }
+    children.push(supportingLine(props.superheading, props.superheadingHref, superheadingClass));
   }
   const headingRowChildren: VNodeChild[] = [];
-  if (hasAnyHref.value && props.headingHref && hasMenu.value) {
-    headingRowChildren.push(
-      h(
-        LinkComponent.value as Component | string,
-        {
-          href: props.headingHref,
-          class: [headingClass, headingLinkClass, focusClass],
-        },
-        () => props.heading,
-      ),
-    );
+  const headingIsLink = linked(props.headingHref);
+  if (headingIsLink && linksLines) {
+    const tag = LinkComponent.value as Component | string;
+    headingRowChildren.push(h(tag, {
+      href: props.headingHref,
+      class: [headingClass, headingLinkClass, focusClass],
+    }, typeof tag === 'string' ? props.heading : () => props.heading));
   } else {
-    headingRowChildren.push(h('span', {class: headingClass}, props.heading));
+    headingRowChildren.push(h('span', {class: [headingClass, headingIsLink && headingLinkClass]}, props.heading));
   }
   if (inlineChevron) headingRowChildren.push(inlineChevron);
   children.push(h('span', {class: headingRowClass}, headingRowChildren));
   if (props.subheading) {
-    if (hasAnyHref.value && props.subheadingHref && hasMenu.value) {
-      children.push(
-        h(
-          Link,
-          {
-            href: props.subheadingHref,
-            color: 'secondary',
-            size: 'xsm',
-          },
-          () => props.subheading,
-        ),
-      );
-    } else {
-      children.push(h('span', {class: subheadingClass}, props.subheading));
-    }
+    children.push(supportingLine(props.subheading, props.subheadingHref, subheadingClass));
   }
   return h('span', {class: textContainerClass}, children);
 }
@@ -571,7 +550,7 @@ const staticTextContent = computed(() => renderTextContent());
 const triggerTextContent = computed(() =>
   renderTextContent(showChevron.value ? inlineChevronTrigger() : undefined),
 );
-const popoverTextContent = computed(() => renderTextContent(flippedChevron()));
+const popoverTextContent = computed(() => renderTextContent(flippedChevron(), false));
 
 // ===== ReactNode 投影（组件内私有：组件目录间禁止互相 import 私有文件） =====
 function isRenderableValue(node: unknown): boolean {
@@ -742,6 +721,15 @@ defineExpose({el: panel.anchorEl, close: () => panel.close()});
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
+  }
+
+  .astryx-side-nav-heading__link-line-text {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+  }
+  .astryx-side-nav-heading__link-line-label {
+    min-width: 0;
   }
 
   /* src/SideNav/SideNavHeading.tsx :: headingLink */

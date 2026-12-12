@@ -44,3 +44,23 @@ describe('DiffViewer collapsible', () => {
     wrapper.unmount();
   });
 });
+
+it('supplies forced-color bars when a tint is the only change indicator', async () => {
+  const {createDiffFile} = await import('./createDiffFile');
+  const changed = createDiffFile({oldValue: 'before\n', newValue: 'after\n', path: 'sample.txt'});
+  const onLineNumberClick = vi.fn();
+  const wrapper = mount(DiffViewer, {props: {file: changed, changeIndicator: 'none', onLineNumberClick}});
+  try {
+    expect(wrapper.findAll('[data-diff-bar].diff-viewer__forced-bar')).toHaveLength(2);
+    expect(wrapper.get('.diff-viewer__chevron-icon').classes()).toContain('diff-viewer__chevron--expanded');
+    await wrapper.get('button[data-diff-line-button]').trigger('click');
+    expect(onLineNumberClick).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({side: 'old', lineNumber: 1}), expect.any(MouseEvent),
+    );
+    await wrapper.setProps({hasChangeBackground: false});
+    expect(wrapper.findAll('[data-diff-bar]')).toHaveLength(0);
+    await wrapper.setProps({changeIndicator: 'bars'});
+    expect(wrapper.findAll('[data-diff-bar]')).toHaveLength(2);
+    expect(wrapper.find('.diff-viewer__forced-bar').exists()).toBe(false);
+  } finally { wrapper.unmount(); }
+});

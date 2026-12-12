@@ -252,10 +252,14 @@ describe('Tour controlled steps', () => {
     const sources: HTMLElement[] = [];
     const native = Object.getOwnPropertyDescriptors(HTMLElement.prototype);
     Object.defineProperty(HTMLElement.prototype, 'showPopover', {configurable: true,
-      value(options?: {source?: HTMLElement}) {
+      value(this: HTMLElement, options?: {source?: HTMLElement}) {
         if (options?.source) sources.push(options.source);
+        if (native.showPopover?.value) return native.showPopover.value.call(this);
+        this.style.display = 'block';
       }});
-    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {configurable: true, value() {}});
+    if (!native.hidePopover) Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+      configurable: true, value(this: HTMLElement) { this.style.display = 'none'; },
+    });
     try {
       const {first, wrapper} = run();
       await settle();
@@ -265,6 +269,10 @@ describe('Tour controlled steps', () => {
       expect(sources).toContain(entry);
       entry?.focus();
       expect(document.activeElement).toBe(button('Close tour'));
+      first.focus();
+      first.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', shiftKey: true, bubbles: true}));
+      entry?.focus();
+      expect(document.activeElement).toBe(button('Next'));
       await wrapper.setProps({hasBackdrop: true});
       await settle();
       expect(entry?.isConnected).toBe(false);

@@ -55,7 +55,7 @@ function checkModules() {
     }
     for (const [key, entry] of Object.entries(manifest.exports ?? {})) {
       validate(entry);
-      if (key.includes('*') || key.endsWith('.css') || key.endsWith('.mjs')) continue;
+      if (name === 'cli' || key.includes('*') || key.endsWith('.css') || key.endsWith('.mjs')) continue;
       specifiers.add(key.replace(/^\./, manifest.name));
     }
     if (name.startsWith('theme-')) {
@@ -94,6 +94,11 @@ async function verifyCLI() {
     ? execFileSync('cmd.exe', ['/d', '/c', 'node_modules\\.bin\\syntrofic.cmd', ...args], {cwd: app, encoding: 'utf8'})
     : run('node_modules/.bin/syntrofic', ...args);
   assert.equal(cli('--version').trim(), version);
+  const aliasVersion = process.platform === 'win32'
+    ? execFileSync('cmd.exe', ['/d', '/c', 'node_modules\\.bin\\astryx.cmd', '--version'], {cwd: app, encoding: 'utf8'})
+    : run('node_modules/.bin/astryx', '--version');
+  assert.equal(aliasVersion.trim(), version);
+  assert(JSON.parse(cli('swizzle', '--list', '--package', '@astryxdesign/lab', '--json')).data.includes('Tour'));
   cli('init');
   cli('doctor');
   assert.match(cli('component', 'Button'), /Button/);
@@ -112,17 +117,34 @@ async function verifyCLI() {
 
 function verifyLinks() {
   const path = join(vendor, 'link.mjs');
+  function conflict(existing, ...args) {
+    const result = spawnSync(process.execPath, [path, ...args], {cwd: app, encoding: 'utf8'});
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Refusing to overwrite/);
+    assert.equal(read(join(existing, 'keep')), 'unrelated install');
+    assert(!existsSync(join(deps, '@syntrofic/core')), 'Conflict left a partial installation');
+    assert(!existsSync(join(deps, '@astryxdesign/core')), 'Conflict left partial aliases');
+  }
   const existing = join(deps, '@syntrofic', modules.at(-1));
   mkdirSync(existing, {recursive: true});
-  const conflict = spawnSync(process.execPath, [path], {cwd: app, encoding: 'utf8'});
-  assert.notEqual(conflict.status, 0);
-  assert.match(conflict.stderr, /Refusing to overwrite/);
-  assert(!existsSync(join(deps, '@syntrofic/core')), 'Link conflict left a partial installation');
+  writeFileSync(join(existing, 'keep'), 'unrelated install');
+  conflict(existing);
   rmSync(existing, {recursive: true});
-  run(path);
-  run(path); // idempotent on reinstall
+  const installed = join(deps, '@astryxdesign', modules.at(-1));
+  mkdirSync(installed, {recursive: true});
+  writeFileSync(join(installed, 'keep'), 'unrelated install');
+  conflict(installed, '--astryx');
+  run(path); // The default must leave the original scope alone.
+  assert.equal(read(join(installed, 'keep')), 'unrelated install');
+  assert(!existsSync(join(deps, '@astryxdesign/core')));
+  rmSync(installed, {recursive: true});
+  run(path, '--astryx');
+  run(path, '--astryx'); // idempotent on reinstall
+  run(path); // Never remove aliases when called without the flag.
   for (const name of modules) {
-    assert.equal(realpathSync(join(deps, '@syntrofic', name)), realpathSync(join(vendor, name)));
+    for (const scope of ['@syntrofic', '@astryxdesign']) {
+      assert.equal(realpathSync(join(deps, scope, name)), realpathSync(join(vendor, name)));
+    }
   }
 }
 
@@ -145,6 +167,18 @@ async function verifyConsumer() {
     const require = createRequire(import.meta.url);
     const core = await import('@syntrofic/core');
     const lab = await import('@syntrofic/lab');
+    const {createSSRApp, h} = await import('vue');
+    const {renderToString} = await import('vue/server-renderer');
+    const {Button} = await import('@astryxdesign/core/Button');
+    assert.equal(Button, core.Button);
+    const html = await renderToString(createSSRApp({render: () => h(Button, {label: 'alias'})}));
+    assert(html.includes('alias') && html.includes('astryx-button'), html);
+    for (const path of ['core/reset.css', 'core/astryx.css', 'core/tailwind-theme.css',
+        'lab/lab.css', 'charts/charts.css', 'richtext/richtext.css', 'richtext/markdown',
+        'core/docs.mjs', 'core/groups.doc.mjs', 'core/locales/en.json']) {
+      assert.equal(import.meta.resolve('@astryxdesign/' + path), import.meta.resolve('@syntrofic/' + path));
+    }
+    assert.equal(import.meta.resolve('@astryxdesign/core/astryx.css'), import.meta.resolve('@syntrofic/core/styles.css'));
     for (const component of ['CommentPin', 'SelectableCardGroup', 'TransferList']) {
       assert(core[component], component);
       assert.equal(core[component], lab[component], component);
@@ -152,19 +186,39 @@ async function verifyConsumer() {
     }
     for (const path of ${JSON.stringify(imports)}) {
       assert(import.meta.resolve(path).includes('/vendor/astryx-vue3/'), path);
-      await import(path);
+      const alias = path.replace('@syntrofic/', '@astryxdesign/');
+      assert.equal(import.meta.resolve(alias), import.meta.resolve(path), alias);
+      assert.equal(await import(alias), await import(path), alias);
     }
     for (const slug of ${JSON.stringify(themes)}) {
       const name = '@syntrofic/theme-' + slug;
       assert(require(name)[slug + 'Theme'].tokens);
+      assert.equal(require('@astryxdesign/theme-' + slug), require(name));
+      for (const asset of ['theme.css', 'fonts.css']) {
+        assert.equal(import.meta.resolve('@astryxdesign/theme-' + slug + '/' + asset), import.meta.resolve(name + '/' + asset));
+      }
       assert((await import(name + '/built'))[slug + 'Theme'].__built);
     }
   `);
-  console.log(`${imports.length} native ESM imports, seven theme descriptors, fonts, CSS and direct SSR passed.`);
+  console.log(`${imports.length} native ESM imports through both scopes, seven theme descriptors, fonts, CSS and direct SSR passed.`);
 
   const entry = join(app, 'consumer.ts');
   writeFileSync(entry, `
     import {Button, Theme} from '@syntrofic/core';
+    import {Button as AliasButton} from '@astryxdesign/core/Button';
+    import {Tour, type TourStep} from '@astryxdesign/lab';
+    import {Chart as AliasChart} from '@astryxdesign/charts';
+    import {RichTextView as AliasRichTextView} from '@astryxdesign/richtext';
+    import {VegaChart as AliasVegaChart} from '@astryxdesign/vega';
+    import {neutralTheme as AliasTheme} from '@astryxdesign/theme-neutral/built';
+    import '@astryxdesign/core/reset.css';
+    import '@astryxdesign/core/astryx.css';
+    import '@astryxdesign/lab/lab.css';
+    import '@astryxdesign/charts/charts.css';
+    import '@astryxdesign/richtext/richtext.css';
+    import '@astryxdesign/theme-neutral/theme.css';
+    import '@astryxdesign/theme-neutral/fonts.css';
+    const step: TourStep = {id: 'one', title: 'First'};
     import type {ButtonProps} from '@syntrofic/core/Button';
     import {java} from '@syntrofic/core/CodeBlock/languages/java';
     import {bandScale} from '@syntrofic/core/internal/chartScales';
@@ -186,10 +240,12 @@ async function verifyConsumer() {
     type Typed<T> = 0 extends (1 & T) ? never : T;
     const components: [Typed<typeof Button>, Typed<typeof MediaPlayer>, Typed<typeof Chart>,
       Typed<typeof RichTextView>, Typed<typeof VegaChart>] = [Button, MediaPlayer, Chart, RichTextView, VegaChart];
-    console.log(components, props, java.name, Theme, neutralTheme);
+    const aliases: [typeof Button, typeof Chart, typeof RichTextView, typeof VegaChart, typeof neutralTheme] =
+      [AliasButton, AliasChart, AliasRichTextView, AliasVegaChart, AliasTheme];
+    console.log(components, props, java.name, Theme, neutralTheme, aliases, step, Tour);
   `);
   writeJson(join(app, 'tsconfig.json'), {
-    compilerOptions: {strict: true, noEmit: true, skipLibCheck: true, target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler'},
+    compilerOptions: {strict: true, noEmit: true, skipLibCheck: true, noUncheckedSideEffectImports: true, target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler'},
     files: ['consumer.ts'],
   });
   execFileSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '-p', app], {cwd: app, stdio: 'inherit'});

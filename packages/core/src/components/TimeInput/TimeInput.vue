@@ -810,15 +810,12 @@ onMounted(() => {
 
   /* 官方 TimeInput sizeStyles */
   .astryx-time-input[data-size='sm'] {
-    height: var(--size-element-sm);
     min-width: 120px;
   }
   .astryx-time-input[data-size='md'] {
-    height: var(--size-element-md);
     min-width: 120px;
   }
   .astryx-time-input[data-size='lg'] {
-    height: var(--size-element-lg);
     min-width: 120px;
   }
 }

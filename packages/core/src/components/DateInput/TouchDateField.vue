@@ -300,6 +300,7 @@ import {
   inputStatusFocusWithinStyles,
   inputStatusHoverShadowStyles,
   inputWrapperStyles,
+  inputRowSizeStyles,
   useResolvedRequired,
   type FieldProps,
 } from '../Field';
@@ -676,6 +677,7 @@ const wrapperClass = computed(() =>
     inputWrapperStyles.base,
     inputWrapperStyles.textField,
     `astryx-date-input--size-${size.value}`,
+    inputRowSizeStyles[size.value],
     'astryx-date-input__touch-wrapper',
     isDisabled.value && inputWrapperStyles.disabled,
     isEffectivelyDisabled.value && inputDisabledFocusStyles.inputFocusRing,

@@ -1,5 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/Field/inputStyles.stylex.ts（274 行）
+// 移植自 @astryxdesign/core@0.7.23 src/Field/inputStyles.stylex.ts（373 行）
 //           + src/Field/inputDisabledFocus.ts（104 行）
 
 /**
@@ -46,6 +46,22 @@ export const inputRowSizeStyles: Record<InputSize, string> = {
   md: 'astryx-field-input__box--size-md',
   lg: 'astryx-field-input__box--size-lg',
 };
+
+/** Both selectors share one line box. An InputGroup supplies its own row. */
+export function selectorTriggerClasses(
+  size: InputSize,
+  variant: 'input' | 'ghost' | 'secondary',
+  grouped: boolean,
+  multiple: boolean,
+): string[] {
+  const classes: string[] = [];
+  if (!grouped) classes.push(`astryx-field-input__selector-line--${size}`);
+  if (grouped || variant !== 'input') classes.push('astryx-field-input__selector-line--uncapped');
+  if (multiple && (!grouped || variant === 'ghost')) {
+    classes.push(`astryx-field-input__selector-row--${size}`);
+  }
+  return classes;
+}
 
 /** 官方 inputStatusBorderStyles（状态边框色）。 */
 export const inputStatusBorderStyles: Record<InputStatusType, string> = {

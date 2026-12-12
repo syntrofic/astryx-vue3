@@ -1936,7 +1936,7 @@ defineExpose({
    * 文本值（官方 styles.textValue）
    * ========================================================================== */
   .astryx-slider__text-value {
-    min-inline-size: var(--_slider-value-reserve);
+    min-width: var(--_slider-value-reserve);
     display: inline-block;
     text-align: end;
     font-family: var(--font-family-body);

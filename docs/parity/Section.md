@@ -1,5 +1,13 @@
 # Section 一致性报告
 
+## Astryx 0.7.23 复核
+
+- 传入 `minHeight`（包括 0）时，外层切为纵向 flex 布局，内层以 `flex-grow: 1` 填充背景。内层最小高度为 0，外层的高度上限仍能限制内部容器。
+- 未提供最小高度时保持原有块布局，避免改变子元素外边距和浮动行为。动态尺寸继续使用 ADR-4 的 CSS 变量，样式审计仅此处有动态值提示。
+- `Section.test.ts` 覆盖初始状态、设为 0、撤销属性。
+
+## 历史移植记录
+
 - 官方来源：`@astryxdesign/core@0.7.17`
   - `packages/core/src/Section/Section.tsx`（365 行）
   - `packages/core/src/Section/index.ts`（`SectionVariantMap`）

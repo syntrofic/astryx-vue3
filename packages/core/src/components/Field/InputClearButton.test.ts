@@ -45,9 +45,16 @@ describe('InputClearButton — SSR 结构', () => {
     expect(html).toContain('<path d="M6 6l12 12M6 18L18 6">');
   });
 
-  it('tooltip 文案与可访问名不同 → aria-describedby 指向 tooltip 层 id', async () => {
-    const html = await renderSsr({label: 'Clear Event date'});
-    expect(html).toMatch(/aria-describedby="[^"]+"/);
+  it('可访问名已包含 tooltip 文案时避免重复朗读', async () => {
+    expect(await renderSsr({label: 'Clear Event date'})).not.toContain('aria-describedby=');
+  });
+
+  it('其他可访问名保留可解析的 tooltip 描述', async () => {
+    const html = await renderSsr({label: 'Reset value'});
+    const description = html.match(/aria-describedby="([^"]+-description)"/)?.[1];
+    expect(description).toBeTruthy();
+    expect(html).toContain(`id="${description}"`);
+    expect(html).toContain('>Clear</span>');
   });
 
   it('tooltip 文案与可访问名相同 → 省略 aria-describedby（官方 isTooltipName）', async () => {

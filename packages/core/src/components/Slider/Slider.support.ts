@@ -101,58 +101,20 @@ export function isPrimaryClick(event: {button: number; ctrlKey: boolean}): boole
 }
 
 // =============================================================================
-// React 同形 id（官方 useId）
+// Vue assigns hydration-safe IDs for both thumbs even when the value changes shape.
 // =============================================================================
 
-/** Slider 的 id 组（官方 SSR 顺序：generatedId、label、description、status、required、disabled tooltip）。 */
-export interface SliderIds {
-  /** 主语义控件的 id（单值模式落在 thumb 上，范围模式不输出）。 */
-  readonly id: string;
-  readonly labelID: string;
-  readonly descriptionID: string;
-  readonly statusMessageID: string;
-  readonly requiredID: string;
-  /** 禁用原因 tooltip 的层 id（官方 useTooltip 的第一处 useId → `_R_<root>H5_`）。 */
-  readonly disabledMessageID: string;
-  /**
-   * 每个 thumb 的值 tooltip 层 id。
-   *
-   * 官方 `SliderValueTooltip` 是 Slider 内部的**嵌套组件**，React 19 SSR 给它的是
-   * tree-id（实测 `_R_69d_` / `_R_a9d_`，由组件树位置编码，不是根 task 的
-   * localId 计数）。关闭态 layer 只渲染惰性 `<template>`，thumb 的
-   * `aria-describedby` 是**悬空引用**，L2 只能逐字符比较。与 Typeahead 的
-   * `_R_2ddH1_` 同样处理：根组件（root `0`）用官方实测值，其它实例用带 root
-   * 前缀的等价形状以保持唯一。id 不透明，不影响运行时与可访问性；
-   * 打开后 Layer 使用同一 id，引用真实层。
-   */
-  readonly valueTooltipIds: (index: number) => string;
-}
-
-/**
- * 官方 id 形状：第一个 `useId()` 是 `_R_0_`，同组件后续调用是 `_R_0H1_`、
- * `_R_0H2_` …（React 19 SSR 的 base32 子编号）。Vue `useId()` 产出 `v-N`。
- *
- * 为什么不用裸 `useId()`：关闭态浮层的 `aria-describedby` 是悬空 id，L2 无法按
- * 文档顺序归一化，必须与官方逐字符一致（同 `Layer/layerId.ts`、
- * `Selector/hooks.ts` 的做法）。
- */
-export function useSliderIds(callerId: string | undefined): SliderIds {
+export function useSliderIds(callerId: string | undefined) {
   const base = useId();
-  const match = /^v-(\d+)$/.exec(base);
-  const root = match == null ? base.replace(/^v-/, '') : match[1];
-  const make = (suffix: string) => `_R_${root}${suffix}_`;
-  const valueTooltipIds = (index: number): string => {
-    const suffix = index === 0 ? '69d' : 'a9d';
-    return `_R_${root}${suffix}_-description`;
-  };
+  const values = [useId(), useId()];
   return {
-    id: callerId ?? make(''),
-    labelID: make('H1'),
-    descriptionID: make('H2'),
-    statusMessageID: make('H3'),
-    requiredID: make('H4'),
-    disabledMessageID: make('H5') + '-description',
-    valueTooltipIds,
+    id: callerId ?? base,
+    labelID: useId(),
+    descriptionID: useId(),
+    statusMessageID: useId(),
+    requiredID: useId(),
+    disabledMessageID: useId() + '-description',
+    valueTooltipIds: (index: number) => values[index] + '-description',
   };
 }
 

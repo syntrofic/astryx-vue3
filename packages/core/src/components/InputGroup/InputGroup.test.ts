@@ -54,7 +54,7 @@ describe('InputGroup — SSR 结构与 aria 连线', () => {
     expect(html).toContain('class="astryx-field-label"');
     expect(html).toContain('role="group"');
     expect(html).toContain(
-      'class="astryx-input-group astryx-input-group__size--md"',
+      'class="astryx-input-group astryx-field-input__box--size-md"',
     );
     expect(html).toContain('data-size="md"');
     expect(html).toMatch(/aria-labelledby="[^"]+"/);
@@ -67,7 +67,7 @@ describe('InputGroup — SSR 结构与 aria 连线', () => {
     async size => {
       const html = stripComments(await renderSsr({label: 'Price', size}));
       expect(html).toContain(`data-size="${size}"`);
-      expect(html).toContain(`astryx-input-group__size--${size}`);
+      expect(html).toContain(`astryx-field-input__box--size-${size}`);
     },
   );
 
@@ -219,7 +219,7 @@ describe('InputGroup — 与 InputGroupText 组合', () => {
     const html = stripComments(await renderToString(app));
     expect(html).toMatch(/data-astryx-input-group-item(="")?/);
     expect(html).toContain('class="astryx-input-group-text"');
-    expect(html).toContain('<span dir="ltr">$</span>');
+    expect(html).toContain('<span dir="ltr" class="astryx-text__page-align">$</span>');
   });
 
   it('共享 groupStyles 类名是内部类（__/--），不会污染稳定契约面', () => {
@@ -272,9 +272,6 @@ describe('InputGroup — 样式契约', () => {
       'display: inline-flex;',
       'align-items: stretch;',
       'background-color: transparent;',
-      'height: var(--size-element-sm);',
-      'height: var(--size-element-md);',
-      'height: var(--size-element-lg);',
       'cursor: default;',
       'opacity: 0.5;',
       'flex: 1;',
@@ -310,7 +307,7 @@ describe('InputGroup — 样式契约', () => {
       'flex-shrink: 0;',
       'border-width: var(--border-width);',
       'border-style: solid;',
-      'border-color: var(--color-border-emphasized);',
+      'border-color: var(--color-border-control);',
       'margin-inline-start: calc(-1 * var(--border-width));',
     ]) {
       expect(TEXT_SOURCE).toContain(declaration);

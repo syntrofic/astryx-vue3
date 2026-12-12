@@ -160,7 +160,7 @@ function hasChildren(): boolean {
   /* styles.unchecked：未选中（data-checked 不输出）——空盒，不是「不画」。 */
   .astryx-checkbox-indicator:not([data-checked]) {
     color: var(--color-accent);
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     background-color: var(--color-background-surface);
   }
 
@@ -191,7 +191,7 @@ function hasChildren(): boolean {
      源码序决胜负。 */
   @media (hover: hover) {
     .astryx-checkbox-indicator:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
-      border-color: color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%);
+      border-color: color-mix(in srgb, var(--color-border-control), var(--color-tint-hover) 20%);
       background-color: color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%);
     }
     .astryx-checkbox-indicator[data-checked='checked']:where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *),

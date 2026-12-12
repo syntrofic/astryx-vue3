@@ -6,10 +6,10 @@ import {themeProps, toStyle} from '../../utils';
 import {joinAriaIDs, useFieldInputStyling} from '../../internal/selectable-card';
 import {useRadioTabStop} from './radioTabStop';
 import {selectableCardGroupKey} from './groupContext';
-import type {SelectableCardGroupProps} from './types';
+import type {CompatibleGroupProps} from './types';
 
 defineOptions({inheritAttrs: false});
-const props = defineProps<SelectableCardGroupProps>();
+const props = defineProps<CompatibleGroupProps>();
 const attrs = useAttrs();
 const labelID = useId();
 const inputID = useId();
@@ -18,7 +18,7 @@ const generatedName = useId();
 const el = useTemplateRef<HTMLDivElement>('el');
 defineExpose({el});
 
-const legacyMode = computed(() => attrs.selectionMode ?? attrs['selection-mode']);
+const legacyMode = computed(() => props.selectionMode);
 const mode = computed(() => props.type ?? legacyMode.value ?? 'single');
 const isMultiple = computed(() => mode.value === 'multiple');
 const tabs = useRadioTabStop(el, generatedName);
@@ -31,13 +31,13 @@ const submitName = computed(() => props.htmlName ?? generatedName);
 const {container} = useFieldInputStyling('SelectableCardGroup', attrs, props);
 function groupAttrs() {
   const {style, class: rootClass, className, xstyle, 'aria-labelledby': labelledBy,
-    'aria-describedby': describedBy, selectionMode, 'selection-mode': legacySelectionMode, ...rest} = attrs;
+    'aria-describedby': describedBy, ...rest} = attrs;
   return {
     ...rest,
     ...themeProps('selectable-card-group', {
       orientation: props.orientation ?? 'horizontal',
       type: mode.value,
-      selectionMode: legacyMode.value as string | undefined,
+      selectionMode: legacyMode.value,
     }),
     style: [toStyle(props.controlXstyle), props.controlStyle],
     'aria-labelledby': joinAriaIDs(labelID, typeof labelledBy === 'string' ? labelledBy : undefined),
@@ -57,11 +57,7 @@ provide(selectableCardGroupKey, {
   isSelected: value => Array.isArray(props.value) ? props.value.includes(value) : props.value === value,
   change(value, selected) {
     if (props.isDisabled) return;
-    if (props.type == null && legacyMode.value === 'multiple' && Array.isArray(props.value)) {
-      const next = (props.value as string[]).filter(item => item !== value);
-      if (selected) next.push(value);
-      (props.onChange as unknown as (items: string[]) => void)(next);
-    } else if (props.type === 'multiple') {
+    if (props.type === 'multiple' || props.selectionMode === 'multiple') {
       const next = props.value.filter(item => item !== value);
       if (selected) next.push(value);
       props.onChange(next);

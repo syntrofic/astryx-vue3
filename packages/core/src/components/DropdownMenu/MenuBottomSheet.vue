@@ -19,6 +19,7 @@ const props = defineProps<{
   items?: DropdownMenuOption[];
   finalFocusRef?: {current: HTMLElement | null};
   focusFirst?: boolean;
+  headingClasses?: {header: string; root: string; view: string};
 }>();
 const emit = defineEmits<{openChange: [open: boolean]}>();
 
@@ -149,7 +150,7 @@ onBeforeUnmount(() => {
     purpose="info"
     @open-change="emit('openChange', $event)">
     <div v-if="items !== undefined" ref="content" v-bind="$attrs">
-      <div v-if="current" class="astryx-dropdown-menu__sheet-header">
+      <div v-if="current" :class="headingClasses?.header ?? 'astryx-dropdown-menu__sheet-header'">
         <Button
           :label="t('@astryx.dropdownMenu.back')"
           variant="ghost"
@@ -158,7 +159,7 @@ onBeforeUnmount(() => {
           @click="setPath(path.slice(0, -1))">
           <template #icon><Icon icon="chevronLeft" size="sm" class="astryx-dropdown-menu__sheet-chevron" /></template>
         </Button>
-        <Heading :ref="setHeading" :level="3" :tabindex="-1" class="astryx-dropdown-menu__sheet-view-heading">
+        <Heading :ref="setHeading" :level="3" :tabindex="-1" :class="headingClasses?.view ?? 'astryx-dropdown-menu__sheet-view-heading'">
           <HeadingContent />
         </Heading>
       </div>
@@ -167,7 +168,11 @@ onBeforeUnmount(() => {
         :ref="setHeading"
         :level="3"
         :tabindex="-1"
-        class="astryx-dropdown-menu__sheet-view-heading astryx-dropdown-menu__sheet-root-heading astryx-dropdown-menu__sheet-heading-alone">
+        :class="[
+          headingClasses?.view ?? 'astryx-dropdown-menu__sheet-view-heading',
+          headingClasses?.root ?? 'astryx-dropdown-menu__sheet-root-heading',
+          'astryx-dropdown-menu__sheet-heading-alone',
+        ]">
         {{ title }}
       </Heading>
       <slot name="header" />

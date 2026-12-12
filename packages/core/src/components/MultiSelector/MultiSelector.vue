@@ -260,6 +260,7 @@ import {CheckboxInput} from '../CheckboxInput';
 import {Tooltip} from '../Tooltip';
 import {Divider} from '../Divider';
 import {Field, InputClearButton, inputPointerRestoredFocusClass, inputWrapperClasses, PanelSearchInput, useFieldInputStyling, useResolvedOptionality} from '../Field';
+import {selectorTriggerClasses} from '../Field/inputStyles';
 import {
   Icon,
   renderIconSlot,
@@ -669,9 +670,25 @@ const combobox = useMultiCombobox({
 });
 const {activeDescendantId, highlightedIndex, highlightedCell, getItemId: itemId} = combobox;
 
-// 官方 useKeyboardHighlight 的简化移植：键盘按键置 true、指针悬停置 false、
-// 关闭复位。（官方按共享交互模态判定；SelectorControl 同型简化。）
-const keyboardHighlight = ref(false);
+// Hover does not change the shared input modality. Keep the entered row
+// separate so a key scrolling the active row under a still pointer keeps its ring.
+const keyboardHighlight = ref(triggerModality.readModality() === 'keyboard');
+const hoveredIndex = ref<number | null>(null);
+
+function handleComboboxKeyDown(event: KeyboardEvent): void {
+  hoveredIndex.value = null;
+  combobox.onKeyDown(event);
+  keyboardHighlight.value = triggerModality.readModality() === 'keyboard';
+}
+
+function handleOptionEnter(item: MultiSelectorOptionData, index: number, cell: 'option' | 'action'): void {
+  const takesHighlight = cell === 'action' || !item.disabled;
+  const moves = index !== highlightedIndex.value ||
+    (cell === 'option' && highlightedCell.value === 'action');
+  combobox.onItemMouseEnter(item, index, cell);
+  if (takesHighlight && moves) hoveredIndex.value = index;
+  keyboardHighlight.value = triggerModality.readModality() === 'keyboard';
+}
 
 function setAnchorEl(instance: unknown): void {
   anchorEl.value = (instance as HTMLElement | null) ?? null;
@@ -753,6 +770,7 @@ function hideSurface(): void {
   isOpen.value = false;
   searchQuery.value = '';
   keyboardHighlight.value = false;
+  hoveredIndex.value = null;
   combobox.setHighlightedIndex(-1);
   emit('openChange', false);
   if (usesSheet.value) {
@@ -902,8 +920,7 @@ function handleTriggerKeyDown(event: KeyboardEvent): void {
     if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
     return;
   }
-  combobox.onKeyDown(event);
-  keyboardHighlight.value = true;
+  handleComboboxKeyDown(event);
   if (!event.defaultPrevented) {
     const caller = props.onKeyDown ?? (attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined);
     caller?.(event);
@@ -937,7 +954,7 @@ function handleSearchKeyDown(event: KeyboardEvent): void {
   if (isImeKeyEvent(event) || isDisabled.value || isEffectivelyReadOnly.value) return;
   const {key} = event;
   if (key === 'Tab') {
-    if (!usesSheet.value && (event.shiftKey || searchQuery.value === '')) combobox.onKeyDown(event);
+    if (!usesSheet.value && (event.shiftKey || searchQuery.value === '')) handleComboboxKeyDown(event);
     return;
   }
   if (key === 'Enter' && highlightedIndex.value < 0 && createItem.value) {
@@ -948,16 +965,14 @@ function handleSearchKeyDown(event: KeyboardEvent): void {
   const gridArrow = isGrid.value && highlightedIndex.value >= 0 && (key === 'ArrowLeft' || key === 'ArrowRight');
   if (!gridArrow && key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'PageUp' &&
       key !== 'PageDown' && key !== 'Enter' && key !== 'Escape') return;
-  combobox.onKeyDown(event);
-  keyboardHighlight.value = true;
+  handleComboboxKeyDown(event);
   if (key === 'Escape' && !usesSheet.value) triggerEl.value?.focus();
 }
 
 function handleSearchContainerKeyDown(event: KeyboardEvent): void {
   if (event.target === searchEl.value || usesSheet.value || isImeKeyEvent(event)) return;
   if (event.key === 'Tab' && !event.shiftKey) {
-    combobox.onKeyDown(event);
-    keyboardHighlight.value = true;
+    handleComboboxKeyDown(event);
   }
 }
 
@@ -1022,7 +1037,10 @@ function renderCheckbox(item: MultiSelectorOptionData): VNode {
   const checked = isSelectAll ? allEnabledSelected.value : selectedSet.value.has(item.value);
   const value = isSelectAll && !checked && someEnabledSelected.value ? 'indeterminate' : checked;
   return h('div', {
-    class: 'astryx-multi-selector__checkbox-wrap',
+    class: [
+      'astryx-multi-selector__checkbox-wrap',
+      props.indicatorPosition === 'end' && 'astryx-multi-selector__checkbox-wrap--end',
+    ],
     inert: true,
   }, [h(CheckboxInput, {
     label: '',
@@ -1036,6 +1054,9 @@ function renderCheckbox(item: MultiSelectorOptionData): VNode {
 function renderOptionRow(row: PanelOption): VNode {
   const {item, index} = row;
   const isHighlighted = index === highlightedIndex.value;
+  const hasKeyboardRing = isHighlighted && keyboardHighlight.value &&
+    index !== hoveredIndex.value && !(isGrid.value && highlightedCell.value === 'action');
+  const notePress = item.disabled ? undefined : () => { hoveredIndex.value = index; };
   const isSelectAll = item.value === SELECT_ALL_VALUE;
   const isCreate = isCreateValue(item.value);
   const isSelected = isSelectAll ? allEnabledSelected.value : !isCreate && selectedSet.value.has(item.value);
@@ -1064,16 +1085,15 @@ function renderOptionRow(row: PanelOption): VNode {
       : undefined,
     'aria-disabled': item.disabled ? 'true' : undefined,
     onClick: isGrid.value ? undefined : () => handleNavigableToggle(item.value),
-    onMouseenter: isGrid.value ? undefined : () => {
-      combobox.onItemMouseEnter(item, index);
-      keyboardHighlight.value = false;
-    },
+    onPointerdown: isGrid.value ? undefined : notePress,
+    onMouseenter: isGrid.value ? undefined : () => handleOptionEnter(item, index, 'option'),
     ...themed,
     class: [
       themed.class,
       isSelectAll && 'astryx-multi-selector__select-all',
       'astryx-multi-selector__option',
       isHighlighted ? 'astryx-multi-selector__option--highlighted' : null,
+      hasKeyboardRing && 'astryx-multi-selector__option--keyboard-highlighted',
       item.disabled ? 'astryx-multi-selector__option--disabled' : null,
       isGrid.value && 'astryx-multi-selector__grid-row',
     ],
@@ -1083,10 +1103,8 @@ function renderOptionRow(row: PanelOption): VNode {
       role: 'gridcell',
       class: 'astryx-multi-selector__option-cell',
       onClick: () => handleNavigableToggle(item.value),
-      onMouseenter: () => {
-        combobox.onItemMouseEnter(item, index);
-        keyboardHighlight.value = false;
-      },
+      onPointerdown: notePress,
+      onMouseenter: () => handleOptionEnter(item, index, 'option'),
     }, props.indicatorPosition === 'start' ? [mark, label] : [label, mark]),
     h('div', {
       id: combobox.getActionCellId(index),
@@ -1097,10 +1115,7 @@ function renderOptionRow(row: PanelOption): VNode {
         isHighlighted && highlightedCell.value === 'action' && keyboardHighlight.value
           && 'astryx-multi-selector__action-cell--active',
       ],
-      onMouseenter: item.action != null ? () => {
-        combobox.onItemMouseEnter(item, index, 'action');
-        keyboardHighlight.value = false;
-      } : undefined,
+      onMouseenter: item.action != null ? () => handleOptionEnter(item, index, 'action') : undefined,
     }, [isSelectAll || isCreate ? null : toVNodeContent(item.action)]),
   ] : props.indicatorPosition === 'start' ? [mark, label] : [label, mark]);
 }
@@ -1237,6 +1252,8 @@ const rootClasses = computed(() => [
       props.variant === 'input' && !isFocusRingSuppressed.value ? 'ring' : null,
   }),
   'astryx-multi-selector',
+  ...selectorTriggerClasses(size.value, props.variant, inputGroup.value != null, true),
+  inputGroup.value && 'astryx-multi-selector--in-group',
   currentValue.value.length === 0 ? 'astryx-multi-selector--placeholder' : null,
   isEffectivelyReadOnly.value ? 'astryx-multi-selector--readonly' : null,
   props.variant === 'secondary' ? 'astryx-multi-selector--secondary' : null,
@@ -1379,11 +1396,16 @@ defineExpose({el: triggerEl, ...handle});
   .astryx-multi-selector__trigger-icon {
     flex-shrink: 0;
   }
-  .astryx-multi-selector__trigger-icon {
+  .astryx-multi-selector-indicator-icon.astryx-multi-selector__trigger-icon {
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
     transform-origin: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-multi-selector-indicator-icon.astryx-multi-selector__trigger-icon {
+      transition-duration: 0s;
+    }
   }
   .astryx-multi-selector__trigger-icon--open {
     transform: rotate(180deg);
@@ -1522,7 +1544,7 @@ defineExpose({el: triggerEl, ...handle});
     background-color: transparent;
     border-width: 0;
     border-style: none;
-    outline: none;
+    outline-style: none;
   }
   .astryx-multi-selector__option[data-size='sm'] {
     padding: var(--spacing-1);
@@ -1548,6 +1570,12 @@ defineExpose({el: triggerEl, ...handle});
   .astryx-multi-selector__option--highlighted {
     background-color: var(--color-overlay-hover);
   }
+  .astryx-multi-selector__option--keyboard-highlighted {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: calc(-1 * var(--focus-outline-width));
+  }
   .astryx-multi-selector__option--disabled {
     opacity: 0.5;
     color: var(--color-text-disabled);
@@ -1557,25 +1585,9 @@ defineExpose({el: triggerEl, ...handle});
     pointer-events: none;
     display: flex;
     flex-shrink: 0;
+  }
+  .astryx-multi-selector__checkbox-wrap--end {
     margin-inline-start: auto;
-  }
-  .astryx-multi-selector__checkbox {
-    pointer-events: none;
-    display: flex;
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-inner);
-    border-width: var(--border-width);
-    border-style: solid;
-    border-color: var(--color-border-emphasized);
-    color: var(--color-on-accent);
-  }
-  .astryx-multi-selector__checkbox[data-state='checked'] {
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
   }
   .astryx-multi-selector__option-label {
     min-width: 0;
@@ -1612,39 +1624,8 @@ defineExpose({el: triggerEl, ...handle});
     outline-offset: var(--focus-outline-offset);
   }
 
-  /* ---- size token（高度） ------------------------------------------------ */
-  .astryx-multi-selector[data-size='sm'] {
-    height: var(--size-element-sm);
-  }
-  .astryx-multi-selector[data-size='md'] {
-    height: var(--size-element-md);
-  }
-  .astryx-multi-selector[data-size='lg'] {
-    height: var(--size-element-lg);
-  }
-
-  /* ---- itemSizeStyles / selectAllSizeStyles ------------------------------ */
-  .astryx-multi-selector[data-size='sm'] .astryx-multi-selector__option {
-    padding: var(--spacing-1);
-  }
-  .astryx-multi-selector[data-size='md'] .astryx-multi-selector__option {
-    padding-block: var(--spacing-1-5);
-    padding-inline: var(--spacing-2);
-  }
-  .astryx-multi-selector[data-size='lg'] .astryx-multi-selector__option {
-    padding: var(--spacing-2);
-  }
-  .astryx-multi-selector[data-size='sm'] .astryx-multi-selector__select-all {
-    padding-inline: var(--spacing-1);
-    padding-block: var(--spacing-0-5);
-  }
-  .astryx-multi-selector[data-size='md'] .astryx-multi-selector__select-all {
-    padding-inline: var(--spacing-2);
-    padding-block: var(--spacing-1);
-  }
-  .astryx-multi-selector[data-size='lg'] .astryx-multi-selector__select-all {
-    padding-inline: var(--spacing-2);
-    padding-block: var(--spacing-1);
+  .astryx-multi-selector.astryx-multi-selector--in-group {
+    padding-block: 0;
   }
 
   /* ---- InputGroup 与触发器聚焦 ---- */

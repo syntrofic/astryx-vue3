@@ -31,11 +31,13 @@ afterEach(() => {
 });
 
 describe('Tooltip (SSR)', () => {
-  it('renders the text trigger with tabindex, describedby and the marker only', async () => {
+  it('renders the text trigger with tabindex, describedby and the initial hidden description', async () => {
     const html = await renderSSR({content: 'Helpful text'});
     expect(html).toContain('tabindex="0"');
     expect(html).toContain('aria-describedby="_R_');
     expect(html).toContain('Hover me');
+    expect(html).toContain('data-astryx-tooltip-description');
+    expect(html).toContain('Helpful text');
     expect(html).toContain('<template');
     expect(html).not.toContain('role="tooltip"');
     expect(html).not.toContain('astryx-tooltip"');
@@ -88,8 +90,11 @@ describe('Tooltip (client)', () => {
     const trigger = document.body.querySelector<HTMLElement>('span') ?? null;
     expect(trigger).not.toBeNull();
     trigger?.dispatchEvent(new MouseEvent('mouseenter' as never));
-    // 层常驻但尚未到 hover 延迟：仍在 DOM 且隐藏。
-    expect(layerEl()).not.toBeNull();
+    const id = trigger!.getAttribute('aria-describedby')!;
+    const copy = document.getElementById(id);
+    expect(copy?.hidden).toBe(true);
+    expect(copy?.textContent).toBe('Helpful text');
+    expect(layerEl()).toBeNull();
     expect(layerShown(layerEl())).toBe(false);
 
     await vi.advanceTimersByTimeAsync(200);
@@ -99,6 +104,8 @@ describe('Tooltip (client)', () => {
     expect(layer?.getAttribute('role')).toBe('tooltip');
     expect(layer?.getAttribute('popover')).toBe('manual');
     expect(layer?.textContent).toContain('Helpful text');
+    expect(copy?.isConnected).toBe(false);
+    expect(layer?.contains(document.getElementById(id))).toBe(true);
     expect(layerShown(layer)).toBe(true);
 
     trigger?.dispatchEvent(new MouseEvent('mouseleave' as never));

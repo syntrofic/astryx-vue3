@@ -1,29 +1,7 @@
-/*
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * 移植自 @astryxdesign/core@0.7.17：
- *   src/Layout/container.stylex.ts（container() / themeDefaultStyles）
- *   src/Layout/containerBlockBleed.stylex.ts（containerBlockBleedStyles.publish）
- *   src/Layout/containerCorners.stylex.ts（containerCornerStyles.fromHostRadius / publish）
- *   src/Layout/padding.stylex.ts（containerPadding*VarStyles / layoutPadding*Styles）
- *
- * @file container.css
- * @output Card 的容器 padding / 圆角 / 出血变量机制（根元素上的 CSS 自定义属性）
- * @position 官方 Card.tsx 通过 `container(...)` + `containerCornerStyles.*` 等
- *   **从 Layout 共享模块**取得这些声明；它们不在 Card.tsx 自身的 `stylex.create` 里。
- *   parity:css 的官方声明集只抽取组件目录自身（`src/Card/`），若把这些声明放进
- *   Card.vue 的 <style> 会被判为「多余属性」❌，所以按独立 CSS 文件提供
- *   （与 Section/container.css 同一做法），由 index.ts 引入。
- *   共享 Layout 模块补齐 `container.stylex.ts` / `containerCorners.stylex.ts` 后，
- *   本文件应迁移过去（届时 Card.vue 改为从 Layout 公开导出取声明）。
- *
- * 为什么需要这些声明：Card 的内边距不是直接写 `padding: <token>`，而是
- *   `--container-padding-*` 变量（供内部 Layout / 全出血子组件读取）+
- *   `padding-*: var(--container-padding-*)`。主题可通过 `--astryx-card-padding*`
- *   令牌重写默认内边距；显式 `padding` prop 覆盖为 `--spacing-N` 令牌。
- *
- * 选择器说明：容器变量集用 `.astryx-card` + 修饰类（0,2,0），确保不依赖样式表
- * 加载顺序压过基础单类规则。所有类名都是内部类（parity 归一化忽略）。
+/* Copyright (c) Meta Platforms, Inc. and affiliates.
+ * Card padding and block bleed from Astryx Core 0.7.23 Layout/container.stylex.ts
+ * and Layout/containerBlockBleed.stylex.ts. Card and Dialog share the radius
+ * publisher in Layout/containerCorners.css.
  */
 
 @layer astryx-base {

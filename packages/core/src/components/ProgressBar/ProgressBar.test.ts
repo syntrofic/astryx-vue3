@@ -70,17 +70,13 @@ describe('ProgressBar — SSR 与 aria 值属性', () => {
     expect(html).toContain(`data-variant="${variant}"`);
   });
 
-  it('确定模式填充：内联 --_progress-bar-fill + touch 变量（官方 SSR 初值）', async () => {
+  it('确定模式填充：SSR 仅写入进度百分比', async () => {
     const html = await renderSsr({value: 75, label: 'Upload'});
-    for (const declaration of [
-      '--_progress-bar-fill:75%',
-      '--_progress-bar-move:0ms',
-      '--_progress-bar-curve:cubic-bezier(0, 0, 1, 1)',
-      '--_progress-bar-flip:0',
-      '--_progress-bar-min:16px',
-    ]) {
-      expect(html).toContain(declaration);
-    }
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    const fill = root.querySelector<HTMLElement>('.astryx-progress-bar__fill')!;
+    expect(fill.style.getPropertyValue('--_progress-bar-fill')).toBe('75%');
+    expect(fill.style.length).toBe(1);
     // 填充不直接内联 width（transform 滑动）
     expect(html).not.toContain('width:75%');
   });
@@ -214,16 +210,17 @@ describe('ProgressBar — attrs / xstyle / 响应式', () => {
     expect(root.style.getPropertyValue('margin-top')).toBe('4px');
   });
 
-  it('value 响应式更新：填充变量与 move 时长同步', async () => {
+  it('value 响应式更新：更新填充百分比，切换指针不重置进度', async () => {
     const wrapper = mount(ProgressBar, {props: {value: 20, label: 'X'}});
     const fill = wrapper.find('.astryx-progress-bar__fill').element as HTMLElement;
     expect(fill.style.getPropertyValue('--_progress-bar-fill')).toBe('20%');
-    expect(fill.style.getPropertyValue('--_progress-bar-move')).toBe('0ms');
+    expect(fill.style.getPropertyValue('--_progress-bar-move')).toBe('');
     await wrapper.setProps({value: 80});
     expect(fill.style.getPropertyValue('--_progress-bar-fill')).toBe('80%');
-    // 0.6 × 1000ms × 1000 / 1000 = 600ms
-    expect(fill.style.getPropertyValue('--_progress-bar-move')).toBe('600ms');
-    expect(fill.style.getPropertyValue('--_progress-bar-flip')).toBe('1');
+    expect(fill.style.length).toBe(1);
+    await wrapper.setProps({value: 0});
+    expect(fill.style.getPropertyValue('--_progress-bar-fill')).toBe('0%');
+    wrapper.unmount();
   });
 });
 
@@ -253,13 +250,11 @@ describe('ProgressBar — 样式契约（SFC <style> 字符串）', () => {
 
   it('RTL / pointer:coarse / forced-colors / reduced-motion 分支保留官方值', () => {
     expect(SFC_SOURCE).toContain('transform: translateX(calc(100% - var(--_progress-bar-fill, 0%)));');
-    expect(SFC_SOURCE).toContain('@media (pointer: coarse)');
     expect(SFC_SOURCE).toContain('@media (forced-colors: active)');
     expect(SFC_SOURCE).toContain('@media (prefers-reduced-motion: reduce)');
-    expect(SFC_SOURCE).toContain('--_progress-bar-move, 0ms');
-    expect(SFC_SOURCE).toContain(
-      'transition-duration: calc(var(--_progress-bar-move, 0ms) * var(--_astryx-motion-tempo, 1));',
-    );
+    expect(SFC_SOURCE).toContain('transition-duration: calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)));');
+    expect(SFC_SOURCE).not.toContain('--_progress-bar-move');
+    expect(SFC_SOURCE).not.toContain('--_progress-bar-min');
     expect(SFC_SOURCE).toContain('outline-color: GrayText;');
   });
 

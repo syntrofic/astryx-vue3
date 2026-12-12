@@ -791,7 +791,7 @@ defineExpose({
     padding-inline: var(--spacing-4);
     border-width: var(--border-width);
     border-style: dashed;
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     border-radius: var(--radius-element);
     background-color: var(--color-background-surface);
     transition-property: border-color, box-shadow, background-color;
@@ -837,7 +837,7 @@ defineExpose({
   .astryx-file-input__dropzone-disabled {
     cursor: default;
     opacity: 0.5;
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
   }
 
   .astryx-file-input__dropzone-disabled:focus-within {
@@ -853,11 +853,11 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    padding-block: var(--spacing-1);
+    padding-block: max(0px, calc((var(--size-element-md) - var(--text-body-size) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
     padding-inline: var(--spacing-2);
     border-width: var(--border-width);
     border-style: solid;
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     border-radius: var(--radius-element);
     background-color: var(--color-background-surface);
     transition-property: border-color, box-shadow;
@@ -865,8 +865,15 @@ defineExpose({
     transition-timing-function: var(--ease-standard);
     box-shadow: none;
     cursor: pointer;
-    height: var(--size-element-md);
     outline: none;
+  }
+
+  @media (pointer: coarse) {
+    @supports (-webkit-touch-callout: none) {
+      .astryx-file-input__compact {
+        padding-block: max(0px, calc((var(--size-element-md) - max(1rem, var(--text-body-size)) * var(--text-body-leading) - 2 * var(--border-width)) / 2));
+      }
+    }
   }
 
   .astryx-file-input__compact:focus-within {
@@ -896,7 +903,7 @@ defineExpose({
   .astryx-file-input__compact-disabled {
     cursor: default;
     opacity: 0.5;
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
   }
 
   .astryx-file-input__compact-disabled:focus-within {

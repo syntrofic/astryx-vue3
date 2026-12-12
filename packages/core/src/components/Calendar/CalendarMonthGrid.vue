@@ -72,7 +72,7 @@
 
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/Calendar/Calendar.tsx MonthGrid（855-1279 行）
+// 移植自 @astryxdesign/core@0.7.23 src/Calendar/Calendar.tsx MonthGrid
 
 /**
  * @file CalendarMonthGrid.vue

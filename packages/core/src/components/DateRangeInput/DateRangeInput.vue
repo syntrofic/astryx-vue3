@@ -92,10 +92,10 @@
  * @file DateRangeInput.vue
  * @input props：label/description/optional/required/disabled、value|defaultValue、
  *   min/max/dateConstraints/maxRangeSpan/minRangeSpan、presets、hasClear、
- *   size/status/statusVariant/width、numberOfMonths/weekStartsOn/calendar
+ *   size/status/statusVariant/width、numberOfMonths/weekStartsOn/calendar/presentation
  * @output Field 外壳 + 视觉控件盒 `.astryx-date-range-input`
  *   （`data-size`/`data-status`/`data-disabled`）+ 日历切换按钮 + 范围触发器
- *   + 清除按钮 + Spinner + 状态图标 + 弹出层（预设区间 + 双月 range 日历）
+ *   + 清除按钮 + Spinner + 状态图标 + 弹出日历或底部面板
  * @position Tier 3 输入控件：单标签下的日期范围选择。
  *
  * 受控/非受控（ADR-5 + docs/02 §4）：`value` 提供即受控；同时接受
@@ -757,15 +757,12 @@ defineExpose({
 
   /* 官方 sizeStyles.{sm,md,lg} */
   .astryx-date-range-input[data-size='sm'] {
-    height: var(--size-element-sm);
     min-width: 180px;
   }
   .astryx-date-range-input[data-size='md'] {
-    height: var(--size-element-md);
     min-width: 180px;
   }
   .astryx-date-range-input[data-size='lg'] {
-    height: var(--size-element-lg);
     min-width: 180px;
   }
 }

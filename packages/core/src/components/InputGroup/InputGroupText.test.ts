@@ -43,7 +43,7 @@ describe('InputGroupText — SSR 结构与方向判定', () => {
 
   it('纯文本无 RTL → <span dir="ltr"> 包裹（unicode-bidi isolate 语义）', async () => {
     const html = await renderSsr('https://');
-    expect(html).toContain('<span dir="ltr">https://</span>');
+    expect(html).toContain('<span dir="ltr" class="astryx-text__page-align">https://</span>');
   });
 
   it('纯文本含 RTL → 不加 dir（保留页面方向）', async () => {
@@ -54,7 +54,7 @@ describe('InputGroupText — SSR 结构与方向判定', () => {
 
   it('纯数字文本 → dir=ltr', async () => {
     const html = await renderSsr('123');
-    expect(html).toContain('<span dir="ltr">123</span>');
+    expect(html).toContain('<span dir="ltr" class="astryx-text__page-align">123</span>');
   });
 
   it('富节点（元素）→ 不加 dir（方向由调用方标注）', async () => {
@@ -91,7 +91,7 @@ describe('InputGroupText — 样式契约', () => {
       'unicode-bidi: isolate;',
       'white-space: nowrap;',
       'border-style: solid;',
-      'border-color: var(--color-border-emphasized);',
+      'border-color: var(--color-border-control);',
       'margin-inline-start: calc(-1 * var(--border-width));',
       'border-start-start-radius: var(--radius-element);',
       'border-start-end-radius: var(--radius-element);',

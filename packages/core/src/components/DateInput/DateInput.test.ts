@@ -881,8 +881,11 @@ describe('DateInput — statusVariant=tooltip / disabledMessage（Tooltip 表面
     });
     expect(html).toContain('astryx-input-clear-button');
     expect(html).toContain('aria-label="Clear Event date"');
-    // 可见 tooltip 恒为 "Clear"；与可访问名不同 → aria-describedby 连线。
-    expect(html).toMatch(/aria-describedby="[^"]+"/);
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    const clear = root.querySelector('.astryx-input-clear-button')!;
+    expect(clear.getAttribute('aria-label')).toBe('Clear Event date');
+    expect(clear.hasAttribute('aria-describedby')).toBe(false);
   });
 
   it('detached → 状态图标不渲染（消息框自带图标）', async () => {

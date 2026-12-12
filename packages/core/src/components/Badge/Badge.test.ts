@@ -73,11 +73,12 @@ describe('Badge — SSR 结构与 data 属性', () => {
     expect(html).not.toContain('astryx-badge--has-label');
   });
 
-  it('无强 RTL 字符的标签 dir="ltr"；强 RTL 标签不输出 dir（官方 textDirectionProps）', async () => {
+  it('按单向标签设置方向，双向混排继承容器方向', async () => {
     expect(await renderSsr({label: '+3'})).toContain('dir="ltr"');
     expect(await renderSsr({label: '@alice'})).toContain('dir="ltr"');
     const rtl = await renderSsr({label: 'مرحبا'});
-    expect(rtl).not.toContain('dir=');
+    expect(rtl).toContain('dir="rtl"');
+    expect(await renderSsr({label: 'Report שלום'})).not.toContain('dir=');
     expect(rtl).toContain('>مرحبا</span>');
   });
 

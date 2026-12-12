@@ -71,7 +71,8 @@
 import '../Layout/tabListEdge.css';
 import {useSize} from '../SizeContext';
 import {computed, onMounted, onUpdated, provide, reactive, shallowRef, useAttrs, watch} from 'vue';
-import {cx, observeResize, themeProps, toStyle, type XStyle} from '../../utils';
+import {observeResizeAfterLayout} from '../../utils/sharedResizeObserver';
+import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {createDevWarnings} from '../../composables/devWarning';
 import {isRtlElement} from '../../composables/isRtlElement';
 import {isElement, isHTMLElement} from '../../composables/nodeType';
@@ -173,7 +174,11 @@ watch(() => props.value, (value, _oldValue, onCleanup) => {
 }, {flush: 'post'});
 
 watch([wrapperEl, hasScroll], ([wrapper, enabled], _previous, onCleanup) => {
-  if (wrapper && enabled) onCleanup(observeResize(wrapper, revealSelectedTab));
+  if (!wrapper || !enabled) return;
+  // Avoid synchronously measuring the strip during the mount commit.
+  const stop = observeResizeAfterLayout(wrapper, revealSelectedTab);
+  if (stop) onCleanup(stop);
+  else revealSelectedTab();
 }, {flush: 'post'});
 
 function scrollByPage(direction: -1 | 1): void {
@@ -410,15 +415,13 @@ defineExpose({el: wrapperEl});
     margin-top: calc(-1 * (var(--_tab-strip-bleed)));
     padding-bottom: max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)));
     margin-bottom: calc(-1 * (max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)))));
-    padding-inline: var(--_tab-strip-bleed);
-    margin-inline: calc(-1 * (var(--_tab-strip-bleed)));
     mask-image: none;
     transition-property: mask-image;
     transition-duration: var(--duration-medium);
     transition-timing-function: var(--ease-standard);
   }
 
-  .astryx-tab-strip--scroll:has(:focus-visible) {
+  .astryx-tab-strip--scroll:has(:focus-visible:not([data-tab-value], [data-tab-menu])) {
     --_tab-strip-bleed: calc(var(--focus-outline-width) + var(--focus-outline-offset));
   }
 

@@ -76,7 +76,7 @@ function rootBindings() {
     flex-shrink: 0;
     border-width: var(--border-width);
     border-style: solid;
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     margin-inline-start: calc(-1 * var(--border-width));
     border-start-start-radius: 0;
     border-end-start-radius: 0;

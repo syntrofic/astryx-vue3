@@ -70,7 +70,7 @@ Vue 版：
 | --- | --- | --- |
 | `CheckboxIndicator.styles.box` | `.astryx-checkbox-indicator` | border-width/style/radius-inner、transition（`--duration-fast` / `--ease-standard`，reduced-motion `0s`） |
 | `boxSizeStyles.sm/md` | `[data-size='sm'/'md']` | 20×20 / 24×24 |
-| `CheckboxIndicator.styles.unchecked` | `:not([data-checked])` | color accent；border `--color-border-emphasized`；bg `--color-background-surface`；hover `color-mix(…, --color-tint-hover 20%/5%)` |
+| `CheckboxIndicator.styles.unchecked` | `:not([data-checked])` | color accent；border `--color-border-control`；bg `--color-background-surface`；hover `color-mix(…, --color-tint-hover 20%/5%)` |
 | `CheckboxIndicator.styles.checked` | `[data-checked='checked']`、`[data-checked='indeterminate']` | color on-accent；border/bg accent；hover 15% |
 | `CheckboxIndicator.styles.disabled` | `[data-disabled='disabled']` | opacity 0.5；border `--color-border`（含 hover 覆盖） |
 | `CheckboxIndicator.styles.disabledUnchecked` | `[data-disabled='disabled']:not([data-checked])` | bg `--color-background-muted`（含 hover 覆盖） |

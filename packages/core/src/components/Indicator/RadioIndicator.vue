@@ -126,7 +126,7 @@ function hasChildren(): boolean {
 
   /* styles.unchecked：空圈 */
   .astryx-radio-indicator:not([data-checked]) {
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     background-color: var(--color-background-surface);
   }
 
@@ -155,7 +155,7 @@ function hasChildren(): boolean {
      不需要）。禁用覆盖规则各多一个 data 属性/:not()，特异性因此仍高一级。 */
   @media (hover: hover) {
     .astryx-radio-indicator:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
-      border-color: color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%);
+      border-color: color-mix(in srgb, var(--color-border-control), var(--color-tint-hover) 20%);
       background-color: color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%);
     }
     .astryx-radio-indicator[data-checked='checked']:where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {

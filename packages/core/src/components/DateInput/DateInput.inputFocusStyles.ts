@@ -14,7 +14,7 @@
  *   parity:css 记为「多余属性」（与 `DateInput.popoverStyles.ts` 同一处理）。
  * - 官方 `stylex.props(inputWrapperStyles.base, …, inputDisabledFocusStyles.
  *   inputFocusRing, …)` 中 ring 在 base **之后**：忙碌/禁用字段默认
- *   `box-shadow: none`、边框回 `--color-border-emphasized`，只有
+ *   `box-shadow: none`、边框回 `--color-border-control`，只有
  *   `:has(input:focus)` 才画 accent-muted 环。Vue 的共享类（Field/inputStyles.css）
  *   是单类选择器，会被 base 的 `:focus-within`（0,2,0）与
  *   `:hover:not(:focus-within)`（0,3,0）反压（L5 交互态实测）。
@@ -27,7 +27,7 @@ const STYLE_ID = 'astryx-date-input-input-focus-styles';
 
 const INPUT_FOCUS_STYLES = `@layer astryx-base {
   .astryx-date-input.astryx-date-input.astryx-field-input__box.astryx-field-input__ring--input-focus:not(:has(input:focus)) {
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     box-shadow: none;
   }
 

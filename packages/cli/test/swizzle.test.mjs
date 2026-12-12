@@ -49,6 +49,7 @@ test('offline swizzle reproduces workspace bytes, checks source integrity and pr
     return {status, ...result};
   };
   assert.deepEqual((await invoke('--list')).data, ['CodeBlock']);
+  assert.deepEqual((await invoke('--list', '--package', '@astryxdesign/core')).data, ['CodeBlock']);
   const plan = await invoke('CodeBlock', '--output', 'local', '--plan');
   assert.equal(plan.status, 0);
   assert.equal(plan.data.filesCopied, 0);

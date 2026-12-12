@@ -1858,7 +1858,7 @@ defineExpose({
     inset: 0;
   }
   .astryx-tokenizer__sheet-trigger--disabled {
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control);
     color: GrayText;
   }
   @media (forced-colors: active) {

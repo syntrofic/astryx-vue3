@@ -20,6 +20,14 @@ export type SelectableCardGroupProps = GroupOptions & (
   | {type: 'multiple'; value: readonly string[]; onChange: (value: string[]) => void}
 );
 
+/** Accept the previous Lab selectionMode spelling during migration. */
+export type CompatibleGroupProps = GroupOptions & (
+  | {type?: 'single'; selectionMode?: 'single'; value: string | null; onChange: (value: string) => void}
+  | {type: 'singleClearable'; selectionMode?: never; value: string | null; onChange: (value: string | null) => void}
+  | (({type: 'multiple'; selectionMode?: never} | {type?: never; selectionMode: 'multiple'}) &
+     {value: readonly string[]; onChange: (value: string[]) => void})
+);
+
 export interface SelectableCardGroupItemProps extends Omit<SelectableCardProps, 'isSelected' | 'value'> {
   value: string;
 }

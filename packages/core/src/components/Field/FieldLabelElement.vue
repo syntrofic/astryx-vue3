@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/Field/FieldLabel.tsx 的 label 元素分支
+// 移植自 @astryxdesign/core@0.7.23 src/Field/FieldLabel.tsx 的 label 元素分支
 
 /**
  * @file FieldLabelElement.vue（内部件）
@@ -98,9 +98,7 @@ defineExpose({el: labelEl});
     font-family: var(--font-family-body);
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);
-    /* 系统字体里 500 字重常缺失会被解析为 regular；semibold 保证 label 始终
-       比 description 更重。 */
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-medium);
     color: var(--color-text-primary);
     cursor: pointer;
   }

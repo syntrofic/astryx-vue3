@@ -191,6 +191,7 @@ import {
   inputStatusFocusWithinStyles,
   inputStatusHoverShadowStyles,
   inputWrapperStyles,
+  inputRowSizeStyles,
   useResolvedRequired,
   type FieldProps,
 } from '../Field';
@@ -415,6 +416,7 @@ const wrapperClass = computed(() =>
     inputWrapperStyles.base,
     inputWrapperStyles.textField,
     `astryx-date-input--size-${size.value}`,
+    inputRowSizeStyles[size.value],
     isDisabled.value && inputWrapperStyles.disabled,
     isEffectivelyDisabled.value && inputDisabledFocusStyles.inputFocusRing,
     fieldStatus.value &&
@@ -744,15 +746,12 @@ defineExpose({
 @layer astryx-base {
   /* 官方 DateInput.tsx sizeStyles.sm/md/lg */
   .astryx-date-input--size-sm {
-    height: var(--size-element-sm);
     min-width: 180px;
   }
   .astryx-date-input--size-md {
-    height: var(--size-element-md);
     min-width: 180px;
   }
   .astryx-date-input--size-lg {
-    height: var(--size-element-lg);
     min-width: 180px;
   }
 

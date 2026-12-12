@@ -1,6 +1,6 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts" generic="T">
-import {computed, defineComponent, h, nextTick, ref, useAttrs, useId, type PropType, type VNodeChild} from 'vue';
+import {computed, defineComponent, h, provide, ref, useAttrs, useId, watch, type PropType, type VNodeChild} from 'vue';
 import {provideSize} from '@syntrofic/core';
 import {Button} from '@syntrofic/core/Button';
 import {EmptyState} from '@syntrofic/core/EmptyState';
@@ -11,17 +11,22 @@ import {IconButton} from '@syntrofic/core/IconButton';
 import {Icon} from '@syntrofic/core/Icon';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {List, ListItem} from '@syntrofic/core/List';
-import {themeProps, toStyle} from '@syntrofic/core/utils';
+import {FormLayoutContext, useFormLayoutContext} from '@syntrofic/core/FormLayout';
+import {isFocusDetached, themeProps, toStyle} from '@syntrofic/core/utils';
 import type {ListInputColumn, ListInputProps} from './types';
 
 defineOptions({inheritAttrs: false});
-const props = withDefaults(defineProps<ListInputProps<T>>(), {itemName: 'item'});
+const props = defineProps<ListInputProps<T>>();
 const root = ref<HTMLDivElement | null>(null);
 defineExpose({el: root});
 const animatedLayout = useAnimatedLayout({containerRef: root});
 provideSize('md');
 const announce = useAnnounce();
 const t = useTranslator();
+const itemName = computed(() => props.itemName ?? t('@astryx.listInput.defaultItemName'));
+const outerLayout = useFormLayoutContext();
+const cellLayout = computed(() => outerLayout.value.direction === 'vertical'
+  ? outerLayout.value : {...outerLayout.value, direction: 'vertical' as const});
 const reveal = useContainerReveal();
 const revealControls = reveal.getContentRevealProps({isLayoutPreserved: true});
 type ItemKey = ReturnType<ListInputProps<T>['getItemKey']>;
@@ -55,12 +60,15 @@ const removeIcon = () => h(Icon, {icon: 'close', size: 'sm'});
 
 const RenderCell = defineComponent({
   props: {render: {type: Function as PropType<() => VNodeChild>, required: true}},
-  setup(props) { return () => props.render(); },
+  setup(props) {
+    provide(FormLayoutContext, cellLayout);
+    return () => props.render();
+  },
 });
 function renderCell(item: T, index: number, column: ListInputColumn<T>) {
   return column.renderInput({
     item, index, label: index === 0 ? column.header : t('@astryx.listInput.fieldLabelWithPosition', {
-      header: column.header, itemName: props.itemName, position: index + 1, total: props.value.length,
+      header: column.header, itemName: itemName.value, position: index + 1, total: props.value.length,
     }),
     isLabelHidden: true, isDisabled: Boolean(locked.value), isLoading: props.isLoading ?? false,
     status: props.getFieldStatus?.(item, column.key, index), statusVariant: 'tooltip',
@@ -80,7 +88,7 @@ function record(key: ItemKey) {
     .find(element => element.dataset.listInputRow === String(key));
 }
 function addElement() { return root.value?.querySelector<HTMLElement>('button[data-list-input-add]'); }
-function focusAdd() { addElement()?.focus(); }
+
 
 /** Keep the Add control near its pointer location while outer scrollports have room. */
 function preserveAddPosition(button: HTMLElement, previousTop: number) {
@@ -97,34 +105,78 @@ function preserveAddPosition(button: HTMLElement, previousTop: number) {
   view.scrollBy({top: button.getBoundingClientRect().top - previousTop, behavior: 'instant'});
 }
 
-async function add(event: MouseEvent) {
+// A controlled owner can apply a request later or commit several together.
+// Wait for that row's own key to appear/disappear before moving focus.
+interface PendingChange {
+  type: 'add' | 'remove';
+  index: number;
+  neighbor?: string;
+  focusedBefore: Element | null;
+  previousTop?: number;
+}
+const pending = new Map<string, PendingChange>();
+function requestChange(key: string, change: PendingChange) {
+  pending.delete(key);
+  pending.set(key, change);
+  // The pointer anchor is only valid during a synchronous update.
+  if (change.previousTop != null) setTimeout(() => { change.previousTop = undefined; }, 0);
+}
+
+watch(records, current => {
+  if (!pending.size || !root.value) return;
+  const keys = current.map(record => String(record.key));
+  let applied: {key: string; change: PendingChange} | undefined;
+  for (const [key, change] of pending) {
+    const adding = change.type === 'add';
+    if (keys.includes(key) !== adding) continue;
+    pending.delete(key);
+    announce(t(adding ? '@astryx.listInput.announceAdded' : '@astryx.listInput.announceRemoved', {
+      itemName: itemName.value, position: (adding ? keys.indexOf(key) : change.index) + 1,
+    }));
+    applied = {key, change};
+  }
+  if (!applied) return;
+  const {key, change} = applied;
+  const doc = root.value.ownerDocument;
+  if (doc.activeElement !== change.focusedBefore && !isFocusDetached(doc)) return;
+  const button = addElement();
+  let target: HTMLElement | undefined;
+  if (change.type === 'add') {
+    if (button && change.previousTop != null) preserveAddPosition(button, change.previousTop);
+    const controls = record(key)?.querySelectorAll<HTMLElement>(
+      '[data-list-input-cell] :is(input, select, textarea, button, [tabindex]:not([tabindex="-1"]))',
+    );
+    target = Array.from(controls ?? []).find(control => !control.matches('.astryx-list-item__reorder-handle'));
+  } else if (change.neighbor != null) {
+    const fallback = keys[Math.min(change.index, keys.length - 1)];
+    const row = record(change.neighbor) ?? (fallback == null ? undefined : record(fallback));
+    target = row?.querySelector<HTMLElement>('[data-list-input-remove]') ?? undefined;
+  }
+  (target ?? button)?.focus({preventScroll: change.previousTop != null});
+}, {flush: 'post'});
+
+function add(event: MouseEvent) {
   if (locked.value || maxReached.value) return;
-  const previousTop = event.detail > 0 ? addElement()?.getBoundingClientRect().top : undefined;
   const item = props.createItem();
   const index = props.value.length;
+  requestChange(String(props.getItemKey(item)), {
+    type: 'add', index, focusedBefore: root.value?.ownerDocument.activeElement ?? null,
+    previousTop: event.detail > 0 ? addElement()?.getBoundingClientRect().top : undefined,
+  });
   props.onChange([...props.value, item], {type: 'add', item, index});
-  await nextTick();
-  const row = record(props.getItemKey(item));
-  if (!row) return;
-  const button = addElement();
-  if (button && previousTop != null) preserveAddPosition(button, previousTop);
-  row.querySelector<HTMLElement>('[data-list-input-cell] input:not([disabled]), [data-list-input-cell] button:not([disabled]), [data-list-input-cell] select:not([disabled]), [data-list-input-cell] textarea:not([disabled]), [data-list-input-cell] [tabindex="0"]')?.focus({preventScroll: previousTop != null});
-  announce(t('@astryx.listInput.announceAdded', {itemName: props.itemName, position: index + 1}));
 }
-async function remove(key: ItemKey) {
+function remove(key: ItemKey) {
   if (locked.value) return;
-  const index = props.value.findIndex(item => props.getItemKey(item) === key);
+  const index = props.value.findIndex(item => String(props.getItemKey(item)) === String(key));
   if (index < 0) return;
   const item = props.value[index]!;
   const next = props.value.filter((_, i) => index !== i);
   const neighbor = next[Math.min(index, next.length - 1)];
+  requestChange(String(key), {
+    type: 'remove', index, focusedBefore: root.value?.ownerDocument.activeElement ?? null,
+    neighbor: neighbor == null ? undefined : String(props.getItemKey(neighbor)),
+  });
   props.onChange(next, {type: 'remove', item, index});
-  await nextTick();
-  if (record(key)) return;
-  const target = neighbor === undefined ? undefined : record(props.getItemKey(neighbor))?.querySelector<HTMLElement>('[data-list-input-remove]');
-  if (target) target.focus();
-  else focusAdd();
-  announce(t('@astryx.listInput.announceRemoved', {itemName: props.itemName, position: index + 1}));
 }
 </script>
 

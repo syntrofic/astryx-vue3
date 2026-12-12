@@ -1,5 +1,15 @@
 # Table 一致性报告
 
+## Astryx 0.7.23 复核
+
+- 筛选插件的 `searchConfig` 使用完整 `PowerSearchConfig`，只有内嵌模式调整列宽。弹层筛选使用 `IconButton`，触摸区域可以伸出表头。
+- 排序表头与图标按钮共用列名。按钮描述给出下一步动作和多列优先级。标签可点击，鼠标点击内边距、调整列宽、选中文本和操作子控件均不触发排序。
+- 展开的数据行在服务端输出 `--_table-open-row-divider-width: 0px`，分隔线移至详情行下方。树展开按钮挂载后跟踪直接子行，卸载时释放观察器。
+- Lab 对应扩展提供异步详情、异步子树、服务端分页、预取、双轴窗口和测量行高。异步用例验证请求取消、折叠、重试、缓存与数据重置。
+- 本次样式核对覆盖 133 个键，无缺失或多余属性。35 个键带警告，其中 29 个仍存在声明占位。浏览器拖拽、惯性滚动和跨主题像素结果仍需独立验证。
+
+## 历史移植记录
+
 - 官方来源：`packages/core/src/Table/Table.tsx`（456 行）+ `BaseTable.tsx`（1324 行）
   + `columnUtils.ts`（430 行）+ `plugins/*`（约 11900 行）+ `Table.doc.mjs`
   + 窗口化依赖：`plugins/virtualization/*`（1186 行）、`src/virtualization/*`（1041 行）、
@@ -139,14 +149,14 @@ SSR 和 hydration 首帧按 `initialViewportHeight` / `initialViewportWidth` 规
 2. 滚动区域：粗指针渐隐已支持共享 inset/length 变量、RTL、键盘焦点和强制颜色门控；固定列对应边缘由阴影提示，关闭该侧渐隐。
 3. 插件样式：`__vendor-*` 声明级 vendor（见 §2），插件渲染 DOM 后应迁移。
 4. selection：数据行独立订阅选择快照。使用稳定插件和响应式配置时，选择变化只更新涉及的行与全选控件。调用方重建插件对象时，Vue 仍重新应用插件。
-5. sort：使用主题 `table-sort-indicator`、原生表头按钮、可读排序优先级、懒求值菜单；多列 Shift 切换保留既有优先顺序，after 保留为相邻槽。
+5. sort：使用主题 `table-sort-indicator`、表头 IconButton、可读排序优先级、懒求值菜单；多列 Shift 切换保留既有优先顺序，after 保留为相邻槽。
 6. pagination：复用 Pagination 及其页大小 Selector。分页控件位于滚动容器外，支持 pages/count/compact/dots、上方和下方定位、已知及游标总数；双分页有分别命名的导航地标。2026-11-26 对齐：`variant='none'` 不再早退（官方仍渲染 wrapper + `<nav>`，内容由 Pagination 决定）；`totalItems/totalPages <= 0` 由 Pagination 自身守卫（官方 plugin 层不挡）；移除 Vue 额外加的 VisuallyHidden 页码播报（官方无此元素，播报走 Pagination 的 `useAnnounce`）。
 7. columnResize：已接分隔符、拖拽、键盘、多列联动和滚动提示门控。
 8. stickyColumns：窗口化固定段接入滚动、共享 resize 订阅及 RTL 边缘阴影。每侧仅末端固定列绘制阴影。固定列以伪元素重绘行底色和折叠分隔线。
 9. groupedRows：真实跨列表头、可访问折叠按钮、固定标题及自定义内容已接入。合成标题使用专用标记，通用字段读取返回空字符串。tree 支持可延迟加载的行、全树展开、祖先循环保护和独立的同级排序。原生披露按钮随 DOM 变化更新直接子行 ID 引用。rowExpansion 使用官方列键、可访问列标题、空白行名回退、RTL 菜单图标、主题图标、可选行点击、面板配色和真实 colspan。展开与收起已接 animatedLayout。详情面板入场，收起后相邻行回移，滚动容器暂时保留收起高度。列分隔线模式即时更新。减少动态效果时取消位移动画，粗指针开启使用淡入。数据行独立订阅展开状态，面板继承展开行生效的下边缘。滑动期间临时接管折叠边缘，包括相邻行和行组的分隔线。
    详情行在共享布局批次中读取折叠边，开始滑动后仅跟踪实际移动的行，按它们的完成信号撤销临时分隔线和高度占位。
 10. infiniteScroll：使用 IntersectionObserver 观察哨兵，保留手动加载命令。请求进行中去重，失败暂停自动重试，数据耗尽后将焦点交还滚动区域。还有更多数据时，窗口化表格使用未知总行数的 ARIA 标志。
-11. filtering：已接弹层 Apply/Reset 和内嵌即时筛选，并返回可供 PowerSearch 使用的类型化筛选项。2026-11-26 对齐：`searchConfig` 改为必填（官方 `UseTableFilteringConfig` 要求；类型仍放宽为 `PowerSearchConfigLike`），删除多余的 `position` 字段（官方无此配置）。
+11. filtering：已接弹层 Apply/Reset 和内嵌即时筛选，并返回可供 PowerSearch 使用的类型化筛选项。2026-11-26 对齐：`searchConfig` 改为必填（官方 `UseTableFilteringConfig` 要求；0.7.23 采用完整 `PowerSearchConfig`），删除多余的 `position` 字段（官方无此配置）。
 12. contextMenuActions：表头和正文单元格均已接入 ContextMenu，支持分组和延后求值。正文触发器承接整格和密度内边距，表头触发器以内层静态定位让单元格接管光标锚点与列宽手柄。实际右键覆盖与粘滞列联动待浏览器验收。
 13. `transformTableContext` 与自定义 `scrollWrapper` 已接线。插件 `renderState` 已订阅，加载期间暂停空占位。
 14. `useBaseTablePlugins`：2026-11-26 补齐官方两件套——合并结果经 `internByIdentity` 寄存（同元素同序返回同一数组，React 丢弃的渲染也不会留下第二份）；并按数组身份去重的 dev `validatePlugin` 警告（未知键 / transform 非函数 / 空插件）。
