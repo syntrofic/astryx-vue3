@@ -2,8 +2,36 @@
 import {mount} from '@vue/test-utils';
 import {expect, it, vi} from 'vitest';
 import {h, type Component} from 'vue';
+import {createReorderable, type ReorderHandleOptions} from '@syntrofic/core/internal/reorder';
 import ListInput from './ListInput.vue';
 import type {ListInputProps} from './types';
+
+it.each<[string, ReorderHandleOptions | undefined]>([
+  ['default', undefined],
+  ['always', {revealBehavior: 'always'}],
+  ['adaptive', {revealBehavior: 'adaptive'}],
+  ['start', {placement: 'start'}],
+])('preserves the remove column for fixed records with %s handles', (_, handle) => {
+  const reorderable = createReorderable({handle, isReorderable: key => key !== 'host', onReorder: vi.fn()});
+  const props: ListInputProps<{id: string}> = {
+    reorderable, label: 'Guests', value: [{id: 'host'}, {id: 'ada'}], onChange: vi.fn(),
+    getItemKey: guest => guest.id, createItem: () => ({id: 'new'}),
+    columns: [{key: 'name', header: 'Name', renderInput: ({label}) => h('input', {'aria-label': label})}],
+  };
+  const wrapper = mount({render: () => h(ListInput<{id: string}>, {...props})});
+  try {
+    const fixed = wrapper.get('[data-list-input-row="host"]');
+    const movable = wrapper.get('[data-list-input-row="ada"]');
+    expect(fixed.find('[data-astryx-list-reorder]').exists()).toBe(false);
+    expect(movable.findAll('[data-astryx-list-reorder]')).toHaveLength(1);
+    expect(wrapper.findAll('.astryx-item__end [data-list-input-remove]')).toHaveLength(2);
+    const hasEndHandle = handle?.placement !== 'start';
+    expect(movable.find('.astryx-item__end [data-astryx-list-reorder]').exists()).toBe(hasEndHandle);
+    expect(wrapper.get('.lab-list-input').classes().includes('lab-list-input--end-handle')).toBe(hasEndHandle);
+  } finally {
+    wrapper.unmount();
+  }
+});
 
 it('renders a bigint record key and removes the corresponding item', async () => {
   const item = {id: 9_007_199_254_740_993n, label: 'Example'};

@@ -198,6 +198,12 @@ function unmountDecorator(readOnly: boolean): Fixture['play'] {
     );
     landscape.click();
     const control = await waitFor(canvas, signal, () => findButton(canvas, 'Smaller'));
+    // The same ID moves from the initial hidden description to the content
+    // inside the tooltip. Capture it before hover to check both transitions.
+    const descriptionId = await waitFor(canvas, signal, () => {
+      const id = control.getAttribute('aria-describedby');
+      return id && document.getElementById(id) ? id : undefined;
+    });
     const rect = control.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) throw new Error('The tooltip trigger is not visible');
     const coordinates = {clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2};
@@ -207,10 +213,8 @@ function unmountDecorator(readOnly: boolean): Fixture['play'] {
     control.dispatchEvent(new view.MouseEvent('mouseover', {...coordinates, bubbles: true}));
     control.dispatchEvent(new view.MouseEvent('mouseenter', coordinates));
     const layer = await waitFor(canvas, signal, () => {
-      const ids = control.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
-      const tooltip = ids.map(id => document.getElementById(id))
-        .find(node => node?.getAttribute('role') === 'tooltip');
-      if (!tooltip) return;
+      const tooltip = document.getElementById(descriptionId)?.closest('[role="tooltip"]');
+      if (!tooltip || control.getAttribute('aria-describedby') !== descriptionId) return;
       const host = tooltip.closest('[popover]') ?? tooltip;
       const isOpen = view.CSS.supports('selector(:popover-open)')
         ? host.matches(':popover-open')
@@ -232,7 +236,8 @@ function unmountDecorator(readOnly: boolean): Fixture['play'] {
     }
     target.click();
     await waitFor(canvas, signal, () =>
-      !findButton(canvas, 'Smaller') && !layer.isConnected && !document.getElementById(tooltipId)
+      !findButton(canvas, 'Smaller') && !layer.isConnected &&
+        !document.getElementById(tooltipId) && !document.getElementById(descriptionId)
         ? true : undefined,
     );
   };

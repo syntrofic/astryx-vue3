@@ -9,6 +9,8 @@ import {FieldStatus} from '@syntrofic/core/FieldStatus';
 import {useAnimatedLayout, useAnnounce, useContainerReveal} from '@syntrofic/core/hooks';
 import {IconButton} from '@syntrofic/core/IconButton';
 import {Icon} from '@syntrofic/core/Icon';
+import {adaptReorderable, optionsForReorderable} from '@syntrofic/core/internal/reorder';
+import {reorderHandle} from '@syntrofic/core/internal/reorderHandle.stylex';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {List, ListItem} from '@syntrofic/core/List';
 import {FormLayoutContext, useFormLayoutContext} from '@syntrofic/core/FormLayout';
@@ -56,6 +58,20 @@ const groupTheme = computed(() => themeProps('list-input', {
   state: props.isLoading ? 'loading' : props.isDisabled ? 'disabled' : undefined,
   reorderable: props.reorderable ? 'true' : undefined,
 }));
+const reorderOptions = computed(() => optionsForReorderable(props.reorderable));
+const endHandle = computed(() => props.reorderable != null && reorderOptions.value?.handle?.placement !== 'start');
+const endHandleStyle = {
+  '--lab-list-input-handle': `calc(${reorderHandle.grip} + ${reorderHandle.targetReach})`,
+  '--lab-list-input-touch-handle': `calc(${reorderHandle.grip} + ${reorderHandle.touchReach})`,
+};
+// ListInput reveals an end grip alongside Remove, inside the same controls
+// column. Core List's adaptive end grip normally hangs outside the row.
+const listReorderable = computed(() => {
+  const source = props.reorderable;
+  const options = reorderOptions.value;
+  if (!source || !endHandle.value || options?.handle?.revealBehavior !== 'adaptive') return source;
+  return adaptReorderable(source, {...options, handle: {...options.handle, revealBehavior: 'always'}});
+});
 const maxReached = computed(() => props.maxItems !== undefined && props.value.length >= props.maxItems);
 const tracks = computed(() => props.columns.map(({width}) => width?.type === 'pixel'
   ? width.value + 'px' : `minmax(${width?.minWidth ?? 140}px, ${width?.value ?? 1}fr)`).join(' '));
@@ -188,12 +204,14 @@ function remove(key: ItemKey) {
     :input-i-d="groupId()" :label-i-d="labelId" :description-i-d="descriptionId"
     is-group-label :is-label-hidden="isLabelHidden" :is-optional="isOptional" :is-required="isRequired"
     :is-disabled="isDisabled" :status="status && {...status, messageID: statusId}" status-variant="detached">
-  <div v-bind="groupAttrs()" :id="groupId()" ref="root" :class="['lab-list-input', controlClassName]"
-    :style="[{'--lab-list-input-fields': tracks, '--_item-inset-inline': '0px'}, toStyle(controlXstyle), controlStyle]"
+  <div v-bind="groupAttrs()" :id="groupId()" ref="root"
+    :class="['lab-list-input', endHandle && 'lab-list-input--end-handle',
+      reorderable && reorderOptions?.handle?.revealBehavior !== 'always' && 'lab-list-input--reveal-handle', controlClassName]"
+    :style="[{'--lab-list-input-fields': tracks, '--_item-inset-inline': '0px'}, endHandle && endHandleStyle, toStyle(controlXstyle), controlStyle]"
     role="group" :aria-labelledby="joinIds(labelId, attrs['aria-labelledby'])"
     :aria-describedby="joinIds(attrs['aria-describedby'], describedBy)"
     :aria-disabled="isDisabled || ariaBoolean(attrs['aria-disabled'])" :aria-busy="isLoading || ariaBoolean(attrs['aria-busy'])">
-    <List edge="flush" :animated-layout="animatedLayout" :reorderable="reorderable" :aria-labelledby="labelId" :aria-describedby="describedBy">
+    <List edge="flush" :animated-layout="animatedLayout" :reorderable="listReorderable" :aria-labelledby="labelId" :aria-describedby="describedBy">
       <li v-if="!value.length">
         <EmptyState :title="t('@astryx.listInput.emptyTitle', {itemName})" :description="t('@astryx.listInput.emptyDescription', {itemName})" is-compact />
       </li>
@@ -273,18 +291,27 @@ function remove(key: ItemKey) {
 .lab-list-input__column-label[data-list-input-column-label='responsive'] {
   display: none;
 }
-.lab-list-input [data-list-input-row] .astryx-list-item__reorder-handle {
+.lab-list-input--reveal-handle [data-list-input-row] .astryx-list-item__reorder-handle {
   opacity: var(--_reveal-opacity, 1);
 }
-.lab-list-input[data-reorderable] [data-list-input-row]:not(:has([data-astryx-list-reorder])) .lab-list-input__remove {
-  margin-inline-end: calc(28px + var(--spacing-1));
+.lab-list-input--end-handle {
+  --lab-list-input-handle-room: var(--lab-list-input-handle);
+}
+@media (pointer: coarse) {
+  .lab-list-input--end-handle {
+    --lab-list-input-handle-room: var(--lab-list-input-touch-handle);
+  }
+}
+.lab-list-input--end-handle [data-list-input-row] .astryx-item__end {
+  width: calc(var(--size-element-md) + var(--spacing-1) + var(--lab-list-input-handle-room));
+  justify-content: flex-start;
 }
 .lab-list-input__add {
   margin-block-start: var(--spacing-2);
   padding-inline-end: calc(var(--size-element-md) + var(--spacing-1));
 }
-.lab-list-input[data-reorderable] .lab-list-input__add {
-  padding-inline-end: calc(var(--size-element-md) + 28px + 2 * var(--spacing-1));
+.lab-list-input--end-handle .lab-list-input__add {
+  padding-inline-end: calc(var(--size-element-md) + var(--lab-list-input-handle-room) + 2 * var(--spacing-1));
 }
 @container lab-list-input (max-width: 640px) {
   .lab-list-input .astryx-list {

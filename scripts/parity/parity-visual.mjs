@@ -28,8 +28,8 @@
  * 4. 截图：取 `#stage` 所有顶层元素的外接矩形做 clip；视口 1280×1200、DPR=1、
  *    animations:'disabled'、caret:'hide'，等待 fonts.ready + 图片就绪。
  * 5. 逐像素 diff：PNG 交给浏览器自身解码（canvas），不引入任何新依赖。
- *    判定：同尺寸 且 差异像素占比 ≤ 阈值（默认 0.1%）；单像素最大通道差 > channel
- *    （默认 8）记为「差异像素」。差异像素再按 delta 分「强差异（>32，真差异）/
+ *    判定：同尺寸 且 差异像素占比 ≤ 阈值（默认 0%）；单像素最大通道差 > channel
+ *    （默认 0）记为「差异像素」。差异像素再按 delta 分「强差异（>32，真差异）/
  *    软差异（≤32，抗锯齿或亚像素渲染噪声）」，用于归因。
  * 6. 基线：`--update` 把**当前通过校验的 Vue 截图**写成基线（= 已接受状态），
  *    默认运行额外报告「当前 Vue vs 基线」的漂移（信息项；一致性判定始终以当场渲染的
@@ -109,9 +109,9 @@ export const VIEWPORT = {width: 1280, height: 1200};
 /** 像素判定默认值（见文件头 §5）。 */
 export const DEFAULTS = {
   /** 单像素「最大通道差」超过该值才算差异像素。 */
-  channel: 8,
+  channel: 0,
   /** 差异像素占比（百分比）上限，超过即 ❌。 */
-  thresholdPct: 0.1,
+  thresholdPct: 0,
   /** 强差异阈值：通道差 > strongDelta 记作「真差异」，否则记「抗锯齿噪声」。 */
   strongDelta: 32,
 };
@@ -1669,7 +1669,7 @@ function buildReport({
   lines.push('');
   lines.push('- **尺寸**：两侧截图尺寸必须完全一致；不同即 ❌（布局/尺寸真差异，无法逐像素配对）。');
   lines.push(
-    `- **差异像素**：RGBA 任一通道差 > ${DEFAULTS.channel} 记为差异像素；占比 ≤ ${DEFAULTS.thresholdPct}% 判通过。`,
+    `- **差异像素**：RGBA 任一通道差 > ${options.channel} 记为差异像素。占比 ≤ ${options.thresholdPct}% 判通过。`,
   );
   lines.push(
     `- **强/软差异**：通道差 > ${DEFAULTS.strongDelta} 记强差异（真差异：颜色/边框/字重/间距等）；` +
@@ -1810,28 +1810,10 @@ function buildReport({
     lines.push('');
   }
 
-  // ---- 容差建议 ----
-  lines.push('## 6. 容差建议');
-  lines.push('');
-  if (totals.fail === 0 && passNonZero === 0) {
-    lines.push(
-      '本次运行的差异率精确为 0（同一 Chromium、同一字体、两套 CSS 等价），说明这套 harness',
-      '的噪声地板是 **0**。建议继续保持默认 `channel=8 / threshold=0.1%`：既不会把抗锯齿抖动',
-      '误报为 ❌，也足够严格（0.1% 的差异在典型组件截图上约为十几~几十个像素）。',
-    );
-  } else {
-    lines.push(
-      `本次通过项最大差异率 ${fmtPct(maxPassRate)}。建议阈值取「通过项最大值 × 2 向上取整到 0.05%」` +
-        `与默认 ${DEFAULTS.thresholdPct}% 中的较大者，即 **${fmtPct(
-          Math.max(DEFAULTS.thresholdPct, Math.ceil((maxPassRate * 2) / 0.05) * 0.05),
-        )}** 左右；` +
-        `若把阈值压到 0，则需要容忍字体 hinting/亚像素抗锯齿在不同渲染批次上的抖动。`,
-    );
-  }
+  lines.push('## 6. 发布判定');
   lines.push('');
   lines.push(
-    '- 若某条差异集中在**文字边缘的 1px 轮廓**且 `maxΔ ≤ 32`，通常是抗锯齿/字体 hinting 噪声，' +
-      '而不是实现差异；`diff.png` 里会显示为橙色（软差异）。红色（强差异）则应按真差异排查。',
+    '发布使用 `--channel=0 --threshold=0`。通道强弱分类仅用于定位差异，任何像素不同都会导致该用例失败。',
   );
   lines.push('- 基线（`--update`）对 Chromium 版本、系统字体回退、DPR 敏感；升级浏览器后应重新生成。');
   lines.push('');

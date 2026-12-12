@@ -30,7 +30,7 @@
  *    原因，不静默放过。
  * 5. **同一帧**：截图 clip 取两侧外接盒的并集（打开态再并上浮层；Dialog 用视口），
  *    因此位置差异也会被逐像素抓到，而不是各自截自己的元素把位移吃掉。
- * 6. 判定与 L5 首帧一致：同尺寸 + 差异像素占比 ≤ 0.1%（通道差 > 8 记差异像素），
+ * 6. 判定与 L5 首帧一致：默认同尺寸，所有像素的 RGBA 通道完全相同，
  *    强/软差异分界 32。**不放宽阈值**。
  *
  * 状态定义（矩阵维度）：
@@ -1084,6 +1084,15 @@ async function mountPair(clientPages, key, fixtureName, {keyboardModality = fals
       }
       stage?.removeAttribute('tabindex');
       theme?.removeAttribute('tabindex');
+      // Spinner synchronizes startTime in its first frame. Pin infinite motion
+      // after that frame but before input creates a new compositing layer.
+      // Otherwise two captures of the very same client can rasterize differently.
+      for (const animation of document.getAnimations()) {
+        if (animation.effect?.getComputedTiming().endTime === Infinity) {
+          animation.pause();
+          animation.currentTime = 0;
+        }
+      }
     });
   }
   return errors;
@@ -2051,11 +2060,11 @@ function buildReport({results, runMeta, thresholds, options}) {
       '因此「元素位置/尺寸不同」也会被逐像素抓到，而不是各自截自己的元素把位移吃掉。',
   );
   lines.push(
-    '6. **动画策略一致**：截图一律 `animations:\'disabled\'`（有限动画/过渡快进到终态）+ `caret:\'hide\'`；' +
+    '6. **动画策略一致**：客户端挂载两帧后、输入前，将无限动画暂停在零时刻。截图一律 `animations:\'disabled\'`（有限动画/过渡快进到终态）+ `caret:\'hide\'`；' +
       '截图前额外等待两侧 transition-duration 的**较大值**（封顶 700ms），保证状态已稳定。',
   );
   lines.push(
-    '7. **判定与首帧 L5 完全一致**：同尺寸 + 差异像素占比 ≤ 0.1%（通道差 > 8 记差异像素）；' +
+    `7. **判定与首帧 L5 完全一致**：同尺寸，差异像素占比 ≤ ${thresholds.thresholdPct}%（通道差 > ${thresholds.channel} 记差异像素）。` +
       '通道差 > 32 记「强差异（真差异）」，其余记「软差异（抗锯齿噪声）」。**未放宽任何阈值**。',
   );
   lines.push('');
