@@ -47,9 +47,20 @@ describe('TableRow', () => {
     expect(row.attributes('data-parity')).toBeUndefined();
   });
 
-  it('isHeaderRow：Table 内不会得到 striped', async () => {
+  it('only non-header rows opt into hover and react to hasHover changes', async () => {
     const wrapper = mount(Table, {
-      props: {isStriped: true},
+      props: {data: [{a: 1}, {a: 2}], columns: [{key: 'a'}], hasHover: true},
+    });
+    expect(wrapper.get('thead tr').classes()).not.toContain('astryx-table-row--hover');
+    expect(wrapper.findAll('tbody tr.astryx-table-row--hover')).toHaveLength(2);
+    await wrapper.setProps({hasHover: false});
+    expect(wrapper.find('.astryx-table-row--hover').exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it('isHeaderRow：Table 内不会得到 striped 或 hover，即使放在 tbody 中', async () => {
+    const wrapper = mount(Table, {
+      props: {isStriped: true, hasHover: true},
       slots: {
         default: () =>
           h(TableBody, {}, () =>
@@ -58,5 +69,6 @@ describe('TableRow', () => {
       },
     });
     expect(wrapper.find('tbody tr').attributes('data-striped')).toBeUndefined();
+    expect(wrapper.get('tbody tr').classes()).not.toContain('astryx-table-row--hover');
   });
 });

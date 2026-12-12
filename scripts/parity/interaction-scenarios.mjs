@@ -137,7 +137,77 @@ async function expectFocus(locator, description) {
     `expected focus on ${description}; active element is elsewhere`);
 }
 
+// StyleX TableRow.tsx publishes the background twice. Pinned cells read
+// --table-row-overlay, while the row itself transitions background-color.
+function tableHoverScenario(fixture, striped) {
+  return {
+    id: striped ? 'table.striped-hover' : 'table.row-hover',
+    packageName: 'core', component: 'Table', fixture,
+    title: `Table ${striped ? 'striped' : 'plain'} rows highlight and restore on pointer exit`,
+    matrix: ['Table hover', 'Table header exclusion', 'Table stripe restoration'],
+    devices: ['desktop'],
+    official: ['Core 0.7.17 Table/TableRow.tsx hoverRowStyles and stripedHoverRowStyles'],
+    async run({page, check}) {
+      const table = page.getByRole('table').first();
+      const header = table.locator('thead tr').first();
+      const rows = table.locator('tbody tr');
+      await rows.nth(1).waitFor({state: 'visible'});
+      // The acceptance canvas has 24px padding, so this exits every row
+      // without entering a neighbour or relying on off-viewport mouse events.
+      const leave = () => page.mouse.move(2, 2);
+      const inspect = row => row.evaluate(element => {
+        const style = getComputedStyle(element);
+        // Resolve tokens to the browser's canonical color serialization.
+        const probe = document.createElement('span');
+        probe.hidden = true;
+        element.cells[0].append(probe);
+        function color(token) {
+          probe.style.backgroundColor = token ? `var(${token}, transparent)` : 'transparent';
+          return getComputedStyle(probe).backgroundColor;
+        }
+        try {
+          return {
+            background: style.backgroundColor, overlay: color('--table-row-overlay'),
+            hover: color('--color-overlay-hover'), muted: color('--color-background-muted'),
+            transparent: color(), hovered: element.matches(':hover'),
+          };
+        } finally {
+          probe.remove();
+        }
+      });
+      await leave();
+      await check('header ignores pointer hover', async () => {
+        const before = await inspect(header);
+        await header.hover();
+        const during = await inspect(header);
+        assert(during.hovered && during.background === before.background && during.overlay === before.overlay,
+          `unexpected header highlight: ${JSON.stringify({before, during})}`);
+        await leave();
+      });
+      for (const index of [0, 1]) {
+        await check(`row ${index + 1} highlights and restores both background and overlay`, async () => {
+          const row = rows.nth(index);
+          const rest = striped && index === 1 ? 'muted' : 'transparent';
+          const matches = async (hovered, expected) => {
+            const state = await inspect(row);
+            return state.hovered === hovered && state.hover !== state[rest] &&
+              state.background === state[expected] && state.overlay === state[expected];
+          };
+          await leave();
+          await waitFor(() => matches(false, rest), `expected ${rest} before hover`);
+          await row.hover();
+          await waitFor(() => matches(true, 'hover'), 'expected hover overlay after transition');
+          await leave();
+          await waitFor(() => matches(false, rest), `expected ${rest} after pointer exit`);
+        });
+      }
+    },
+  };
+}
+
 export const scenarios = [
+  tableHoverScenario('AutoColumns', false),
+  tableHoverScenario('StripedWithHover', true),
   {
     id: 'button.keyboard-pointer-activation',
     packageName: 'core', component: 'Button', fixture: 'Primary',

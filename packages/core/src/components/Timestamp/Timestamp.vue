@@ -9,13 +9,16 @@
     :class="timestampClass"
     :style="timestampStyle"
     :data-format="effectiveFormat">
-    <time ref="timeEl" v-bind="timeProps" :datetime="isoString">{{ displayText }}</time>
+    <component v-if="isLinked" :is="linkComponent" ref="linkEl" v-bind="linkProps">
+      <time ref="timeEl" v-bind="timeProps" :datetime="isoString">{{ displayText }}</time>
+    </component>
+    <time v-else ref="timeEl" v-bind="timeProps" :datetime="isoString">{{ displayText }}</time>
   </Text>
   <TimestampHoverCard
     v-if="isCardMounted && showTooltip"
     :lines="lines"
     :label="cardLabel"
-    :trigger-el="timeEl"
+    :trigger-el="triggerEl"
     @card-open-change="handleCardOpenChange" />
 </template>
 
@@ -49,6 +52,10 @@ import {
 } from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {Text} from '../Text';
+import {focusOutlineProps} from '../../utils/focusOutline';
+import {computeTargetAndRel} from '../Link/computeTargetAndRel';
+import {isSafeDestination} from '../Link/safeUrl';
+import {useLinkComponent} from '../Link/useLinkComponent';
 import {
   registerEnglishFallback,
   useCalendarSystem,
@@ -102,6 +109,11 @@ const {
 
 const timeEl = ref<HTMLTimeElement | null>(null);
 defineExpose({el: timeEl});
+
+const isLinked = computed(() => props.href != null && isSafeDestination(props.href));
+const linkComponent = useLinkComponent(computed(() => props.as));
+const linkEl = ref<{$el: HTMLElement} | null>(null);
+const triggerEl = computed(() => isLinked.value ? linkEl.value?.$el ?? null : timeEl.value);
 
 // ---------------------------------------------------------------------------
 // SSR / 首帧时钟（官方 useSyncExternalStore：服务端 false，客户端 true）
@@ -229,6 +241,17 @@ const isCardMounted = ref(false);
 
 /** 打开中的卡片 id（官方 `openCardId`），供 `<time>` 的 aria-controls 指向。 */
 const openCardId = ref<string | null>(null);
+watch(triggerEl, () => { openCardId.value = null; });
+const linkProps = computed(() => ({
+  href: props.href,
+  ...computeTargetAndRel(props.target, props.rel),
+  ...focusOutlineProps.focusVisible('astryx-timestamp__link'),
+  ...(showTooltip.value ? {
+    'aria-haspopup': 'dialog' as const,
+    'aria-expanded': openCardId.value != null,
+    'aria-controls': openCardId.value ?? undefined,
+  } : {}),
+}));
 
 function handleCardOpenChange(cardId: string | null): void {
   openCardId.value = cardId;
@@ -317,12 +340,12 @@ const timeProps = computed<Record<string, unknown>>(() => {
     out['aria-label'] = ariaLabelText.value;
   }
   // 卡片附加时给裸 <time> 加 tab 停止位（调用方自己的 tabIndex 优先）
-  if (showTooltip.value && callerTabIndex == null) {
+  if (showTooltip.value && !isLinked.value && callerTabIndex == null) {
     out.tabindex = 0;
   }
   // <time> 是 role-less 触发器：不支持 aria-haspopup / aria-expanded，只能在卡片
   // 打开时用 aria-controls 指向它（调用方自己的 ids 在前，官方 labelledTriggerAttributes）。
-  if (showTooltip.value && openCardId.value != null) {
+  if (showTooltip.value && !isLinked.value && openCardId.value != null) {
     const own = rest['aria-controls'];
     out['aria-controls'] =
       typeof own === 'string' && own !== ''
@@ -418,6 +441,15 @@ watch(
 <style>
 @layer astryx-base {
   /* 官方 Timestamp.tsx styles.time（<time> 重置为继承排版） */
+  .astryx-timestamp__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .astryx-timestamp__link:hover:where(:not(:disabled,[aria-disabled="true"])) {
+      text-decoration: underline;
+    }
+  }
   .astryx-timestamp__time {
     display: inline;
     font-family: inherit;

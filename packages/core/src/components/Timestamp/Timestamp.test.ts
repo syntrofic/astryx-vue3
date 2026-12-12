@@ -36,6 +36,25 @@ async function renderPersianSsr(props: Record<string, unknown>): Promise<string>
 }
 
 describe('Timestamp — SSR', () => {
+  it('makes the link the only automatic tab stop, securing blank targets', async () => {
+    const html = await renderSsr({value: ISO, href: '/history', target: '_blank', rel: 'author', tooltipEntries: [{}]});
+    expect(html).toContain('href="/history"');
+    expect(html).toContain('rel="author noopener noreferrer"');
+    expect(html).toContain('aria-haspopup="dialog"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toMatch(/<a [^>]*><time [^>]*>/);
+    expect(html).not.toContain('tabindex="0"');
+  });
+
+  it('keeps a rejected destination unlinked and restores the plain time trigger', async () => {
+    const wrapper = mount(Timestamp, {props: {value: ISO, href: '/a', tooltipEntries: [{}]}});
+    expect(wrapper.get('a').attributes('href')).toBe('/a');
+    await wrapper.setProps({href: 'javascript:alert(1)'});
+    expect(wrapper.find('a').exists()).toBe(false);
+    expect(wrapper.get('time').attributes('tabindex')).toBe('0');
+    wrapper.unmount();
+  });
+
   it('SSR 在 Text 内渲染语义 <time datetime>，根带 astryx-timestamp 与 data-format', async () => {
     const html = await renderSsr({value: ISO, format: 'date', timezoneID: 'UTC'});
     expect(html).toMatch(/class="[^"]*astryx-timestamp/);

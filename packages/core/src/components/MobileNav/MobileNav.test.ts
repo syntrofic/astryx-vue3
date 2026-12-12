@@ -22,6 +22,14 @@ afterEach(() => {
 });
 
 describe('MobileNav', () => {
+  it('merges xstyle on the dialog with inline styles taking precedence', async () => {
+    const html = await ssr(MobileNav, {xstyle: {color: 'red', padding: '2px'}, style: {color: 'blue'}});
+    const dialog = html.match(/<dialog[^>]*>/)?.[0] ?? '';
+    expect(dialog).toContain('padding:2px');
+    expect(dialog).toContain('color:blue');
+    expect(dialog).not.toContain('xstyle=');
+  });
+
   it('SSR 冒烟：dialog.astryx-mobile-nav + 抽屉 + 关闭按钮', async () => {
     const html = await ssr(MobileNav, {header: 'Navigation'}, {default: () => 'Items'});
     expect(html).toContain('class="astryx-mobile-nav');

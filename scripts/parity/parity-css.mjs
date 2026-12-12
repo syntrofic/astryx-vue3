@@ -199,8 +199,8 @@ async function walkSourceFiles(dir, out = []) {
 }
 
 async function extractOfficial(component) {
-  const promoted = ['CommentPin', 'TransferList', 'SelectableCardGroup'].includes(component);
-  const dir = join(promoted ? join(ROOT, '.reference/node_modules/@astryxdesign/core-next/src') : OFFICIAL_SRC_DIR, component);
+  const useNextStyles = ['CommentPin', 'TransferList', 'SelectableCardGroup', 'Timestamp'].includes(component);
+  const dir = join(useNextStyles ? join(ROOT, '.reference/node_modules/@astryxdesign/core-next/src') : OFFICIAL_SRC_DIR, component);
   let files;
   try {
     files = await walkSourceFiles(dir);

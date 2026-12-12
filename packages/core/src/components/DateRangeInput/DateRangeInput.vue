@@ -4,7 +4,10 @@
       ref="controlEl"
       v-bind="controlTheme"
       :class="controlClasses"
-      :style="controlStyle">
+      :style="controlStyle"
+      @pointerenter="preloadOnPointerEnter"
+      @pointerdown="preloadSheet"
+      @focusin="preloadSheet">
       <button
         type="button"
         class="astryx-date-range-input__icon-button"
@@ -101,8 +104,9 @@
         </div>
       </div>
     </DateRangePopover>
-    <BottomSheet
-      v-if="sheetMounted"
+    <component
+      :is="sheetFrame?.BottomSheet"
+      v-if="sheetMounted && sheetFrame"
       ref="sheet"
       :is-open="sheetOpen"
       :label="label"
@@ -160,7 +164,8 @@
           @click.capture="trackRangePick"
           @change="completeSheetRange" />
         <div class="astryx-date-range-input__sheet-footer">
-          <Button
+          <component
+            :is="sheetFrame?.Button"
             variant="primary"
             size="md"
             width="100%"
@@ -169,10 +174,31 @@
             @click="applySheet" />
         </div>
       </div>
-    </BottomSheet>
+    </component>
     <DisabledMessageTooltip v-if="showsDisabledMessage" />
   </Field>
 </template>
+
+<script lang="ts">
+import {warnOnce} from '../../composables/devWarning';
+
+type SheetFrame = typeof import('./DateRangeSheet');
+let loadedFrame: SheetFrame | undefined;
+let loadingFrame: Promise<SheetFrame | undefined> | undefined;
+
+function loadFrame(): Promise<SheetFrame | undefined> {
+  loadingFrame ??= import('./DateRangeSheet').then(module => {
+    loadedFrame = module;
+    return module;
+  }, () => {
+    loadingFrame = undefined;
+    warnOnce('date-range-input:sheet-load-failed', 'DateRangeInput',
+      'The date range sheet could not load. The next open tries again.');
+    return undefined;
+  });
+  return loadingFrame;
+}
+</script>
 
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -195,17 +221,15 @@
  */
 
 import {useTooltip} from '../Tooltip';
-import {BottomSheet} from '../BottomSheet';
-import {Button} from '../Button';
 import {useMediaQuery} from '../../composables/useMediaQuery';
 import {useCompactDefinition} from '../../theme/useTheme';
-import './dateRangeSheet.css';
 import {devPropError} from '../../composables/devWarning';
 import {useSize} from '../SizeContext';
 import {
   computed,
   defineComponent,
   getCurrentInstance,
+  onBeforeUnmount,
   onBeforeUpdate,
   ref,
   shallowRef,
@@ -448,6 +472,7 @@ const sheetSurface = computed(() => props.presentation === 'bottom-sheet' ||
   (props.presentation === 'adaptive-bottom-sheet' && isTouch.value));
 const compact = useCompactDefinition(sheetSurface);
 const isCompact = useMediaQuery(() => compact.value.query);
+const sheetFrame = shallowRef<SheetFrame>();
 const sheet = shallowRef<{dialogEl: HTMLDialogElement | null} | null>(null);
 const sheetOpen = ref(false);
 const sheetMounted = ref(false);
@@ -456,6 +481,55 @@ const draft = shallowRef<DateRange>();
 const picking = ref(false);
 const calendarKey = ref(0);
 const shownDraft = computed(() => picking.value ? null : draft.value ?? optimisticValue.value);
+
+function preloadSheet(): void {
+  if (sheetSurface.value && !isEffectivelyDisabled.value) void loadFrame();
+}
+
+function preloadOnPointerEnter(event: PointerEvent): void {
+  if (event.pointerType !== 'touch') preloadSheet();
+}
+
+// An open waiting on the module must not surface later over another interaction.
+let cancelHeldOpen: (() => void) | undefined;
+function requestSheet(): void {
+  const field = controlEl.value;
+  if (!field || cancelHeldOpen) return;
+  if (loadedFrame) {
+    sheetFrame.value = loadedFrame;
+    setSheetOpen(true);
+    return;
+  }
+  const doc = field.ownerDocument;
+  const outside = (event: Event) => {
+    if (!event.composedPath().includes(field)) cancel();
+  };
+  const onEscape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') cancel();
+  };
+  const cancel = () => {
+    doc.removeEventListener('pointerdown', outside, true);
+    doc.removeEventListener('focusin', outside, true);
+    doc.removeEventListener('keydown', onEscape, true);
+    cancelHeldOpen = undefined;
+  };
+  cancelHeldOpen = cancel;
+  doc.addEventListener('pointerdown', outside, true);
+  doc.addEventListener('focusin', outside, true);
+  doc.addEventListener('keydown', onEscape, true);
+  void loadFrame().then(frame => {
+    if (cancelHeldOpen !== cancel) return;
+    cancel();
+    if (frame && sheetSurface.value && field.isConnected && !isEffectivelyDisabled.value) {
+      sheetFrame.value = frame;
+      setSheetOpen(true);
+    }
+  });
+}
+onBeforeUnmount(() => cancelHeldOpen?.());
+watch(isEffectivelyDisabled, disabled => {
+  if (disabled) cancelHeldOpen?.();
+});
 
 function setSheetOpen(open: boolean): void {
   if (open) {
@@ -469,6 +543,7 @@ function setSheetOpen(open: boolean): void {
 }
 
 watch(sheetSurface, useSheet => {
+  cancelHeldOpen?.();
   if (useSheet) popover.hide();
   else setSheetOpen(false);
 });
@@ -537,8 +612,9 @@ const DateRangePopover = defineComponent({
 
 function handleToggle(): void {
   if (isEffectivelyDisabled.value) return;
-  if (sheetSurface.value) setSheetOpen(!sheetOpen.value);
-  else popover.toggle();
+  if (!sheetSurface.value) popover.toggle();
+  else if (sheetOpen.value) setSheetOpen(false);
+  else requestSheet();
 }
 
 function handleTriggerClick(event: MouseEvent): void {

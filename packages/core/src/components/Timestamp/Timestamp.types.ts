@@ -9,6 +9,7 @@
  */
 
 import type {CSSProperties} from 'vue';
+import type {LinkComponentType} from '../Link/Link.types';
 import type {XStyle} from '../../utils';
 import type {TextColor, TextSize, TextType, TextWeight} from '../Text';
 import type {InstantFormat} from './Timestamp.format';
@@ -78,6 +79,11 @@ export interface TimestampTooltipLine {
 
 /** Timestamp props（官方 `TimestampProps extends BaseProps<HTMLTimeElement>`）。 */
 export interface TimestampProps extends BaseProps {
+  /** A safe destination turns the timestamp into a link and owns the hover card. */
+  href?: string;
+  as?: LinkComponentType;
+  target?: string;
+  rel?: string;
   /** The date/time to display. Accepts Unix timestamps (seconds) or ISO 8601 strings. */
   value: string | number;
   /** Display format. @default 'auto' */

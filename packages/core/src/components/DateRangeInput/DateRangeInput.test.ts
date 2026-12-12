@@ -32,6 +32,23 @@ describe('DateRangeInput presentation', () => {
     },
   );
 
+  it('cancels an opening held during the first sheet load on Escape', async () => {
+    const wrapper = mount(DateRangeInput, {
+      props: {label: 'Book', presentation: 'bottom-sheet', value: RANGE},
+      attachTo: document.body,
+    });
+    try {
+      const trigger = wrapper.get('.astryx-date-range-input__trigger');
+      trigger.element.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+      trigger.element.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+      await vi.dynamicImportSettled();
+      expect(trigger.attributes('aria-expanded')).toBe('false');
+      expect(wrapper.find('dialog').exists()).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('defers a reversed pair of day picks until Apply, with no popover aria-controls', async () => {
     const wrapper = mount(DateRangeInput, {
       props: {label: 'Book', presentation: 'bottom-sheet', value: RANGE},
@@ -40,7 +57,7 @@ describe('DateRangeInput presentation', () => {
     try {
       const trigger = wrapper.get('.astryx-date-range-input__trigger');
       await trigger.trigger('click');
-      await nextTick();
+      await vi.dynamicImportSettled();
       expect(trigger.attributes('aria-expanded')).toBe('true');
       expect(trigger.attributes('aria-controls')).toBeUndefined();
       const sheet = wrapper.get('.astryx-date-range-input__sheet');
@@ -73,6 +90,7 @@ describe('DateRangeInput presentation', () => {
       await nextTick();
       const trigger = wrapper.get('.astryx-date-range-input__trigger');
       await trigger.trigger('click');
+      await vi.dynamicImportSettled();
       const preset = '.astryx-date-range-input__preset-row button';
       const apply = '.astryx-date-range-input__sheet-footer button';
       await wrapper.get(preset).trigger('click');

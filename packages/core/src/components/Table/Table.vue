@@ -1559,8 +1559,9 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   }
 
   /* --- 行：条带 / hover（官方 TableRow，行类条件已由 data-* 反射） --- */
-  /* 官方 stripedRowStyles：非窗口化行用 nth-child 条件（展开面板不计数）。 */
-  .astryx-table-row[data-striped='striped']:not([data-table-logical-index]):nth-child(even of :not([data-expansion-panel])) {
+  /* Exclude expansion panels from the stripe count. StyleX gives hover
+     higher specificity than the stripe, including on every even row. */
+  .astryx-table-row:where([data-striped='striped']:not([data-table-logical-index]):nth-child(even of :not([data-expansion-panel]))) {
     background-color: var(--color-background-muted);
     --table-row-overlay: var(--color-background-muted);
   }
@@ -1569,13 +1570,13 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     background-color: var(--color-background-muted);
     --table-row-overlay: var(--color-background-muted);
   }
-  .astryx-table__hover .astryx-table-row {
+  .astryx-table-row--hover {
     transition-property: background-color;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
   }
   @media (hover: hover) {
-    .astryx-table__hover .astryx-table-row:hover:where(:not(:disabled, [aria-disabled='true'])) {
+    .astryx-table-row--hover:hover:where(:not(:disabled, [aria-disabled='true'])) {
       background-color: var(--color-overlay-hover);
       --table-row-overlay: var(--color-overlay-hover);
     }

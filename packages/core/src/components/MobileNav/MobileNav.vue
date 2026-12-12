@@ -101,7 +101,7 @@ import {isCoarsePointer} from '../../composables/mediaQuery';
 import {ModalAnnounceProvider} from '../../composables/ModalAnnounceProvider';
 import {LayerContentBoundary, LayerDepthProvider} from '../Layer/layerScopedContext';
 import {computed, mergeProps, onBeforeUnmount, onMounted, ref, useAttrs, useId, watch, type Component, type VNodeChild} from 'vue';
-import {themeProps} from '../../utils';
+import {themeProps, toStyle, type XStyle} from '../../utils';
 import {useAppShellMobile} from '../AppShell';
 import {Button} from '../Button';
 import {Heading} from '../Heading';
@@ -122,6 +122,7 @@ const props = withDefaults(defineProps<{
   side?: 'start' | 'end' | 'auto';
   label?: string;
   className?: string;
+  xstyle?: XStyle;
   'data-testid'?: string;
   onClick?: (event: MouseEvent) => void;
 }>(), {
@@ -178,7 +179,7 @@ const drawerTheme = computed(() =>
   themeProps('mobile-nav-drawer', {side: resolvedSide.value}),
 );
 function dialogAttrs() {
-  return mergeProps(dialogTheme.value, {id: dialogId.value, class: props.className}, attrs);
+  return mergeProps(dialogTheme.value, {id: dialogId.value, class: props.className, style: toStyle(props.xstyle)}, attrs);
 }
 const ariaLabelledBy = computed(() =>
   attrs['aria-labelledby'] == null ? undefined : String(attrs['aria-labelledby']),

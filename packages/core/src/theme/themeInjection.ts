@@ -107,11 +107,8 @@ export function injectThemeStyles(
       `theme-injection:${theme.name}`,
       'Theme',
       `"${theme.name}" is using runtime style injection. ` +
-        `For better performance, build the theme:\n\n` +
-        `  npx @astryxdesign/cli theme build <the file that defines it> --detail full\n\n` +
-        `and use the import lines it prints for the built .js and .css. ` +
-        `A theme from an Astryx theme package ships both built: its ` +
-        `/built entry and its theme.css (see the package README).`,
+        `For a prebuilt theme from the GitHub release, import its /built entry ` +
+        `and theme.css. See docs/15-github-release.md for the local paths.`,
     );
     entry = {
       users: new Map(),

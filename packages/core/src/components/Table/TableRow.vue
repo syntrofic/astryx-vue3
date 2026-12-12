@@ -64,7 +64,11 @@ const isLogicalStriped = computed(() => {
 });
 
 const rootClass = computed(() =>
-  cx(theme.value.class, isLogicalStriped.value && 'astryx-table-row--logical-striped'),
+  cx(
+    theme.value.class,
+    isLogicalStriped.value && 'astryx-table-row--logical-striped',
+    ctx.value?.hasHover && !props.isHeaderRow && 'astryx-table-row--hover',
+  ),
 );
 
 const rootAttrs = computed(() => {
