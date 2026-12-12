@@ -28,7 +28,7 @@ const commands = ['astryx', 'cli'];
 const windows = process.platform === 'win32';
 const project = realpathSync(process.cwd());
 const vendor = realpathSync(dirname(fileURLToPath(import.meta.url)));
-const packages = join(vendor, 'packages');
+const packages = join(vendor, 'node_modules/@astryxdesign');
 const deps = join(project, 'node_modules');
 const scope = join(deps, '@astryxdesign');
 const bin = join(deps, '.bin');

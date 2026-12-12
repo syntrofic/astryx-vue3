@@ -20,7 +20,7 @@ function fixture() {
   const app = mkdtempSync(join(tmpdir(), 'astryx react '));
   temporary.push(app);
   const vendor = join(app, '.astryx-vendor', 'astryx-react');
-  const packages = join(vendor, 'packages');
+  const packages = join(vendor, 'node_modules/@astryxdesign');
   const deps = join(app, 'node_modules');
   const scope = join(deps, '@astryxdesign');
   const command = name => join(deps, '.bin', name + (windows ? '.cmd' : ''));
@@ -119,11 +119,12 @@ it('rejects redirected directories and dangling dependency links', () => {
 }, 15000);
 
 it('rejects a shadowed module and rolls back after a failed resolution', () => {
-  const {vendor, deps, link} = fixture();
-  const stale = join(vendor, 'node_modules/@astryxdesign/core');
-  mkdirSync(stale, {recursive: true});
-  writeJson(join(stale, 'package.json'), {name: '@astryxdesign/core', exports: './index.js'});
+  const {packages, vendor, deps, link} = fixture();
+  const stale = join(vendor, 'stale');
+  mkdirSync(stale);
   writeFileSync(join(stale, 'index.js'), 'throw Error("must not execute")');
+  symlinkSync(stale, join(packages, 'core/redirect'), windows ? 'junction' : 'dir');
+  writeJson(join(packages, 'core/package.json'), {name: '@astryxdesign/core', exports: './redirect/index.js'});
   expect(link().stderr).toContain('resolves outside this archive');
   expect(existsSync(deps)).toBe(false);
   expect(existsSync(stale)).toBe(true);

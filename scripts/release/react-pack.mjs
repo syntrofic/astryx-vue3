@@ -80,7 +80,9 @@ try {
     const source = join(upstream, 'packages', dir);
     const {name, version} = json(join(source, 'package.json'));
     const slug = name.slice('@astryxdesign/'.length);
-    const pkgdir = join(root, 'packages', slug);
+    // Vite and Babel classify library CSS by physical path after resolving
+    // symlinks. Preserve the path segment used by their default classifiers.
+    const pkgdir = join(root, 'node_modules/@astryxdesign', slug);
     const archive = join(work, slug + '.tgz');
     // The CLI prepack task creates its docs, command manifest and API files.
     // Other packages have already run their prepack builds under pnpm build.

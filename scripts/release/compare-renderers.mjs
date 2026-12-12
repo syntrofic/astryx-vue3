@@ -62,11 +62,11 @@ async function check(browser, renderer, bundle, name, mode) {
     read(join(web, 'index.html')).replace('<!--theme-->', [
       'core/src/reset.css', 'core/dist/astryx.css', 'theme-' + name + '/fonts.css',
       'theme-' + name + '/dist/theme.css',
-    ].map(path => '<link rel="stylesheet" href="./packages/' + path + '">').join(''));
+    ].map(path => '<link rel="stylesheet" href="./node_modules/@astryxdesign/' + path + '">').join(''));
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
-    const directory = isVue || url.pathname.startsWith('/packages/') ? bundle : web;
+    const directory = isVue || url.pathname.startsWith('/node_modules/@astryxdesign/') ? bundle : web;
     const path = resolve(directory, '.' + decodeURIComponent(url.pathname));
     if (url.origin !== 'https://offline.test' || !path.startsWith(directory + sep)) {
       errors.push('Unexpected request ' + url.href);

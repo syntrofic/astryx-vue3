@@ -19,7 +19,7 @@ Linux 也可以用 `sha256sum -c SHA256SUMS`。下载页面的 Source code 不�
 
 ### React 19
 
-此归档用固定的 [Meta Astryx v0.7.23](https://github.com/meta/astryx/tree/3141e144832bf0e10a9ab9ffceb3b5e2dac395d1) 源码构建。保留 `@astryxdesign/*`、JSX、React Hooks、ref、原 CSS 导入和原版 CLI。归档附带常规运行依赖与许可证，应用继续提供 React 19、React DOM、StyleX 等宿主依赖。Rich Text、Vega 等集成所需的宿主依赖和版本见 `release.json` 的 `modules[].peers`。
+原版 CLI 需要 Node.js 22.13.0 或更高版本。此归档用固定的 [Meta Astryx v0.7.23](https://github.com/meta/astryx/tree/3141e144832bf0e10a9ab9ffceb3b5e2dac395d1) 源码构建。保留 `@astryxdesign/*`、JSX、React Hooks、ref、原 CSS 导入和原版 CLI。归档附带常规运行依赖与许可证，应用继续提供 React 19、React DOM、StyleX 等宿主依赖。Rich Text、Vega 等集成所需的宿主依赖和版本见 `release.json` 的 `modules[].peers`。
 
 ```sh
 tag=v0.7.20
@@ -54,7 +54,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 ## 已有 Vue 项目
 
-项目需要 Vue 3.5 及兼容的构建工具。Core 可以直接从 `vendor/astryx-vue3/core/dist/index.js` 导入，样式路径见归档中的 `browser.html`。在已有项目里复用项目自己的 Vue，避免同时加载两份运行时。
+项目需要 Vue 3.5 及兼容的构建工具。若 TypeScript 配置匹配整个项目，请在 `exclude` 中加入 `vendor/astryx-vue3`，避免把归档内的源码当作应用文件再次编译。Core 可以直接从 `vendor/astryx-vue3/core/dist/index.js` 导入，样式路径见归档中的 `browser.html`。在已有项目里复用项目自己的 Vue，避免同时加载两份运行时。
 
 如需保留原导入路径、使用扩展模块或 CLI，在项目已有依赖就绪后执行以下命令。
 
