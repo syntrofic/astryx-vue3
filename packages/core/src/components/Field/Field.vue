@@ -335,7 +335,7 @@ defineExpose({el: rootEl});
 
     @media (prefers-reduced-motion: reduce) {
       .astryx-field-input__box {
-        transition-duration: 0;
+        transition-duration: 0s;
       }
     }
 
@@ -378,13 +378,13 @@ defineExpose({el: rootEl});
 
     @media (prefers-reduced-motion: reduce) {
       .astryx-field-input__box--text-field {
-        transition-duration: 0;
+        transition-duration: 0s;
       }
     }
 
     @media (pointer: coarse) {
       .astryx-field-input__box--text-field {
-        transition-duration: 0;
+        transition-duration: 0s;
       }
     }
 

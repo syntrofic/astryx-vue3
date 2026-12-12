@@ -547,6 +547,12 @@ defineExpose({el: rootEl});
     transition-timing-function: var(--ease-standard);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-pagination__dot {
+      transition-duration: 0s;
+    }
+  }
+
   /* src/Pagination/Pagination.tsx :: dotSm */
   .astryx-pagination__dot-sm {
     width: var(--spacing-1-5);

@@ -122,6 +122,8 @@
 `parseFenceLanguage` / `splitDiffLines` / `diffLineKind` / `fileHeaderLines` / `DiffLineKind`，
 供 Markdown 复用。
 
+行号由编号行的 `::before` 从 `data-line` 读取。支持 CSS 替代文本时使用空读屏文本，旧浏览器保留普通行号。
+
 ### token → DOM → CSS → 令牌映射
 
 | token type | DOM class（官方同时输出 `xds-token-*` 别名） | CSS | 令牌 |

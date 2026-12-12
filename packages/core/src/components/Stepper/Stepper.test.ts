@@ -397,6 +397,24 @@ describe('Stepper — 交互', () => {
     expect(jumped.style.getPropertyValue('--astryx-step-fill-duration')).toBe('0s');
   });
 
+  it('减弱动态效果下，单步前进的所有连接段同时归零时长和延迟', async () => {
+    mockClientWidth = 0;
+    const wrapper = mountStepper({activeStep: 0, orientation: 'vertical'}, THREE_STEPS, false);
+    try {
+      wrapper.get('ol').element.setAttribute('data-astryx-reduced-motion', '');
+      await wrapper.setProps({activeStep: 1});
+      const segments = wrapper.findAll('.astryx-step__connector-timing');
+      expect(segments.length).toBeGreaterThan(1);
+      for (const segment of segments) {
+        const style = (segment.element as HTMLElement).style;
+        expect(style.getPropertyValue('--astryx-step-fill-duration')).toBe('0s');
+        expect(style.getPropertyValue('--astryx-step-fill-delay')).toBe('0s');
+      }
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('useStepperContext：在 Stepper 内可读取，外部抛出', async () => {
     let seen: number | null = null;
     const Probe = defineComponent({

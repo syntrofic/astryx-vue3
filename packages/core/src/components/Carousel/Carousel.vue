@@ -195,7 +195,7 @@ const SlideContent = defineComponent({
 // 溢出测量 / snap paging 挂载
 // ---------------------------------------------------------------------------
 
-const {scrollRef: overflowScrollRef, followShown, overflowStart, overflowEnd, hasOverflow} =
+const {scrollRef: overflowScrollRef, followShown, overflowStart, overflowEnd, hasOverflow, isFirstMeasurement} =
   useShownScrollOverflow();
 
 const scrollerEl = shallowRef<HTMLElement | null>(null);
@@ -516,12 +516,14 @@ const endIcon = computed(() =>
 const startPillClasses = computed<ClassInput[]>(() => [
   'astryx-carousel__button-pill',
   'astryx-carousel__button-pill--start',
+  isFirstMeasurement.value && 'astryx-carousel__button-pill--unfaded',
   !canScrollStart.value && 'astryx-carousel__button-pill--hidden',
 ]);
 
 const endPillClasses = computed<ClassInput[]>(() => [
   'astryx-carousel__button-pill',
   'astryx-carousel__button-pill--end',
+  isFirstMeasurement.value && 'astryx-carousel__button-pill--unfaded',
   !canScrollEnd.value && 'astryx-carousel__button-pill--hidden',
 ]);
 
@@ -537,7 +539,7 @@ defineExpose({
   /*
    * 官方 Carousel.tsx stylex.create({root, scroller, fadeStart, fadeEnd, fadeBoth,
    * snap, item, buttonOverlay, buttonPill, buttonPillStart, buttonPillEnd,
-   * buttonHidden, buttonRadiusOverride}) + gapStyles + paddingStyles
+   * buttonHidden, buttonPillUnfaded, buttonUnfaded, buttonRadiusOverride}) + gapStyles + paddingStyles
    * + focusWithinOwnerOverlay + focusOwnerProps + rtlStyles.mirror —— 逐条翻译。
    */
 
@@ -733,6 +735,16 @@ defineExpose({
   .astryx-carousel__button-pill--hidden {
     opacity: 0;
     pointer-events: none;
+  }
+
+  /* Apply initial overflow edges before paint. Only the disabled fade is
+     suppressed on the button, so a hover or press still transitions. */
+  .astryx-carousel__button-pill--unfaded {
+    transition-property: none;
+  }
+
+  .astryx-carousel__button-pill--unfaded > .astryx-button {
+    transition-property: background-image, background-color, color, transform;
   }
 
   /* ---- utils/rtlStyles.mirror（导航箭头在 RTL 下镜像） ------------------ */

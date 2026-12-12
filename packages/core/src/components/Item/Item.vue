@@ -1152,6 +1152,7 @@ defineExpose({el: rootEl});
   /* 官方 firstLineSlot::before：与标签同字号行高的零宽一行文本，使槽中心
      落在标签首行上（纯 CSS，无测量）。 */
   .astryx-item__slot--first-line::before {
+    content: '\200B';
     content: '\200B' / '';
     width: 0;
     overflow: hidden;

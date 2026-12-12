@@ -5,7 +5,7 @@
  * @file Swipe.fixtures.ts
  * @input —
  * @output `swipeFixtures`：层/手势的条目数据（**可 JSON 序列化**）
- * @position Swipe 是无 SFC 的内部模块，parity-dom/parity-css 按 `*.vue` 发现
+ * @position Swipe 是无 SFC 的内部模块，parity-dom 按 `*.vue` 发现
  *   组件，因此本文件不是 L2 输入；它是 Swipe.test.ts 的夹具数据（把数据转成
  *   带 `onActivate` 的 `SwipeEntry`）。见 README「模块形态 / parity」。
  */

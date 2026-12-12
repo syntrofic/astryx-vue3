@@ -462,7 +462,7 @@ const RootWrapper = defineComponent({
   /* 官方 overlay：reduced-motion 下颜色立即变化；触摸屏只允许 opacity 淡出。 */
   @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
     .astryx-thumbnail__image-container--overlay::after {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 

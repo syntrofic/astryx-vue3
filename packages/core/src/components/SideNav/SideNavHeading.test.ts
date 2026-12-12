@@ -90,6 +90,7 @@ describe('SideNavHeading', () => {
       await wrapper.get('button').trigger('click');
       await nextTick();
       const button = document.querySelector('button.astryx-side-nav-heading__popover-heading')!;
+      expect(button.closest('.astryx-layer__root')?.classList.contains('astryx-side-nav-heading__popover-overlap')).toBe(true);
       expect(button.querySelector('a')).toBeNull();
       expect(button.querySelector('.astryx-side-nav-heading__heading-link')?.textContent).toBe('App');
       const support = Array.from(button.querySelectorAll('.astryx-side-nav-heading__link-line-label'));
@@ -106,8 +107,27 @@ describe('SideNavHeading', () => {
     });
     await wrapper.find('button').trigger('click');
     await nextTick();
-    expect(document.querySelector('[role="menu"]')).not.toBeNull();
+    const menu = document.querySelector('[role="menu"]');
+    expect(menu).not.toBeNull();
+    expect(menu?.closest('.astryx-layer__root')?.classList.contains('astryx-side-nav-heading__popover-overlap')).toBe(true);
     wrapper.unmount();
+  });
+
+  it('opens the collapsed icon menu below its anchor without the expanded overlap', async () => {
+    const wrapper = mount(SideNav, {
+      props: {collapsible: {defaultIsCollapsed: true}},
+      slots: {header: () => h(SideNavHeading, {heading: 'App', menu: 'Menu', icon: h('span', 'A')})},
+      attachTo: document.body,
+    });
+    try {
+      await wrapper.get('button[aria-haspopup="true"]').trigger('click');
+      await nextTick();
+      const layer = document.querySelector('[role="menu"]')?.closest('.astryx-layer__root');
+      expect(layer?.classList.contains('astryx-side-nav-heading__popover')).toBe(true);
+      expect(layer?.classList.contains('astryx-side-nav-heading__popover-overlap')).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
   });
 
   it('折叠模式：有 icon 时只渲染 icon（aria-label=heading）', async () => {

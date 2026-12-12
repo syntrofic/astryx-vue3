@@ -620,8 +620,15 @@ defineExpose({el: rootEl});
     height: var(--spacing-4);
     font-size: var(--spacing-4);
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-tree-list-chevron
+      .astryx-tree-list__chevron-icon.astryx-tree-list__chevron-icon {
+      transition-duration: 0s;
+    }
   }
 
   /* styles.chevronExpanded / styles.chevronCollapsed（RTL 镜像折进同一 transform） */

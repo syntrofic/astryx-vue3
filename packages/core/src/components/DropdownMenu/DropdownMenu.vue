@@ -897,12 +897,20 @@ defineExpose({
     background-color: var(--color-background-popover);
     box-shadow: var(--shadow-low);
   }
-  /* 强制色模式下 box-shadow 会被移除，用边框作为表面唯一边界（官方同）。 */
+  /* surfaceEdge.stylex: the inset edge replaces the lost shadow without
+     changing viewport fit. Keyboard focus replaces the edge with the ring. */
   @media (forced-colors: active) {
-    .astryx-dropdown-menu:where(:not(.astryx-popover *)) {
-      border-width: 1px;
-      border-style: solid;
-      border-color: CanvasText;
+    .astryx-dropdown-menu__flyout {
+      outline-width: 1px;
+      outline-style: solid;
+      outline-color: CanvasText;
+      outline-offset: -1px;
+    }
+    .astryx-dropdown-menu__flyout:focus-visible {
+      outline-width: var(--focus-outline-width);
+      outline-style: var(--focus-outline-style);
+      outline-color: var(--focus-outline-color);
+      outline-offset: var(--focus-outline-offset);
     }
   }
   .astryx-dropdown-menu__scrollable {
@@ -1153,11 +1161,6 @@ defineExpose({
     touch-action: auto;
     -webkit-touch-callout: default;
     user-select: auto;
-  }
-  @media (forced-colors: active) {
-    .astryx-dropdown-menu.astryx-dropdown-menu-submenu__frame {
-      border-width: 0;
-    }
   }
   .astryx-dropdown-menu-submenu__region {
     flex-shrink: 0;

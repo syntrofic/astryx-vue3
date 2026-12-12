@@ -177,6 +177,41 @@ describe('Carousel — SSR 结构与 APG 语义', () => {
 });
 
 describe('Carousel — 客户端溢出与导航按钮', () => {
+  it('首次布局直接显示可滚动方向，边缘真正变化后恢复渐变', async () => {
+    let deliver!: (entries: ResizeObserverEntry[]) => void;
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: typeof deliver) { deliver = callback; }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    });
+    let wrapper: MountedCarousel | undefined;
+    try {
+      wrapper = await mountCarousel();
+      const scroller = scrollerOf(wrapper);
+      Object.defineProperties(scroller, {
+        scrollWidth: {configurable: true, value: 300},
+        clientWidth: {configurable: true, value: 100},
+      });
+      const pill = '.astryx-carousel__button-pill--unfaded';
+      expect(wrapper.findAll(pill)).toHaveLength(0);
+      deliver([scroller, ...scroller.children].map(target => ({target}) as ResizeObserverEntry));
+      await Promise.resolve();
+      await nextTick();
+      expect(wrapper.findAll(`${pill} > .astryx-button`)).toHaveLength(2);
+      expect(navButtons(wrapper)[1]!.attributes('aria-disabled')).not.toBe('true');
+      setScrollMetrics(scroller, {scrollLeft: 1});
+      await nextTick();
+      expect(wrapper.findAll(pill)).toHaveLength(2);
+      setScrollMetrics(scroller, {scrollLeft: 100});
+      await nextTick();
+      expect(wrapper.findAll(pill)).toHaveLength(0);
+    } finally {
+      wrapper?.unmount();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('父组件更新插槽时同步更新内容与读屏编号', async () => {
     const count = ref(2);
     const wrapper = mount({

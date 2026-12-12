@@ -289,7 +289,7 @@ defineExpose({el: rootEl});
 
   /* ---- sizeStyles ---- */
   .astryx-segmented-control-item[data-size='sm'] {
-    height: calc(var(--size-element-sm) - 4px);
+    height: max(calc(var(--size-element-sm) - 4px), 1lh);
     border-radius: max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)));
     padding-inline: var(--spacing-2);
     font-size: var(--text-supporting-size);
@@ -297,13 +297,13 @@ defineExpose({el: rootEl});
   }
 
   .astryx-segmented-control-item[data-size='md'] {
-    height: calc(var(--size-element-md) - 4px);
+    height: max(calc(var(--size-element-md) - 4px), 1lh);
     border-radius: max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)));
     padding-inline: var(--spacing-3);
   }
 
   .astryx-segmented-control-item[data-size='lg'] {
-    height: calc(var(--size-element-lg) - 4px);
+    height: max(calc(var(--size-element-lg) - 4px), 1lh);
     border-radius: max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)));
     padding-inline: var(--spacing-3);
   }

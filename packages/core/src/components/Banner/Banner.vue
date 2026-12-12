@@ -501,7 +501,7 @@ const closeIcon = computed<VNode>(() => h(Icon, {icon: 'close', size: 'sm', colo
   /* 官方 chevron：旋转过渡（reduced-motion 下 0）。 */
   .astryx-banner__chevron {
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
   }
 
@@ -511,7 +511,7 @@ const closeIcon = computed<VNode>(() => h(Icon, {icon: 'close', size: 'sm', colo
 
   @media (prefers-reduced-motion: reduce) {
     .astryx-banner__chevron {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 

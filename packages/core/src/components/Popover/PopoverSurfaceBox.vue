@@ -204,10 +204,14 @@ defineExpose({
   .astryx-popover--enter-end {
     animation-name: var(--_astryx-layer-reduced-animation, var(--_astryx-layer-animation-end, astryx-layer-enter-end));
   }
+  /* surfaceEdge.stylex: the inset edge replaces the lost shadow without
+     changing viewport fit. Keyboard focus replaces the edge with the ring. */
   @media (forced-colors: active) {
     .astryx-popover:where(:not(.astryx-popover--bare)) {
-      border-width: 1px;
-      border-style: solid;
+      outline-width: 1px;
+      outline-style: solid;
+      outline-color: CanvasText;
+      outline-offset: -1px;
     }
   }
   .astryx-popover--bare {

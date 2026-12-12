@@ -338,7 +338,7 @@ defineExpose({el: computed(() => containerEl())});
   @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
     .astryx-selectable-card {
       transition-property: opacity;
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 
@@ -408,7 +408,7 @@ defineExpose({el: computed(() => containerEl())});
 
   @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
     .astryx-selectable-card::after {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 

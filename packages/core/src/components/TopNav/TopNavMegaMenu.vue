@@ -284,7 +284,7 @@ defineExpose({el: panel.triggerEl, close: closePanel, isOpen: panel.isOpen});
     height: 1em;
     font-size: inherit;
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
   }
   .astryx-top-nav-mega-menu__chevron.astryx-icon,
@@ -419,8 +419,14 @@ defineExpose({el: panel.triggerEl, close: closePanel, isOpen: panel.isOpen});
     height: 1em;
     font-size: inherit;
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-top-nav-mega-menu__chevron,
+    .astryx-top-nav-mega-menu__drawer-chevron {
+      transition-duration: 0s;
+    }
   }
   .astryx-top-nav-mega-menu__drawer-chevron.astryx-icon,
   .astryx-top-nav-mega-menu__drawer-chevron.astryx-icon__wrapper {

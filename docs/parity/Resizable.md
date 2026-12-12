@@ -66,18 +66,12 @@ orientation 取反轴、`aria-valuenow` 夹在 min/max 内、折叠时 `aria-val
    setup 快照处理（官方每次渲染传新对象）。
 5. **SFC 形态**：目录内无 `.vue`（`ResizeHandle` 为渲染函数 + `resizable.css`）。
    官方没有 `Resizable` 组件，若以目录名生成 `Resizable.vue` 会产生官方不存在的
-   组件名；因此保持内部模块形态。L2/L3 工具按 `*.vue` 发现组件，本模块
-   **不适用**（不是失败），parity 替代口径见下。
+   组件名。此模块以渲染函数实现。
 
 ## parity 口径
 
-- `parity:dom` / `parity:css`：本目录无 `.vue`，工具跳过（不计 ❌）。声明面
-  对照基准为 `docs/specs/css/Resizable.json`（官方抽取），`resizable.css`
-  逐条转写；行为由 `Resizable.test.ts`（23 用例）覆盖，包括 `ResizeHandle`
-  的 SSR 结构/ARIA 与 `LayoutPanel` 契约。
-- 若未来 Lead 决定为 ResizeHandle 增加 SFC 以纳入 L2：需要可 JSON 序列化的
-  fixtures（不含 `resizable` 回调），目录同时满足 `audit-contract` 的
-  `Resizable.vue` 约定；当前不做（会新增官方不存在的 `Resizable` 组件命名）。
+- `parity:css` 从 TypeScript 入口读取 `resizable.css`，与 `docs/specs/css/Resizable.json` 对照 36 组样式。
+- `parity:dom` 只自动发现同名 Vue 文件。`Resizable.test.ts` 单独检查 `ResizeHandle` 的 SSR 结构、ARIA 和 `LayoutPanel` 契约。
 
 ## 未覆盖 / 后续
 

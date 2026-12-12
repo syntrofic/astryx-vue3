@@ -30,6 +30,7 @@
 [发布工作流](https://github.com/syntrofic/astryx-vue3/actions/workflows/github-release.yml) 在预检和标签构建中执行以下步骤。每次运行的 `astryx-api`、`browser-visual`、`browser-states`、`browser-interactions` 产物保留该提交的报告。跳过和不适用场景分别统计。
 
 - 对照同一版的官方组件、CSS、七套主题、图标和消息目录，执行 SSR DOM、样式声明、静态截图与交互态截图比对。SSR 只归一化框架生成的结构、标识符和样式表示，保留调用方 ID 和引用关系。像素对照使用 Chromium 的 neutral 浅色主题。隐藏层、无法独立渲染的子部件及不可触发的状态不算通过。
+- 样式检查覆盖 111 个组件目录，包括 `Heading` 从 Text 引入的共享样式，以及 `NavItem`、`Resizable` 和 `Swipe` 的独立样式表。动态变量、计算表达式和级联造成的静态值差异在报告中单列。Chromium 额外检查强制颜色下菜单与触发按钮的宽度变化、内侧描边和键盘焦点。
 - 执行 TypeScript、Vue 与 CLI 测试，以及 Chromium、Firefox、WebKit 的桌面和模拟触屏交互。真机输入法、辅助技术和系统手势仍需[设备验收](https://github.com/syntrofic/astryx-vue3/blob/syntrofic-ui/docs/14-manual-device-checklist.md)。
 - 从实际 Vue 归档新建消费项目，核对两个命名空间下的 264 个原生 ESM 导入、七套主题、字体、样式、SSR、类型、生产 Vite 构建、源码复制及断网 Chromium 点击。
 - 从实际 React 归档新建消费项目，核对上游构建文件与依赖来源、215 个原生 ESM 导入、Babel、PostCSS、Next.js 和 Vite 集成、原版 CLI 命令与程序式入口、主题、SSR、Rich Text、Vega 及 TSX 正反例。

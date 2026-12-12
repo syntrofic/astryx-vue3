@@ -418,7 +418,7 @@ onBeforeUnmount(() => {
     line-height: var(--text-body-leading);
     transform: translateY(var(--_toast-swipe-y, 0px)) scale(var(--_toast-swipe-scale, 1));
     transition-property: opacity, transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0));
     transition-timing-function: var(--ease-standard);
     background-color: var(--color-background-inverted);
   }

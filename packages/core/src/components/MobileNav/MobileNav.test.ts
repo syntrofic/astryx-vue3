@@ -11,6 +11,7 @@ import {createSSRApp, h, nextTick} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import MobileNav from './MobileNav.vue';
 import MobileNavToggle from './MobileNavToggle.vue';
+import {mobileNavCloseDelay} from './mobileNavMotion';
 
 async function ssr(component: unknown, props: Record<string, unknown> = {}, slots: Record<string, unknown> = {}) {
   const app = createSSRApp({render: () => h(component as never, props, slots)});
@@ -22,6 +23,40 @@ afterEach(() => {
 });
 
 describe('MobileNav', () => {
+  it('closes inside the shortest display transition, immediately under reduced motion', () => {
+    expect(mobileNavCloseDelay('0.25s', false)).toBe(150);
+    expect(mobileNavCloseDelay('540ms, 0.12s', false)).toBe(72);
+    expect(mobileNavCloseDelay('0.8s', false)).toBe(250);
+    expect(mobileNavCloseDelay('var(--duration-medium)', false)).toBe(250);
+    expect(mobileNavCloseDelay('0s', false)).toBe(0);
+    expect(mobileNavCloseDelay('0.25s', true)).toBe(0);
+  });
+
+  it('holds the closing dialog until close and cancels a pending close on reopen', async () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    host.setAttribute('data-astryx-reduced-motion', '');
+    const wrapper = mount(MobileNav, {
+      props: {isOpen: true, header: 'Menu'},
+      attachTo: host,
+    });
+    try {
+      const dialog = wrapper.get('dialog').element;
+      await wrapper.setProps({isOpen: false});
+      expect(dialog.open).toBe(true);
+      expect(dialog.classList.contains('astryx-mobile-nav__open')).toBe(true);
+      expect(dialog.classList.contains('astryx-mobile-nav__backdrop-open')).toBe(false);
+      await wrapper.setProps({isOpen: true});
+      await new Promise(resolve => setTimeout(resolve, 0));
+      expect(dialog.open).toBe(true);
+      await wrapper.setProps({isOpen: false});
+      await new Promise(resolve => setTimeout(resolve, 0));
+      expect(dialog.open).toBe(false);
+      expect(dialog.classList.contains('astryx-mobile-nav__open')).toBe(false);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('merges xstyle on the dialog with inline styles taking precedence', async () => {
     const html = await ssr(MobileNav, {xstyle: {color: 'red', padding: '2px'}, style: {color: 'blue'}});
     const dialog = html.match(/<dialog[^>]*>/)?.[0] ?? '';

@@ -589,7 +589,7 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
     height: fit-content;
     overscroll-behavior: contain;
     opacity: 0;
-    animation-duration: var(--duration-medium-max);
+    animation-duration: calc(var(--duration-medium-max) * (1 - var(--_astryx-reduced-motion, 0)));
     animation-timing-function: var(--ease-standard);
     animation-fill-mode: backwards;
     /* 官方 layerTextReset + layerStructureReset（共享 Layer 模块） */

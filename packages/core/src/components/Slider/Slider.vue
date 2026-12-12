@@ -1874,7 +1874,7 @@ defineExpose({
 
   @media (prefers-reduced-motion: reduce) {
     .astryx-slider-thumb {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 

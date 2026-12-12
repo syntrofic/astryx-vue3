@@ -94,10 +94,8 @@ const resizable = useResizable({
 
 ## parity 口径
 
-- L2/L3 工具按 `*.vue` 发现组件（`parity-dom`/`parity-css`），本模块无 SFC，
-  因此 **L2/L3 不适用**（不是失败）。`Resizable.fixtures.ts` 是单测夹具。
-- 声明级一致性在 `docs/specs/css/Resizable.json` 有官方抽取规格；
-  `resizable.css` 逐条转写（含 `:is([dir="rtl"] *)` 分支与 tokens）。
+- `parity:css` 直接读取 TypeScript 入口导入的 `resizable.css`，按 `docs/specs/css/Resizable.json` 核对 36 组样式。
+- `ResizeHandle` 使用 TypeScript 渲染函数。`Resizable.fixtures.ts` 由 `Resizable.test.ts` 用于验证 SSR 结构与 ARIA。`parity:dom` 只自动发现有同名 Vue 文件的用例。
 - 行为（状态机/键盘/ARIA/持久化/LayoutPanel 契约）由 `Resizable.test.ts` 覆盖。
 
 ## 测试

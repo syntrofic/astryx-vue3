@@ -367,7 +367,7 @@ function renderCallRow(call: ChatToolCallItem): unknown[] {
     color: var(--color-text-secondary);
   }
   .astryx-chat-tool-calls__chevron-icon {
-    transition: transform var(--duration-fast) var(--ease-standard);
+    transition: transform calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))) var(--ease-standard);
   }
   .astryx-chat-tool-calls__chevron-icon--expanded {
     transform: rotate(180deg);

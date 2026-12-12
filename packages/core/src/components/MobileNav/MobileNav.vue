@@ -71,11 +71,8 @@
  * </dialog>
  * ```
  *
- * 动画（P1-M4，2026-11-25）：抽屉滑入/滑出与 `::backdrop` 淡入淡出已从 CSS
- * transition 迁到共享 motion 层（`mobileNavMotion.ts`：共享 `animator` + 主题
- * `--duration-medium` / `--ease-standard` + 共享 Reduce Motion 判定）；`<dialog>`
- * 的原生模态在退出动画结束前保持，随后恢复打开前的焦点。
- * CSS 用主题令牌提供布局、静态落点和不支持动画时的初始样式。
+ * 抽屉和遮罩由 CSS 过渡驱动。原生 dialog 保持展示，直到按主题时长安排的
+ * close() 恢复焦点。缺少 CSS 过渡的环境使用共享 animator 兜底。
  *
  * 跨 AppShell 断点的宿主卸载及真机触摸路径仍需核对。
  */
@@ -84,6 +81,7 @@ defineOptions({name: 'MobileNav', inheritAttrs: false});
 import {getDataTestId} from '../../utils/getDataTestId';
 import {notifyTopLayerEntry, useModalOutlet} from '../Layer/modalOutlet';
 import {holdInput} from '../Layer/inputHold';
+import {holdEntranceInput} from '../Layer/holdEntranceInput';
 import {useBackdropPress} from '../Layer/useBackdropPress';
 import {useLayerDismissal} from '../Layer/useLayerDismissal';
 import {useFocusRegionContainment} from '../../composables/useFocusTrap';
@@ -107,7 +105,8 @@ import {Button} from '../Button';
 import {Heading} from '../Heading';
 import {Icon} from '../Icon';
 import {useScrollLock} from '../../composables/useScrollLock';
-import {useMobileNavMotion} from './mobileNavMotion';
+import {mobileNavCloseDelay, useMobileNavMotion} from './mobileNavMotion';
+import {themeReducesMotion} from '../../motion/themeReducesMotion';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/MobileNav/MobileNav.generated';
 import RenderNode, {isRenderableValue} from './renderNode';
@@ -163,9 +162,7 @@ const navigationLabel = computed(
 const autoSide = ref<'start' | 'end'>('end');
 const resolvedSide = computed(() => (props.side === 'auto' ? autoSide.value : props.side));
 
-// 抽屉开合动画（P1-M4）：抽屉位移 + ::backdrop 透明度都交给共享 motion animator；
-// 时长/曲线读主题 --duration-medium / --ease-standard，Reduce Motion 走共享判定。
-// 动画完成之前保留原生模态对话框。
+// Shared animator fallback for hosts without CSS transitions.
 const drawerMotion = useMobileNavMotion({
   dialog: () => dialogEl.value,
   drawer: () => drawerEl.value,
@@ -191,7 +188,7 @@ const dialogClasses = computed(() =>
     'astryx-mobile-nav__dialog',
     'astryx-mobile-nav__backdrop',
     isOpen.value && 'astryx-mobile-nav__backdrop-open',
-    isOpen.value && 'astryx-mobile-nav__open',
+    isModalActive.value && 'astryx-mobile-nav__open',
   ]
     .filter(Boolean)
     .join(' '),
@@ -314,6 +311,12 @@ function syncDialogOpen(): void {
   releaseEntrance?.();
   releaseEntrance = null;
 
+  const view = dialog.ownerDocument.defaultView;
+  const reducesMotion = view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true ||
+    themeReducesMotion(dialog);
+  // holdEntranceInput observes the running transitions through getAnimations().
+  const usesTransitions = typeof drawerEl.value?.getAnimations === 'function' &&
+    view?.CSS?.supports?.('transition-property', 'transform') === true;
   if (isOpen.value) {
     if (!dialog.open) {
       if (props.side === 'auto') resolveAutoSide(dialog);
@@ -336,6 +339,10 @@ function syncDialogOpen(): void {
       if (drawerEl.value) focusForLastInput(drawerEl.value);
     }
     isPresented.value = true;
+    if (usesTransitions || reducesMotion) {
+      releaseEntrance = holdEntranceInput(dialog, {entrance: drawerEl.value, capMs: MAX_EXIT_MS});
+      return;
+    }
     const entrance = drawerMotion.enter();
     if (entrance && isCoarsePointer(dialog.ownerDocument.defaultView)) {
       const timeout = new Promise<void>(resolve => setTimeout(resolve, MAX_EXIT_MS));
@@ -352,6 +359,13 @@ function syncDialogOpen(): void {
     if (presenceRevision !== revision || isOpen.value || !dialog?.open) return;
     clearPendingExit();
     closeAndRestoreFocus(dialog);
+  }
+  if (usesTransitions || reducesMotion) {
+    // Close while the modal is still rendered, even under WebKit where
+    // discrete display transitions may not hold the layer until close().
+    const duration = view?.getComputedStyle(dialog).transitionDuration ?? '';
+    pendingExit = setTimeout(finish, mobileNavCloseDelay(duration, reducesMotion));
+    return;
   }
   const exit = drawerMotion.exit();
   if (!exit) {
@@ -445,13 +459,11 @@ defineExpose({
   }
 
   /* src/MobileNav/MobileNav.tsx :: backdrop */
-  /* P1-M4：透明度由共享 animator 写 dialog 上的私有属性（见 mobileNavMotion.ts），
-     ::backdrop 只消费它；不再用 CSS transition（官方原实现在下面 parity 文档登记）。 */
   .astryx-mobile-nav__backdrop::backdrop {
     background-color: var(--color-overlay);
     opacity: var(--astryx-mobile-nav-backdrop-opacity, 0);
-    /* 官方 stylex 声明面（L3 对齐用）：运行时由共享 animator 写入 opacity/内联关闭 transition，
-       这条保留只为与官方声明集一致，实际不驱动动画。 */
+    transition-property: opacity;
+    transition-duration: var(--duration-medium);
     transition-timing-function: var(--ease-standard);
   }
 
@@ -459,10 +471,16 @@ defineExpose({
   .astryx-mobile-nav__backdrop.astryx-mobile-nav__backdrop-open::backdrop {
     opacity: var(--astryx-mobile-nav-backdrop-opacity, 1);
   }
+  @starting-style {
+    .astryx-mobile-nav__backdrop.astryx-mobile-nav__backdrop-open::backdrop {
+      opacity: 0;
+    }
+  }
 
   /* src/MobileNav/MobileNav.tsx :: drawer */
   .astryx-mobile-nav__drawer {
-    /* 官方 stylex 声明面（L3 对齐用）：运行时动画由共享 animator 驱动、内联关闭 transition。 */
+    transition-property: transform;
+    transition-duration: calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0));
     transition-timing-function: var(--ease-standard);
     position: absolute;
     top: 0;
@@ -474,6 +492,12 @@ defineExpose({
     box-sizing: border-box;
     overflow: hidden;
     outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-mobile-nav__backdrop::backdrop,
+    .astryx-mobile-nav__drawer {
+      transition-duration: 0.01s;
+    }
   }
 
   /* src/MobileNav/MobileNav.tsx :: width（动态值 → CSS 变量 + 类规则，ADR-4） */
@@ -514,6 +538,16 @@ defineExpose({
   /* src/MobileNav/MobileNav.tsx :: drawerEndOpen */
   .astryx-mobile-nav__drawer.astryx-mobile-nav__drawer-end-open {
     transform: translateX(0);
+  }
+  @starting-style {
+    .astryx-mobile-nav__drawer.astryx-mobile-nav__drawer-start-open,
+    .astryx-mobile-nav__drawer.astryx-mobile-nav__drawer-end-open:is([dir='rtl'] *) {
+      transform: translateX(-100%);
+    }
+    .astryx-mobile-nav__drawer.astryx-mobile-nav__drawer-end-open,
+    .astryx-mobile-nav__drawer.astryx-mobile-nav__drawer-start-open:is([dir='rtl'] *) {
+      transform: translateX(100%);
+    }
   }
 
   /* src/MobileNav/MobileNav.tsx :: header */

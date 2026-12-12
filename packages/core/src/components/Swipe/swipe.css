@@ -85,19 +85,11 @@
 
   /* 条目贴住外边缘：随轨道反向平移，直到行揭开全部条目（打开宽度），
      之后随行移动。公式与官方 SWIPE_ENTRIES_X 逐字符一致。 */
-  .astryx-swipe__panel {
-    --_astryx-swipe-entries-x: calc(
-      var(--_item-swipe-pin, 0px) -
-        var(--_item-swipe-sign, 1) *
-        min(
-          var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px),
-          var(--_item-swipe-open, 0px)
-        )
-    );
-  }
-
   .astryx-item-swipe-action {
-    transform: translate3d(var(--_astryx-swipe-entries-x, 0px), 0, 0);
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+    transform: translate3d(calc(var(--_item-swipe-pin, 0px) - var(--_item-swipe-sign, 1) * min(var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px), var(--_item-swipe-open, 0px))), 0, 0);
     flex-shrink: 0;
     pointer-events: auto;
     display: flex;
@@ -139,14 +131,7 @@
      空间；滑出时用它的颜色填满行。仅装饰，在伪元素上。 */
   .astryx-item-swipe-action--outer {
     position: relative;
-    transform: translate3d(
-      calc(
-        var(--_astryx-swipe-entries-x, 0px) +
-          var(--_item-swipe-slide, 0px) * var(--_item-swipe-confirm, 0)
-      ),
-      0,
-      0
-    );
+    transform: translate3d(calc(calc(var(--_item-swipe-pin, 0px) - var(--_item-swipe-sign, 1) * min(var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px), var(--_item-swipe-open, 0px))) + var(--_item-swipe-slide, 0px) * var(--_item-swipe-confirm, 0)), 0, 0);
   }
 
   .astryx-item-swipe-action--outer-leading::after {

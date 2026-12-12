@@ -290,7 +290,7 @@ useModalOutlet(dialogEl, () => isOpen.value && props.hasScrim);
     height: 100dvh;
     display: none;
     transition-property: transform;
-    transition-duration: var(--duration-medium);
+    transition-duration: calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0));
     transition-timing-function: var(--ease-standard);
     /* 官方 layerTextReset + layerStructureReset */
     font-family: var(--font-family-body);

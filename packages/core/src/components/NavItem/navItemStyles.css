@@ -31,7 +31,7 @@
   .astryx-nav-item--selected:active,
   .astryx-nav-item--selected[data-astryx-press='on'],
   .astryx-nav-item--selected[data-astryx-press='fading'] {
-    background-color: var(--_astryx-nav-item-selection-fill, var(--color-neutral));
+    background-color: var(--color-neutral);
   }
 
   .astryx-nav-item--selected {
@@ -44,13 +44,19 @@
 
   @media (hover: hover) {
     .astryx-nav-item--selected:hover:where(:not(:disabled, [aria-disabled='true'])) {
-      background-color: var(--_astryx-nav-item-selection-fill, var(--color-neutral));
+      background-color: var(--color-neutral);
     }
   }
 
   @media (forced-colors: active) {
+    .astryx-nav-item--selected,
+    .astryx-nav-item--selected:hover:where(:not(:disabled, [aria-disabled='true'])),
+    .astryx-nav-item--selected:active,
+    .astryx-nav-item--selected[data-astryx-press='on'],
+    .astryx-nav-item--selected[data-astryx-press='fading'] {
+      background-color: Highlight;
+    }
     .astryx-nav-item--selected {
-      --_astryx-nav-item-selection-fill: Highlight;
       color: HighlightText;
     }
   }

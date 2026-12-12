@@ -15,8 +15,18 @@
     pointer-events: none;
     opacity: 0;
     transition-property: opacity, display, overlay;
-    transition-duration: 150ms;
+    transition-duration: calc(150ms * (1 - var(--_astryx-reduced-motion, 0)));
     transition-behavior: allow-discrete;
+  }
+  @media (pointer: coarse) {
+    .astryx-keyboard-hint {
+      transition-duration: 150ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
+    .astryx-keyboard-hint {
+      transition-duration: 0s;
+    }
   }
 
   .astryx-keyboard-hint:popover-open,

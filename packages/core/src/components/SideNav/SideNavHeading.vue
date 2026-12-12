@@ -34,7 +34,7 @@
     </button>
     <Layer
       :id="panel.layerId"
-      :xstyle="headingPopoverBelow"
+      class="astryx-side-nav-heading__popover"
       :open="panel.isOpen.value"
       mode="context"
       :anchor="panel.anchorEl.value"
@@ -246,7 +246,7 @@
   <Layer
     v-if="hasMenu && !isCollapsed && (isWholeHeadingTrigger || hasAnyHref)"
     :id="panel.layerId"
-    :xstyle="headingPopoverOverlap"
+    class="astryx-side-nav-heading__popover-overlap"
     :open="panel.isOpen.value"
     mode="context"
     :anchor="panel.anchorEl.value"
@@ -328,7 +328,6 @@ defineOptions({name: 'SideNavHeading', inheritAttrs: false});
 import {usePressFeedback} from '../../composables/usePressFeedback';
 import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import NavHeadingMenuHost from '../NavMenu/NavHeadingMenuHost.vue';
-import {headingPopoverOverlap, headingPopoverBelow} from '../NavMenu/navHeadingPopoverStyles';
 import {computed, createTextVNode, defineComponent, Fragment, h, isVNode, mergeProps, useAttrs, useId, useSlots, type Component, type ComponentPublicInstance, type CSSProperties, type VNode, type VNodeChild} from 'vue';
 import {themeProps, toStyle} from '../../utils';
 import {Icon} from '../Icon';
@@ -830,7 +829,16 @@ defineExpose({el: panel.anchorEl, close: () => panel.close()});
     font-size: inherit;
   }
 
-  /* src/SideNav/SideNavHeading.tsx :: popover / popoverOverlap（Layer 定位承担，
-     叠压位移在 docs/parity/SideNavHeading.md 登记为 TEMP-PENDING） */
+  /* The outer layer owns the offset. Override its below-placement clearance
+     without affecting the focusable surface or TopNav's fixed 8px inset. */
+  .astryx-layer__root.astryx-layer__placement-below.astryx-layer__align-start.astryx-side-nav-heading__popover {
+    min-width: anchor-size(width);
+    margin-top: var(--spacing-1);
+  }
+  .astryx-layer__root.astryx-layer__placement-below.astryx-layer__align-start.astryx-side-nav-heading__popover-overlap {
+    min-width: calc(anchor-size(width) + 2 * (var(--spacing-1) + var(--spacing-1)));
+    margin-top: calc(-1 * anchor-size(height) - (var(--spacing-1) + var(--spacing-1)));
+    margin-inline-start: calc(-1 * (var(--spacing-1) + var(--spacing-1)));
+  }
 }
 </style>

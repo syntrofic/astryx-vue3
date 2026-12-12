@@ -428,7 +428,7 @@ defineExpose({el: wrapperEl});
   @media (prefers-reduced-motion: reduce) {
     .astryx-tab-strip--scroll {
       scroll-behavior: auto;
-      transition-duration: 0;
+      transition-duration: 0ms;
     }
   }
 

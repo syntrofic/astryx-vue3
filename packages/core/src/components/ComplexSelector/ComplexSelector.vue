@@ -887,8 +887,7 @@ defineExpose({el: triggerEl, ...handle});
   }
   .astryx-complex-selector__trigger-icon {
     transition-property: transform;
-    transition-duration: var(--duration-fast);
-    transition-duration: 0;
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
     transform-origin: center;
   }

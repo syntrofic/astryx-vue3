@@ -7,7 +7,7 @@
  * @output `fixtures`：ResizeHandle 的 props（**可 JSON 序列化**，不含
  *   `resizable`——它是带回调的不透明对象）
  * @position Resizable 是无 SFC 的内部模块（`ResizeHandle.ts` 渲染函数 +
- *   `resizable.css`），parity-dom/parity-css 按 `*.vue` 发现组件，因此本文件
+ *   `resizable.css`），parity-dom 按 `*.vue` 发现组件，因此本文件
  *   不是 L2 输入；它是 Resizable.test.ts 的 SSR 夹具。见 README「parity」。
  */
 

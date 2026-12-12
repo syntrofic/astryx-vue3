@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, onScopeDispose, shallowRef, type ComputedRef} from 'vue';
-import {observeResize} from '../utils/sharedResizeObserver';
+import {observeResizeAfterLayout} from '../utils/sharedResizeObserver';
 
 /**
  * Where the content is shown while something other than scrolling moves it:
@@ -38,8 +38,30 @@ function isRendered(el: HTMLElement): boolean {
  * each child's size, the children added or removed, and its class or style.
  * Returns the teardown, which ends every observation.
  */
-function observeContent(el: HTMLElement, measure: () => void): () => void {
-  const unobserveContainer = observeResize(el, measure);
+function observeContent(
+  el: HTMLElement,
+  measure: () => void,
+  measureFirst: () => void,
+): () => void {
+  let active = true;
+  let laidOut = false;
+  let firstPending = false;
+  // Wait for all callbacks in this delivery, including any initial scroll
+  // to a selected tab. The edges still commit before the browser paints.
+  const unobserveContainer = observeResizeAfterLayout(el, () => {
+    if (laidOut) {
+      measure();
+      return;
+    }
+    if (firstPending) return;
+    firstPending = true;
+    queueMicrotask(() => {
+      firstPending = false;
+      if (!active) return;
+      laidOut = true;
+      measureFirst();
+    });
+  });
   const unobserveChildren = new Map<Element, () => void>();
   const followChildren = () => {
     const children = new Set(el.children);
@@ -51,11 +73,15 @@ function observeContent(el: HTMLElement, measure: () => void): () => void {
     }
     for (const child of children) {
       if (!unobserveChildren.has(child)) {
-        unobserveChildren.set(child, observeResize(child, measure));
+        const unsubscribe = observeResizeAfterLayout(child, entry => {
+          if (entry != null && !firstPending) measure();
+        });
+        if (unsubscribe) unobserveChildren.set(child, unsubscribe);
       }
     }
   };
   followChildren();
+  if (!unobserveContainer) measure();
   const Observer = el.ownerDocument.defaultView?.MutationObserver;
   const mutations =
     Observer
@@ -70,12 +96,13 @@ function observeContent(el: HTMLElement, measure: () => void): () => void {
     attributeFilter: ['class', 'style'],
   });
   return () => {
+    active = false;
     mutations?.disconnect();
     for (const unobserve of unobserveChildren.values()) {
       unobserve();
     }
     unobserveChildren.clear();
-    unobserveContainer();
+    unobserveContainer?.();
   };
 }
 
@@ -92,10 +119,11 @@ export function useScrollOverflow(): {
 }
 
 export function useShownScrollOverflow() {
-  const state = shallowRef<ScrollOverflowState>({
+  const state = shallowRef<ScrollOverflowState & {isFirstMeasurement: boolean}>({
     overflowStart: false,
     overflowEnd: false,
     hasOverflow: false,
+    isFirstMeasurement: false,
   });
   let target: HTMLElement | null = null;
   let unobserve: (() => void) | undefined;
@@ -109,14 +137,15 @@ export function useShownScrollOverflow() {
     }
   }
 
-  function measure() {
+  function measure(isFirstMeasurement = false) {
     if (!target) return;
     const offset = shown?.offset ?? Math.abs(target.scrollLeft);
     const travel = shown?.travel ?? target.scrollWidth - target.clientWidth;
-    const next: ScrollOverflowState = {
+    const next = {
       overflowStart: offset > 1,
       overflowEnd: offset < travel - 1,
       hasOverflow: travel > 1,
+      isFirstMeasurement,
     };
     const previous = state.value;
     if (next.overflowStart !== previous.overflowStart ||
@@ -126,8 +155,12 @@ export function useShownScrollOverflow() {
     }
   }
 
-  function measureVisible() {
-    if (target && (shown || isRendered(target))) measure();
+  function measureOnScroll() {
+    measure();
+  }
+
+  function measureVisible(first = false) {
+    if (target && (shown || isRendered(target))) measure(first);
   }
 
   function followShown(position: ShownPosition | null) {
@@ -155,12 +188,12 @@ export function useShownScrollOverflow() {
     cancelRelease();
     unobserve?.();
     unobserve = undefined;
-    target?.removeEventListener('scroll', measure);
+    target?.removeEventListener('scroll', measureOnScroll);
     if (target) shown = null;
     target = element;
     if (element) {
-      element.addEventListener('scroll', measure, {passive: true});
-      unobserve = observeContent(element, measureVisible);
+      element.addEventListener('scroll', measureOnScroll, {passive: true});
+      unobserve = observeContent(element, measureVisible, () => measureVisible(true));
     }
   }
 
@@ -172,5 +205,6 @@ export function useShownScrollOverflow() {
     overflowStart: computed(() => state.value.overflowStart),
     overflowEnd: computed(() => state.value.overflowEnd),
     hasOverflow: computed(() => state.value.hasOverflow),
+    isFirstMeasurement: computed(() => state.value.isFirstMeasurement),
   };
 }

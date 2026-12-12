@@ -163,7 +163,7 @@ defineExpose({el: inputEl});
 
   @media (prefers-reduced-motion: reduce) {
     .astryx-field-panel-search__field {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 

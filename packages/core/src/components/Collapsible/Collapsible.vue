@@ -424,8 +424,14 @@ defineExpose({el: rootEl, isOpen, triggerEl, contentEl});
     font-size: var(--text-large-size);
     line-height: var(--text-large-leading);
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-collapsible-trigger .astryx-collapsible__chevron[data-size='sm'] {
+      transition-duration: 0s;
+    }
   }
 
   .astryx-collapsible__chevron--open {

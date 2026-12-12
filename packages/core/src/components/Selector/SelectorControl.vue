@@ -1300,10 +1300,18 @@ defineExpose({
     opacity: 1;
     transition-property: opacity;
     transition-duration: var(--duration-fast);
-    transition-duration: 200ms;
-    transition-duration: 0;
     transition-timing-function: ease;
-    transition-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
+    .astryx-selector__dropdown {
+      transition-duration: 200ms;
+      transition-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
+    .astryx-selector__dropdown {
+      transition-duration: 0s;
+    }
   }
   .astryx-selector__dropdown--input {
     padding-inline: calc(var(--spacing-1) + var(--border-width));

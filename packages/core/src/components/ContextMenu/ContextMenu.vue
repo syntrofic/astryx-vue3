@@ -481,11 +481,20 @@ defineExpose({
     touch-action: pan-y pinch-zoom;
     overscroll-behavior: contain;
   }
+  /* surfaceEdge.stylex: the inset edge replaces the lost shadow without
+     changing viewport fit. Keyboard focus replaces the edge with the ring. */
   @media (forced-colors: active) {
-    .astryx-context-menu {
-      border-width: 1px;
-      border-style: solid;
-      border-color: CanvasText;
+    .astryx-context-menu:where(:not(.astryx-context-menu--sheet)) {
+      outline-width: 1px;
+      outline-style: solid;
+      outline-color: CanvasText;
+      outline-offset: -1px;
+    }
+    .astryx-context-menu:where(:not(.astryx-context-menu--sheet)):focus-visible {
+      outline-width: var(--focus-outline-width);
+      outline-style: var(--focus-outline-style);
+      outline-color: var(--focus-outline-color);
+      outline-offset: var(--focus-outline-offset);
     }
   }
   .astryx-context-menu__popover {

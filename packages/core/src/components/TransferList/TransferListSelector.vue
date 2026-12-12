@@ -4,7 +4,6 @@
 import {Button} from '../Button';
 import {ComplexSelector} from '../ComplexSelector';
 import {HStack} from '../HStack';
-import {LAYER_VIEWPORT_INSET} from '../Layer';
 import {useTranslator} from '../../i18n/useTranslator';
 import {computed, useAttrs, provide, shallowRef, toRaw, useTemplateRef, watch, type VNodeChild} from 'vue';
 import {adaptReorderable, reorderableOptions} from '../../internal/reorder';
@@ -57,7 +56,6 @@ const staged = computed(() => props.commitBehavior === 'staged');
 const resolvedWidth = computed(() => typeof props.width === 'number' ? props.width + 'px' : props.width ?? 'min(41rem, calc(100vw - 32px))');
 const contentStyle = computed(() => ({
   '--astryx-transfer-list-width': resolvedWidth.value,
-  maxInlineSize: LAYER_VIEWPORT_INSET.maxInlineSize, maxBlockSize: LAYER_VIEWPORT_INSET.maxBlockSize,
 }));
 const busy = shallowRef(false);
 provide(transferListBusy, computed(() => !!props.isLoading || busy.value));
@@ -147,7 +145,12 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
 @layer astryx-base {
 .astryx-complex-selector__content:has(> .astryx-transfer-list-selector__surface) {
   width: var(--astryx-transfer-list-width);
-  max-width: var(--astryx-transfer-list-width);
+  /* StyleX contentCap overrides the field's max-width. Keep both
+     firstThatWorks fallbacks before the safe-area and keyboard caps. */
+  max-width: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
+  max-width: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
+  max-height: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
+  max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
   padding: 0;
   overflow: hidden;
   border-radius: inherit;

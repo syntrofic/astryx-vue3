@@ -3,16 +3,8 @@
 /**
  * @file mobileNavMotion.ts（MobileNav）
  * @input 原生 `<dialog>`、抽屉容器、当前侧（start/end）与打开状态的 getter
- * @output 抽屉开合的共享 motion：抽屉沿 x 轴滑入/滑出 + `::backdrop` 透明度；
- *   全部由共享 `packages/core/src/motion/` 的 `animator` 播放
- * @position MobileNav 私有 composable。官方 MobileNav 用 CSS transition
- *   （`transform` + `::backdrop opacity`，主题 `--duration-medium` /
- *   `--ease-standard`）表达开合；P1-M4 把这两条动画迁到共享 animator：
- *   - 时长/曲线仍从同一组主题令牌读（`readThemeTiming`），主题调时长/曲线/主题
- *     tempo 都继续生效；
- *   - Reduce Motion 走共享判定（`animator` 内部的 `prefers-reduced-motion` +
- *     主题 `data-astryx-reduced-motion`：细指针立即落位、粗指针 200ms 交叉淡化）；
- *   - MobileNav 等待实际退场结束再关闭原生 dialog，动画中仍在顶层。
+ * @output 原生过渡的关闭时机，以及不支持 CSS 过渡时的共享 animator
+ * @position MobileNav 私有逻辑。浏览器使用 CSS 过渡，减弱动效时立即安排关闭。
  *
  * 实现要点：抽屉关闭态由 CSS 的 `transform: translateX(±100%)` 定位；动画期间
  * 用 animator 的独立 `translate` 通道（x）叠加位移：
@@ -34,6 +26,23 @@ import {
   type MotionHandle,
 } from '../../motion/animator';
 import {readThemeTiming} from '../../motion/themeTiming';
+
+// Match MobileNav.tsx and AppShellMobileContext.tsx. The modal must close
+// before its discrete display transition ends, with headroom for a slow frame.
+const MAX_CLOSE_DELAY_MS = 250;
+const CLOSE_WITHIN_HOLD = 0.6;
+
+export function mobileNavCloseDelay(duration: string, reducesMotion: boolean): number {
+  if (reducesMotion) return 0;
+  let shortest = Infinity;
+  for (const part of duration.split(',')) {
+    const value = part.trim();
+    const amount = Number.parseFloat(value);
+    if (!Number.isFinite(amount) || !value.endsWith('s')) continue;
+    shortest = Math.min(shortest, value.endsWith('ms') ? amount : amount * 1000);
+  }
+  return Math.max(0, Math.min(MAX_CLOSE_DELAY_MS, shortest * CLOSE_WITHIN_HOLD));
+}
 
 /** 官方抽屉/遮罩 transition 用的两个主题令牌。 */
 const DRAWER_TIMING = {

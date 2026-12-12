@@ -309,7 +309,7 @@ defineExpose({el: computed(() => containerEl())});
 
   @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
     .astryx-clickable-card::after {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 
@@ -352,7 +352,7 @@ defineExpose({el: computed(() => containerEl())});
 
   @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
     .astryx-card.astryx-clickable-card--bordered {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 

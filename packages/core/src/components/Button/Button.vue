@@ -635,7 +635,7 @@ defineExpose({
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-button {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
   .astryx-button:focus-visible {
@@ -993,7 +993,7 @@ defineExpose({
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-button__content--loading-delayed {
-      animation-delay: 0;
+      animation-delay: 0s;
     }
   }
   .astryx-button__spinner {
@@ -1013,7 +1013,7 @@ defineExpose({
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-button__spinner--delayed {
-      animation-delay: 0;
+      animation-delay: 0s;
     }
   }
   @keyframes astryx-button-spinner-reveal {

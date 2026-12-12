@@ -14,7 +14,7 @@
 - Vue 实现：`packages/core/src/components/Chat/`（18 个 SFC：14 个公开组件 +
   ChatComposerTokenElement + 内部 ChatPastedTextToken / ChatToolCallRow + 家族占位 Chat.vue）
 - 结论：DOM ✅（L2：136/136 fixtures 通过，15/16 组件；`Chat` 家族占位 n/a）/
-  样式 ✅（L3：199 个 style key → 187 ✅ + 7 个 ⚠️ + 5 个 n/a 登记，
+  样式 ✅（L3：199 个 style key → 191 ✅ + 3 个 ⚠️ + 5 个 n/a 登记，
   0 ❌、0 多余属性）/ 行为 ⚠️（触发菜单 UI 与键盘 ride 等见下方 GAP 清单；
   软件键盘 lift 与长粘贴 tap-stop 已落地）
 - 覆盖：fixtures 共 15 组（Chat 家族占位 2 条；其余每组件 4–19 条），覆盖 3 个 sender、
@@ -47,10 +47,11 @@ ChatComposer ChatComposerDrawer ChatComposerInput ChatToolCalls ChatComposerToke
 
 ## L3（parity:css）结果与已知限制
 
-**结果：199 个 style key · 187 ✅ · 7 ⚠️ · 5 个 n/a 登记
+**结果：199 个 style key · 191 ✅ · 3 ⚠️ · 5 个 n/a 登记
 （ChatToolCalls pile 等视觉声明面保留）· 0 ❌ · 多余属性 0 ·
 `@layer astryx-base` ✅。**
-其中 4 个提示来自边框令牌回退、听写条、滚动按钮与工具调用箭头的过渡时长。3 个为 ADR-4 动态值，涉及
+ChatComposer 的平面边框和悬停内阴影使用 `--color-border-control`。两档悬停阴影仅在支持悬停的设备生效。
+余下 3 个提示为 ADR-4 动态值，涉及
 `ChatLayout.messageAreaEndRoom`、`ChatLayout.dockLift`、`ChatMessageBubble.sizing`。
 其它结论：
 

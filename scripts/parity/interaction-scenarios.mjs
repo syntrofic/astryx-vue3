@@ -267,7 +267,7 @@ export const scenarios = [
       'APG menu/menu-button requirements encoded in internal/a11y-spec/src/patterns/menu*.ts',
       'DropdownMenuFocusReturn.a11y.browser.spec.ts',
     ],
-    async run({page, check}) {
+    async run({page, check, engine, device}) {
       const trigger = page.getByRole('button', {name: 'Actions'}).first();
       const menu = page.getByRole('menu').first();
       const edit = page.getByRole('menuitem', {name: 'Edit'}).first();
@@ -282,6 +282,39 @@ export const scenarios = [
         assert(await attribute(trigger, 'aria-expanded') === 'true', `aria-expanded=${await attribute(trigger, 'aria-expanded')}`);
         await expectFocus(edit, 'first menu item Edit');
       });
+      if (engine === 'chromium' && device === 'desktop') {
+        await check('forced colors keep the menu aligned to the trigger with an inset edge and keyboard focus', async () => {
+          const measure = () => menu.evaluate(el => {
+            const surface = el.closest('.astryx-popover');
+            if (!surface) throw new Error('Menu surface is missing');
+            const css = getComputedStyle(surface);
+            return {width: surface.offsetWidth, height: surface.offsetHeight, edge: css.outlineWidth,
+              style: css.outlineStyle, offset: css.outlineOffset, border: css.borderTopWidth};
+          });
+          const settle = () => page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          });
+          await settle();
+          const normal = await measure();
+          const width = () => trigger.evaluate(el => el.offsetWidth);
+          const normalTrigger = await width();
+          try {
+            await page.emulateMedia({forcedColors: 'active'});
+            await settle();
+            const forced = await measure();
+            // The button gains a 1px border on each side. The surface tracks
+            // the anchor width without adding another border around the menu.
+            assert(forced.width - normal.width === (await width()) - normalTrigger &&
+              forced.height === normal.height, JSON.stringify({normal, forced}));
+            assert(forced.border === '0px' && forced.edge === '1px' &&
+              forced.style === 'solid' && forced.offset === '-1px', JSON.stringify(forced));
+            await expectFocus(edit, 'focused menu item under forced colors');
+          } finally {
+            await page.emulateMedia({forcedColors: 'none'});
+          }
+        });
+      }
       await check('ArrowDown moves to the next enabled item', async () => {
         await page.keyboard.press('ArrowDown');
         await expectFocus(duplicate, 'Duplicate');

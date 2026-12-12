@@ -2,7 +2,7 @@
 
 - 官方来源：`src/Citation/Citation.tsx`（305 行）+ `Citation.doc.mjs`
 - Vue 实现：`packages/core/src/components/Citation/`
-- 历史 DOM、样式和行为通过。新增导航策略和本地化待复验。
+- 0.7.23 对照通过 9 个 SSR 用例和 10 组样式声明。标签高度至少容纳一行，编号的行高补偿上限为 `1.5em`。Chromium 中以 16px 字号和 52px 行高验证，两种高度分别为 52px 和 24px。
 - 覆盖：fixtures 9 条（label/number × 有/无 URL、src icon、icon 字符串、unsafe URL、title 回退、class）
 - 使用共享 `isSafeUrl`、`renderIconSlot` 和组件翻译器。来源链接优先于调用方同名属性，图标保持装饰语义。
 - 非英语可访问名称、装饰图标和来源 URL 的浏览器行为待复验。

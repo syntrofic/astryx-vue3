@@ -155,12 +155,12 @@ function barStyle(level: number): Record<string, string> {
     border-radius: var(--radius-full);
     transform-origin: center;
     transition-property: transform, background-color;
-    transition-duration: 0.06s;
+    transition-duration: calc(0.06s * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: ease-out;
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-chat-dictation-button__bar {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 }

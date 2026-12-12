@@ -60,6 +60,20 @@ describe('TransferList', () => {
     shell.unmount();
   });
 
+  it('leaves the viewport caps to CSS when the selector requests a custom width', async () => {
+    const shell = mount(TransferListSelector as Component, {props: {...props, width: 960}, attachTo: document.body});
+    try {
+      await shell.get('button[role="combobox"]').trigger('click');
+      await nextTick();
+      const panel = document.querySelector<HTMLElement>('.astryx-complex-selector__content:has(> .astryx-transfer-list-selector__surface)');
+      expect(panel?.style.getPropertyValue('--astryx-transfer-list-width')).toBe('960px');
+      expect(panel?.style.maxInlineSize).toBe('');
+      expect(panel?.style.maxBlockSize).toBe('');
+    } finally {
+      shell.unmount();
+    }
+  });
+
   it('forwards field container styling and test IDs to the selector', async () => {
     const html = await renderToString(h(TransferListSelector as Component, {
       ...props, containerClassName: 'test-shell', 'data-testid': 'columns',

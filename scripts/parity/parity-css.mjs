@@ -161,7 +161,19 @@ export function extractStyleBlocks(sfcSource, fileName = 'component.vue') {
 async function collectVueCss(component) {
   const dir = join(COMPONENTS_DIR, component);
   const files = (await readdir(dir)).filter(name => name.endsWith('.vue')).sort();
-  if (files.length === 0) throw new Error(`组件目录没有 .vue 文件: ${dir}`);
+  // Headless components can render through a composable without a Vue SFC.
+  // Only collect stylesheets that really are imported by their implementation.
+  if (files.length === 0) {
+    const imported = new Set();
+    for (const file of await readdir(dir)) {
+      if (!file.endsWith('.ts') || SKIP_IMPLEMENTATION_FILE_RE.test(file)) continue;
+      const source = await readFile(join(dir, file), 'utf8');
+      for (const [, path] of source.matchAll(/^\s*import\s*['"](\.\/[^/'"]+\.css)['"]/gm)) imported.add(path);
+    }
+    return Promise.all([...imported].sort().map(async fileName => ({
+      fileName, attrs: '', scoped: false, css: await readFile(join(dir, fileName), 'utf8'),
+    })));
+  }
   const blocks = [];
   const externalStyles = new Set();
   for (const fileName of files) {
@@ -1082,6 +1094,41 @@ async function compareComponent(component) {
 
   // 声明必须可渲染：把 CSS 规则分成「任何 .vue 模板都能渲染」与「声明面占位」两组。
   // `renderClasses` 是误报白名单（静态分析识别不到的运行时类名，需在 config 里写原因）。
+  if (component === 'Swipe') {
+    // SwipeActionsLayer composes this helper into each action after its own
+    // StyleX styles. It is not part of the local Swipe style group.
+    const focusVisible = (await loadSpec('utils'))?.raw.styleKeys.focusVisible;
+    if (focusVisible?.group !== 'focusOutlineStyles') throw new Error('Missing swipe action focus ring');
+    entries = [...entries, ...normalizeSpecEntries({styleKeys: {focusVisible}}, component)];
+  }
+
+  if (component === 'Heading') {
+    // Heading has no local StyleX declarations. It consumes the Text groups
+    // recorded by the importer. Check the declarations, not just their names.
+    const shared = await loadSpec('Text');
+    const imported = spec?.raw.importedStyleModules?.find(item => item.spec === 'Text.json');
+    if (!shared || !imported?.names.length) throw new Error('Missing Heading text style dependencies');
+    // The two type maps include Text-only variants such as body and code.
+    // Heading indexes them exclusively after the upstream builtin type guard.
+    const source = await readFile(join(OFFICIAL_SRC_DIR, 'Heading/Heading.tsx'), 'utf8');
+    const union = source.match(/type BuiltinHeadingType\s*=\s*([^;]+);/)?.[1];
+    const types = union?.split('|').map(item => item.trim().replace(/['"]/g, ''));
+    if (!types?.length) throw new Error('Missing BuiltinHeadingType union');
+    const typeGroups = ['sizeByTypeStyles', 'defaultWeightByTypeStyles'];
+    const keys = Object.entries(shared.raw.styleKeys).filter(([key, entry]) =>
+      entry.file === imported.module && imported.names.includes(entry.group) &&
+      (!typeGroups.includes(entry.group) || types.includes(key.split('.').at(-1))));
+    for (const group of typeGroups) {
+      for (const type of types) {
+        if (!keys.some(([key]) => key === group + '.' + type)) throw new Error('Missing heading style: ' + type);
+      }
+    }
+    for (const group of imported.names) {
+      if (!keys.some(([, entry]) => entry.group === group)) throw new Error('Missing text style group: ' + group);
+    }
+    entries = [...entries, ...normalizeSpecEntries({styleKeys: Object.fromEntries(keys)}, component)];
+  }
+
   // AppShell applies layoutReset, a composition of two external StyleX groups.
   // Compare their values as well as their names, even when using cached specs.
   if (component === 'AppShell') {
@@ -1464,7 +1511,7 @@ async function discoverComponents() {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     const files = await readdir(join(COMPONENTS_DIR, entry.name));
-    if (!files.some(file => file.endsWith('.vue'))) continue;
+    if (!files.some(file => /\.(?:vue|css)$/.test(file))) continue;
     components.push(entry.name);
   }
   return components.sort();

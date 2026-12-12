@@ -329,7 +329,7 @@ defineExpose({el: panel.anchorEl, close: () => panel.close(), isOpen: panel.isOp
     display: inline-flex;
     align-items: center;
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
   }
   .astryx-top-nav-menu__chevron.astryx-icon,
@@ -434,8 +434,14 @@ defineExpose({el: panel.anchorEl, close: () => panel.close(), isOpen: panel.isOp
   .astryx-top-nav-menu__drawer-chevron {
     display: inline-flex;
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-top-nav-menu__chevron,
+    .astryx-top-nav-menu__drawer-chevron {
+      transition-duration: 0s;
+    }
   }
   .astryx-top-nav-menu__drawer-chevron.astryx-icon,
   .astryx-top-nav-menu__drawer-chevron.astryx-icon__wrapper {

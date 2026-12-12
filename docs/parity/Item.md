@@ -12,8 +12,7 @@
   （`Item.vue` / `Item.types.ts` / `Item.fixtures.ts` / `Item.test.ts` / `ItemContext.ts` /
   `pressLayer.css` / `index.ts` / `README.md`；委托点击规则在
   `../../composables/useClickableContainer.ts`）
-- **结论：DOM ✅ / 样式 ✅（2 条 ⚠️ 已解释：`firstLineSlot` 的 `content` 引号归一化、`lineClamp`
-  动态值 CSS 变量间接）/ 行为 ✅（Swipe 已接线；仅 layer-scoped context 为依赖阻塞，见偏差）**
+- **结论：DOM ✅ / 样式 ✅（仅 `lineClamp` 动态值保留 1 条 ⚠️）/ 行为 ✅（Swipe 已接线；仅 layer-scoped context 为依赖阻塞，见偏差）**
 - 覆盖：fixtures **43** 条；默认/描述/3 密度/3 对齐/start·end·marker 槽/形状 inline 两个分支/
   截断（单行 1、多行 2/3、label+description 组合）/高亮/选中（`aria-selected` 与
   `aria-current` 回退）/禁用（含父级 role 分支）/链接（`_blank` rel 合并、禁用无目的地）/
@@ -33,7 +32,7 @@ node scripts/parity/parity-dom.mjs Item
 #   Item（43 fixtures）→ fixtures ✅ 43 / ❌ 0 · 组件 1/1 通过
 
 node scripts/parity/parity-css.mjs Item
-#   keys 30 · ✅ 28 · ⚠️ 2 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅
+#   keys 30 · ✅ 29 · ⚠️ 1 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅
 
 node_modules/.bin/vue-tsc --noEmit -p packages/core/tsconfig.json 2>&1 | grep components/Item/
 #   （无输出：Item 目录 0 个类型错误；其余目录的既有错误非本人范围）
@@ -56,19 +55,10 @@ L3 数据源：`docs/specs/css/Item.json`（30 个 style key：`styles` 26 + `dy
 | `description` / `descriptionSingleTruncate` / `descriptionMultiTruncate` | ✅（3 / 3 / 3） |
 | `startContent` / `endContent` | ✅（2 / 3） |
 | `compact` / `balanced` / `spacious` | ✅（1 / 1 / 2，`--_item-inset-inline` 仅校验存在性） |
-| `firstLineSlot` | ⚠️ 见下（`content`） |
+| `firstLineSlot` | ✅ 在零宽空格基础上为支持 CSS 替代文本的浏览器声明空读屏文本 |
 | `lineClamp`（dynamic） | ⚠️ 见下（ADR-4 已批准模式） |
 
-### ⚠️ 明细 1：`firstLineSlot` 的 `content`
-
-- 官方 spec 值（StyleX `firstThatWorks('"\\200B" / ""', '"\\200B"')`）在 spec JSON 里是
-  `"\200B / "` / `"\200B"`（提取器已做引号归一化）。
-- 我们写 `content: '\200B' / '';`（CSS 源码，语义完全相同：零宽空格 + 空 alt 文本）。
-- parity-css 对**我们的声明**取原始 CSS 文本（不做引号归一化），因此值文本不同 → ⚠️。
-  与 ClickableCard 的 `content: ''` ⚠️ 同类：**工具归一化差异，非实现偏差**。其余 6 条
-  声明（`inline-size` / `overflow` / `font-size` / `line-height` / `align-items`）一致。
-
-### ⚠️ 明细 2：`lineClamp`（dynamic style）
+### `lineClamp` 的动态值（dynamic style）
 
 - 官方 `dynamicStyles.lineClamp(lines)` 编译为「原子类 `-webkit-line-clamp: var(--x-WebkitLineClamp)`
   + 元素内联变量」。
@@ -131,7 +121,7 @@ L3 数据源：`docs/specs/css/Item.json`（30 个 style key：`styles` 26 + `dy
    委托路径现在补齐官方 `useClickableContainerProxy` 的 `disabled` 早退。
 9. **`as` 组件 + href 的根链接**：Vue 用 `<component :is>`；`as` 为组件且给 `href` 时根元素即
    链接，地址/target/rel 落根（禁用时不渲染目的地），与官方 `isLinkRoot` 一致。
-10. **`content` 引号 ⚠️**：见上（工具归一化差异）。
+10. **首行对齐**。槽位的伪元素保留零宽空格作为基线。支持 CSS 替代文本时，读屏名称为空。
 11. **`xstyle` 语义**：官方 StyleXStyles（支持条件键）→ 普通 CSS 对象/数组（ADR-5）。
 12. **dev warning**：保留官方 `interactiveEl` 与 `onClick`/`href` 互斥、Swipe 的
     commit 多条目、`swipe` 与 deprecated props 同时传入的开发期警告

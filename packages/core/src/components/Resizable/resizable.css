@@ -174,9 +174,14 @@
     border-radius: var(--radius-full);
     background-color: var(--color-border);
     transition-property: opacity, background-color, transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
     top: 50%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-resize-handle__pill {
+      transition-duration: 0s;
+    }
   }
 
   .astryx-resize-handle__pill--grab-horizontal {

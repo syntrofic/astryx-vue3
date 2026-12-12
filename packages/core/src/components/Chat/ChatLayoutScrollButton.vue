@@ -92,11 +92,11 @@ const buttonLabel = computed(
     height: var(--size-element-md);
     transition-property: opacity, transform, max-width, visibility;
     transition-timing-function: var(--ease-standard);
-    transition-duration: var(--duration-fast-max);
+    transition-duration: calc(var(--duration-fast-max) * (1 - var(--_astryx-reduced-motion, 0)));
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-chat-layout-scroll-button {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
   .astryx-chat-layout-scroll-button__container--hidden {

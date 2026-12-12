@@ -392,7 +392,8 @@ import {
 } from 'vue';
 import {cx, interactionOverlayStyles, isRenderable, themeProps, toStyle} from '../../utils';
 import type {ClassInput} from '../../utils';
-import {usePressFeedback} from '../../composables';
+import {useMediaQuery, usePressFeedback} from '../../composables';
+import {themeReducesMotion} from '../../motion/themeReducesMotion';
 import {VisuallyHidden} from '../VisuallyHidden';
 import StepIndicator from './StepIndicator.vue';
 import {StepperContent} from './StepperContent';
@@ -421,6 +422,7 @@ const ctx = useStepperInternalContext();
 const slots = useSlots();
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLLIElement>('rootEl');
+const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)', false);
 const descriptionID = `astryx-step-description-${useId()}`;
 
 /** 官方 ref 转发到根 `<li>`。 */
@@ -540,7 +542,12 @@ interface Timing {
 /** 官方 fillTiming：只有「前进恰好一步」且落在动画跨度上的段有时长。 */
 function fillTiming(spanIndex: number, offset: number, share: number): Timing {
   const isSingleAdvance = ctx.activeStep === ctx.previousActiveStep + 1;
-  if (!isSingleAdvance || spanIndex !== ctx.previousActiveStep) {
+  if (
+    !isSingleAdvance ||
+    spanIndex !== ctx.previousActiveStep ||
+    prefersReducedMotion.value ||
+    themeReducesMotion(rootEl.value)
+  ) {
     return {duration: '0s', delay: '0s'};
   }
   return {
@@ -951,7 +958,7 @@ const summaryVisible = computed(
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-step__connector::before {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 
@@ -962,8 +969,8 @@ const summaryVisible = computed(
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-step__connector-timing::before {
-      transition-duration: 0;
-      transition-delay: 0;
+      transition-duration: 0s;
+      transition-delay: 0s;
     }
   }
 
@@ -1064,7 +1071,7 @@ const summaryVisible = computed(
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-step__button {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 
@@ -1084,7 +1091,7 @@ const summaryVisible = computed(
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-step__interactive {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 

@@ -1,6 +1,6 @@
 # Carousel 一致性报告
 
-- 官方来源：`.reference/node_modules/@astryxdesign/core/src/Carousel/Carousel.tsx`（896 行）
+- 官方来源：`.reference/node_modules/@astryxdesign/core/src/Carousel/Carousel.tsx`（916 行）
   + `src/hooks/useScrollOverflow.ts` + `src/hooks/isRtlElement.ts` + `src/utils/{focusOutline,rtlStyles}` + `index.ts`
   + SnapPaging 子模块（`src/SnapPaging/*`、`src/hooks/usePager.ts` 的 pager 语义、
   `src/motion/*`、`src/gestures/*`（**已全量复用共享内核**：`composables/gestures/` 见
@@ -15,11 +15,11 @@
 - 覆盖：fixtures 28 条；默认、gap 7 档、padding 11 档、hasEdgeFade=false、hasButtons=false、
   hasSnap、hasLoop、snap+loop+padding 组合、自定义 aria-label、文本 children、单元素 children、
   className/data-testid
-- 验收命令与结果（2026-11-24）：
+- 0.7.23 复核命令与结果：
   - `node scripts/parity/parity-dom.mjs Carousel` → fixtures ✅ 28 / ❌ 0
-  - `node scripts/parity/parity-css.mjs Carousel` → keys 31 · ✅ 31 · ⚠️ 0 · ❌ 0
-  - `node_modules/.bin/vitest run packages/core/src/components/Carousel` → 45/45 ✅
-    （`Carousel.test.ts` 19 + `snapPaging.test.ts` 26；后者覆盖手势/触控板分页、
+  - `node scripts/parity/parity-css.mjs Carousel` → keys 33 · ✅ 33 · ⚠️ 0 · ❌ 0
+  - `node_modules/.bin/vitest run packages/core/src/components/Carousel/{Carousel,snapPaging}.test.ts` → 50/50 ✅
+    （`Carousel.test.ts` 24 + `snapPaging.test.ts` 26；后者覆盖手势/触控板分页、
     速度→停止点、惯性 settle、held-row、followShown 与 Carousel 集成）
 
 ## 动态内容、读屏名称和滚动状态
@@ -51,6 +51,7 @@
 | `fadeStart` / `fadeEnd` / `fadeBoth` | 三段 `linear-gradient` mask（RTL 变体逐条保留） |
 | `snap` / `item` | `scroll-snap-type: x mandatory` / `scroll-snap-align:start` + flex + `flex-shrink:0` |
 | `buttonOverlay` / `buttonPill` / `buttonPillStart` / `buttonPillEnd` / `buttonHidden` | 覆盖层 flex/space-between/pointer-events、pill popover 背景 + `--radius-full` + `--shadow-med` + opacity transition、focus 环 offset 内缩 margin、隐藏态 opacity 0 |
+| `buttonPillUnfaded` / `buttonUnfaded` | 首次布局后在微任务中读取滚动边界。首帧直接显示可滚动方向并保留悬停与按压过渡，边界首次发生变化后恢复淡入淡出。 |
 | `buttonRadiusOverride` | `--_button-radius: var(--radius-full)`（落在 pill 上，Button 继承） |
 | `gapStyles.*` / `paddingStyles.*` | 7 档 gap、11 档 padding-inline + scroll-padding-inline 成对 |
 

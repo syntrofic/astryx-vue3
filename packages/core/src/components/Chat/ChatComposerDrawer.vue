@@ -270,7 +270,7 @@ void slots;
   }
   .astryx-chat-composer-drawer__content--collapsed {
     opacity: 0;
-    transition-delay: 0;
+    transition-delay: 0ms;
     transition-duration: var(--duration-fast);
   }
 }
