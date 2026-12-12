@@ -181,3 +181,43 @@ describe('CommentComposer 附件与 emoji（固定版回归）', () => {
     expect(document.querySelector('[data-testid="draft"]')?.textContent).toBe('Ship it 🎉');
   }, 15000);
 });
+
+it('keeps thread clicks local while letting a standalone composer bubble a blank-space click', async () => {
+  const {default: CommentComposerBase} = await import('./CommentComposerBase.vue');
+  const parent = vi.fn();
+  const own = vi.fn();
+  const wrapper = mount({
+    render: () => h('div', {onClick: parent}, [
+      h(CommentComposer, {value: '', onChange: vi.fn(), onSubmit: vi.fn(), onClick: own}),
+      h(CommentComposerBase, {value: '', onChange: vi.fn(), onSubmit: vi.fn(),
+        context: {kind: 'reply', parentCommentId: 'root', repliedToCommentId: 'r1'}}),
+    ]),
+  }, {attachTo: document.body});
+  mounted.push(wrapper as VueWrapper);
+  const composers = wrapper.findAll('.astryx-comment-composer');
+  expect(composers).toHaveLength(2);
+  await composers[0]!.trigger('click');
+  expect(parent).toHaveBeenCalledTimes(1);
+  expect(own).toHaveBeenCalledTimes(1);
+  await composers[1]!.trigger('click');
+  expect(parent).toHaveBeenCalledTimes(1);
+  expect(composers[1]!.element.contains(document.activeElement)).toBe(true);
+});
+
+it('searches slash commands by agent name and renders the localized usage, summary and token avatar', async () => {
+  const {ChatComposerInput} = await import('@syntrofic/core/Chat');
+  const wrapper = mountComposer({agentCommands: [{name: 'Avery', description: 'Checks a draft', command: 'ask'}]});
+  const trigger = wrapper.getComponent(ChatComposerInput).props('triggers')!.find(
+    (entry: {character: string}) => entry.character === '/',
+  ) as import('@syntrofic/core/Chat').ChatComposerTrigger;
+  expect(trigger.menuLabel).toBe('Agents');
+  const matches = await trigger.searchSource.search('Avery');
+  expect(matches).toHaveLength(1);
+  expect(trigger.onSelect(matches[0]!)).toMatchObject({
+    label: 'Avery', value: '/ask', variant: 'info', icon: expect.any(Object),
+  });
+  const option = mount({render: () => trigger.renderItem!(matches[0]!) as import('vue').VNode});
+  mounted.push(option as VueWrapper);
+  expect(option.text()).toContain('/ask <prompt>');
+  expect(option.text()).toContain('Avery · Checks a draft');
+});

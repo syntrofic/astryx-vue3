@@ -1,6 +1,10 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, defineComponent, h, inject, onBeforeUnmount, onMounted, ref, useTemplateRef, watch} from 'vue';
+import {Avatar} from '@syntrofic/core/Avatar';
+import {HStack, VStack} from '@syntrofic/core/Layout';
+import {Text} from '@syntrofic/core/Text';
+import {createStaticSource} from '@syntrofic/core/Typeahead';
 import {Banner} from '@syntrofic/core/Banner';
 import {Button} from '@syntrofic/core/Button';
 import {ChatComposer, ChatComposerInput, ChatSendButton, type ChatComposerInputHandle, type ChatComposerTrigger} from '@syntrofic/core/Chat';
@@ -14,7 +18,7 @@ import {EmojiPicker} from '../EmojiPicker';
 import {commentIcon} from './icons';
 import {threadLayerClass} from './threadLayer';
 import {appendDraftBlock, appendDraftInline, imagesToMarkdown} from './utils';
-import type {CommentComposerProps, CommentComposerContext, CommentComposerRenderProps} from './types';
+import type {CommentAgentCommand, CommentComposerProps, CommentComposerContext, CommentComposerRenderProps} from './types';
 
 const layerClass = inject(threadLayerClass, undefined);
 const props = withDefaults(defineProps<CommentComposerProps & {
@@ -76,21 +80,38 @@ const Content = defineComponent({
     })
     : props.controls; },
 });
+function agentAvatar(agent: CommentAgentCommand, size: 'sm' | 'xsm') {
+  return h(Avatar, {name: agent.name, src: agent.logoUrl, size, shape: 'rounded', tooltip: false});
+}
 const triggers = computed(() => {
   const existing = [...(props.triggers ?? [])];
   const items = (props.agentCommands ?? []).map(agent => ({
-    id: agent.command, label: `/${agent.command}`, subLabel: `${agent.name} · ${agent.description}`, auxiliaryData: agent,
+    id: agent.command, label: '/' + agent.command, auxiliaryData: agent,
   }));
-  if (!items.length || existing.some(item => item.character === '/')) return existing;
+  if (!items.length) return existing;
   const trigger: ChatComposerTrigger = {
     character: '/',
-    searchSource: {
-      bootstrap: () => items,
-      search: query => items.filter(item => `${item.label} ${item.auxiliaryData.name}`.toLowerCase().includes(query.toLowerCase())),
-    },
+    searchSource: createStaticSource(items, {
+      keywords: item => [item.auxiliaryData.command, item.auxiliaryData.name],
+    }),
     menuLabel: t('@astryx.commentComposer.agents'),
     emptySearchText: t('@astryx.commentComposer.noAgents'),
-    onSelect: item => ({label: items.find(entry => entry.id === item.id)?.auxiliaryData.name ?? item.label, value: item.label, variant: 'info'}),
+    renderItem(item) {
+      const agent = item.auxiliaryData as CommentAgentCommand;
+      return h(HStack, {gap: 2, align: 'center'}, () => [
+        agentAvatar(agent, 'sm'),
+        h(VStack, {gap: 0.5}, () => [
+          h(Text, {weight: 'semibold'}, () =>
+            t('@astryx.commentComposer.agentCommandUsage', {command: agent.command})),
+          h(Text, {type: 'supporting', color: 'secondary'}, () =>
+            t('@astryx.commentComposer.agentCommandSummary', {name: agent.name, description: agent.description})),
+        ]),
+      ]);
+    },
+    onSelect(item) {
+      const agent = item.auxiliaryData as CommentAgentCommand;
+      return {label: agent.name, value: '/' + agent.command, variant: 'info', icon: agentAvatar(agent, 'xsm')};
+    },
   };
   return [...existing, trigger];
 });
@@ -102,6 +123,8 @@ function submit(value = latest) {
   props.onSubmit(value);
 }
 function focusInputFromBlankSpace(event: MouseEvent) {
+  // A reply or edit press must not toggle the surrounding thread.
+  if (props.context && props.context.kind !== 'comment') event.stopPropagation();
   const target = event.target;
   if (!isElement(target) || target.closest(
     'a[href], button, input, label, select, textarea, [contenteditable]:not([contenteditable="false"]), ' +
@@ -152,7 +175,7 @@ defineExpose({el, focus: () => input.value?.focus(), getEditableElement: () => i
 
 <template>
   <div ref="el" v-bind="themeProps('comment-composer')" :class="className" :style="[xstyle, style]"
-    :aria-busy="busy || undefined" @click.stop="focusInputFromBlankSpace">
+    :aria-busy="busy || undefined" @click="focusInputFromBlankSpace">
     <div v-if="context?.kind === 'edit' && contextLabel" class="astryx-comment-composer__controls">
       {{ contextLabel }}
       <Button v-if="onCancel" :label="t('@astryx.commentComposer.cancel')" variant="ghost" size="sm"

@@ -16,7 +16,7 @@ import type {MergedRefValue} from '../../composables/useMergedRefs';
 import {useTouchTriggerInternal} from '../Layer/useTouchTrigger';
 import {noteOutsideDismissal} from '../Layer/outsidePress';
 import {getNodeText} from '../../utils/getNodeText';
-import {TooltipDescribesContext, TooltipPresentInterestContext} from './tooltipPresentInterest';
+import {DESCRIPTION_SUFFIX, TooltipDescribesContext, TooltipPresentInterestContext} from './tooltipPresentInterest';
 import {isFocusOnTrigger} from './triggerFocus';
 import type {
   LayerAlignment, LayerPlacement, TooltipFocusTrigger, TooltipOptions,
@@ -98,7 +98,7 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
   const inheritedDescribes = inject(TooltipDescribesContext, true);
   const describes = computed(() => toValue(options.describes) ?? inheritedDescribes);
   const describedBy = computed(() => describes.value
-    ? (toValue(options.id) ?? generatedId + '-description') : '');
+    ? (toValue(options.id) ?? generatedId + DESCRIPTION_SUFFIX) : '');
   const control = computed(() => toValue(options.open) ?? options.isOpen);
   const internalOpen = ref(control.value ?? (options.isDefaultOpen === true));
   const isOpen = computed(() => control.value ?? internalOpen.value);

@@ -543,9 +543,11 @@ const cutLabel = useCutTextOnKeyboardFocus({
   isEnabled: () => canShowCutLabel.value,
   isSuppressed: anchor => {
     const ids = anchor.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
-    return ids.some(id =>
-      id !== '' && anchor.ownerDocument.getElementById(id)?.getAttribute('role') === 'tooltip',
-    );
+    return ids.some(id => {
+      const description = id === '' ? null : anchor.ownerDocument.getElementById(id);
+      return description != null && (description.closest('[role="tooltip"]') != null ||
+        description.hasAttribute('data-astryx-tooltip-description'));
+    });
   },
 });
 const cutLabelText = cutLabel.cutText;

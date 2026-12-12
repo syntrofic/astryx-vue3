@@ -26,6 +26,6 @@ defineExpose({el: computed(() => handle.value?.el ?? null)});
 </script>
 
 <template>
-  <ControlledTour v-if="controlled" ref="handle" v-bind="{...controlled, ...$attrs}" />
+  <ControlledTour v-if="controlled" ref="handle" v-bind="{...attrs, ...controlled}" />
   <LegacyTour v-else v-bind="legacy"><slot /></LegacyTour>
 </template>

@@ -51,6 +51,44 @@ jobs:
             dist/github/astryx-vue3-*.tar.gz
             dist/github/SHA256SUMS
 
+  react:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: meta/astryx
+          ref: 3141e144832bf0e10a9ab9ffceb3b5e2dac395d1 # v0.7.23
+          path: .tools/upstream-0.7.23
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          package_json_file: .tools/upstream-0.7.23/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Build the separate React web distribution from the pinned source
+        working-directory: .tools/upstream-0.7.23
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build
+      - run: node --test scripts/release/react-link.test.mjs
+      - run: node scripts/release/react-pack.mjs .tools/upstream-0.7.23
+      - run: node scripts/release/react-verify.mjs .tools/upstream-0.7.23 dist/github/astryx-react-*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: github-react
+          if-no-files-found: error
+          path: |
+            dist/github/astryx-react-*.tar.gz
+            dist/github/REACT-SHA256SUMS
+
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -74,6 +112,7 @@ jobs:
           pnpm release:build
           pnpm test
           pnpm test:cli
+          node --test scripts/release/github-link.test.mjs
       - if: matrix.suite == 'typecheck'
         run: |
           node scripts/gen-index.mjs --check
@@ -124,7 +163,7 @@ jobs:
 
   publish:
     if: github.ref_type == 'tag'
-    needs: [build, checks, browser]
+    needs: [build, checks, browser, react]
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -133,6 +172,9 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: github-dist
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-react
       - name: Publish verified files to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -140,7 +182,9 @@ jobs:
         run: |
           file="astryx-vue3-$GITHUB_REF_NAME.tar.gz"
           test "$(sha256sum "$file")" = "$(cat SHA256SUMS)"
+          react="astryx-react-$GITHUB_REF_NAME.tar.gz"
+          test "$(sha256sum "$react")" = "$(cat REACT-SHA256SUMS)"
           test "$(gh api "repos/$GH_REPO/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
-          gh release create "$GITHUB_REF_NAME" "$file" SHA256SUMS --verify-tag \
+          gh release create "$GITHUB_REF_NAME" "$file" SHA256SUMS "$react" REACT-SHA256SUMS --verify-tag \
             --title "Astryx Vue 3 $GITHUB_REF_NAME" --generate-notes \
-            --notes "Download $file and verify SHA256SUMS. [Vue integration and static browser demo](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/docs/15-github-release.md). [Compatibility and known differences](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/docs/17-compatibility.md)."
+            --notes "Vue 3 apps use $file and SHA256SUMS. Existing React apps use the separate $react and REACT-SHA256SUMS. [Vue integration and static browser demo](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/docs/15-github-release.md). [Compatibility and known differences](https://github.com/$GH_REPO/blob/$GITHUB_REF_NAME/docs/17-compatibility.md)."

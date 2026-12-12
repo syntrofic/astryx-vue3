@@ -17,6 +17,7 @@ import {Link} from '@syntrofic/core/Link';
 import {Text} from '@syntrofic/core/Text';
 import {ToggleButton} from '@syntrofic/core/ToggleButton';
 import {Tooltip} from '@syntrofic/core/Tooltip';
+import {isFocusDetached} from '@syntrofic/core/utils';
 import CommentMarkdown from './CommentMarkdown.vue';
 import CommentProgress from './CommentProgress.vue';
 import {OverflowList, type OverflowItem} from '@syntrofic/core/OverflowList';
@@ -68,6 +69,7 @@ const pickerOpen = ref(false);
 const actionsCluster = useTemplateRef<HTMLElement>('actionsCluster');
 const overflowed = ref<ReadonlySet<string>>(new Set());
 const deleteFailureStored = ref(false);
+const linkTooltipOpen = ref(false);
 const {copy, isCopied, isFailed} = useClipboardCopy({announceFailure: () => t('@astryx.comments.linkCopyFailed')});
 const linkLabel = computed(() => t(isFailed.value ? '@astryx.comments.linkCopyFailed'
   : isCopied.value ? '@astryx.comments.linkCopied' : '@astryx.comments.copyLink'));
@@ -219,6 +221,26 @@ function closeHistory() {
     if (target?.isConnected) focusForLastInput(target as HTMLElement, {preventScroll: true});
   });
 }
+// A controlled resolve/reopen update can replace the focused action with
+// another button or put the new action in the overflow menu.
+watch(() => thread.value?.isResolved, () => {
+  const cluster = actionsCluster.value;
+  const doc = cluster?.ownerDocument;
+  const active = doc?.activeElement;
+  if (!cluster || !doc || !active || !cluster.contains(active) ||
+      !active.matches('[data-comment-action="resolve"],[data-comment-action="reopen"],[data-comment-more-menu] button')) return;
+  void nextTick(() => {
+    if (active.isConnected || !isFocusDetached(doc)) return;
+    const header = actionsCluster.value;
+    const direct = header?.querySelectorAll<HTMLElement>(
+      '[data-comment-action="resolve"],[data-comment-action="reopen"]',
+    );
+    const target = Array.from(direct ?? []).find(button => !button.closest('[hidden],[inert],[aria-hidden="true"]'))
+      ?? header?.querySelector<HTMLElement>('[data-comment-more-menu] button');
+    if (target?.isConnected) focusForLastInput(target, {preventScroll: true});
+  });
+});
+
 function resolution() {
   const reopen = thread.value?.isResolved;
   void run(() => (reopen ? props.host.onReopenThread : props.host.onResolveThread)?.(props.comment.id),
@@ -338,8 +360,11 @@ function pickReaction(option: typeof options.value[number]) {
             <IconButton v-for="action in quickActions.filter(item => item.id === 'reply')" :key="action.id"
               :label="action.label" :tooltip="action.label" size="sm" variant="ghost"
               :data-comment-action="action.id" :icon="commentIcon(action.icon)" :is-disabled="actionsBusy" :onClick="action.run" />
-            <IconButton v-if="canCopyLink && !linkInMenu" key="link" :label="linkLabel" :tooltip="linkLabel" size="sm" variant="ghost"
-              :icon="copyIcon" data-comment-action="link" :data-link-copied="isCopied || undefined" :onClick="copyLink" />
+            <Tooltip v-if="canCopyLink && !linkInMenu" key="link" :content="linkLabel"
+              :is-open="isCopied || isFailed || linkTooltipOpen" @open-change="linkTooltipOpen = $event">
+              <IconButton :label="linkLabel" size="sm" variant="ghost"
+                :icon="copyIcon" data-comment-action="link" :data-link-copied="(isCopied && !isFailed) || undefined" :onClick="copyLink" />
+            </Tooltip>
           </OverflowList>
           <Popover v-if="reactable && actionsCluster" :anchor="actionsCluster" :is-open="pickerOpen" :class-name="layerClass"
             @open-change="open => { pickerOpen = open; }" width="fit-content"

@@ -212,10 +212,15 @@ describe('CheckboxInput', () => {
     ).toBeUndefined();
   });
 
-  it('disabledMessage 的 Tooltip 已接线：SSR 用 VisuallyHidden 承载原因 id', async () => {
+  it('uses the hidden tooltip description for the disabled reason in SSR', async () => {
     const html = await render({isDisabled: true, disabledMessage: 'Managed by admin'});
-    expect(html).toContain('Managed by admin');
-    expect(html).toContain('id="');
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    const copy = root.querySelector<HTMLElement>('[data-astryx-tooltip-description]');
+    expect(copy?.hidden).toBe(true);
+    expect(copy?.textContent).toBe('Managed by admin');
+    expect(root.querySelector('input')?.getAttribute('aria-describedby')).toBe(copy?.id);
+    expect(root.querySelector('[role="tooltip"]')).toBeNull();
   });
 
   it('disabledMessage 的 Tooltip 已接线：水合后聚焦打开 Tooltip 层', async () => {
@@ -230,14 +235,18 @@ describe('CheckboxInput', () => {
     });
     await nextTick();
     const inputEl = wrapper.find('input').element as HTMLInputElement;
+    const id = inputEl.getAttribute('aria-describedby')!;
+    const copy = document.getElementById(id);
+    expect(copy?.hidden).toBe(true);
     inputEl.focus();
     await nextTick();
     await nextTick();
     const layer = document.body.querySelector<HTMLElement>('[role="tooltip"]');
     expect(layer).not.toBeNull();
     expect(layer?.textContent).toContain('Managed by admin');
-    expect((wrapper.find('input').element as HTMLInputElement).getAttribute('aria-describedby'))
-      .toBe(layer?.querySelector('span')?.getAttribute('id'));
+    expect(inputEl.getAttribute('aria-describedby')).toBe(id);
+    expect(copy?.isConnected).toBe(false);
+    expect(document.getElementById(id)).toBe(layer?.firstElementChild);
     wrapper.unmount();
   });
 

@@ -30,17 +30,22 @@ it('exposes the public typed loader, callback and Table plugin contracts', () =>
 });
 it('renders a busy server table with at most five placeholders without starting a request', async () => {
   const loadPage = vi.fn(async () => ({rows: [] as Row[], totalItems: 0}));
-  const html = await renderToString(createSSRApp({
+  const render = (emptyState?: string) => renderToString(createSSRApp({
     setup() {
       const pages = useTableServerPagination<Row>({loadPage, pageSize: 10, formatLoadingLabel: String});
       return () => h(Table, {
-        columns: [{key: 'id'}], idKey: 'id', data: pages.data, emptyState: 'No rows',
+        columns: [{key: 'id'}], idKey: 'id', data: pages.data, emptyState,
         plugins: {pagination: pages.plugin},
       });
     },
   }));
+  const html = await render();
   expect(html).toContain('aria-busy="true"');
-  expect(html).not.toContain('No rows');
+  expect(html).not.toContain('No data');
+  expect(html).not.toContain('astryx-empty-state');
+  // BaseTable hides its built-in empty state during loading but always
+  // preserves caller-supplied content.
+  expect(await render('No rows')).toContain('No rows');
   expect(html.match(/class="[^"]*\bastryx-skeleton\b/g)).toHaveLength(5);
   expect(loadPage).not.toHaveBeenCalled();
 });

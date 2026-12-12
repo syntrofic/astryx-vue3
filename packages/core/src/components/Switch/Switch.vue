@@ -47,18 +47,7 @@
       :message="status.message"
       variant="detached"
       class="astryx-switch-field__status" />
-    <!--
-      禁用原因：官方 `disabledMessageTooltip` 的层 id 就是 input `aria-describedby`
-      的目标（SSR 关闭态为悬空引用，与官方一致）；hover/focus 挂在整行。
-    -->
-    <Tooltip
-      v-if="showsDisabledMessage"
-      :id="disabledMessageId"
-      :anchor="rowEl"
-      :position-anchor="inputEl"
-      :content="disabledMessage"
-      placement="above"
-      focus-trigger="always" />
+    <DisabledMessageTooltip v-if="showsDisabledMessage" />
   </div>
 </template>
 
@@ -93,8 +82,7 @@
  * - 触摸按压/拖拽手势（`useSwitchTouch`、按压控制器）：只输出官方 SSR 的
  *   `data-astryx-pressable` / `data-astryx-press-holds-drag` 标记与轨道/拇指的
  *   按压层 CSS，不驱动 JS 手势与手感动画。
- * - `disabledMessage` 的 Tooltip 已接线（复用 `components/Tooltip`，层 id 即
- *   input `aria-describedby` 的目标，与官方 `DisabledMessageTooltip` 同语义）。
+ * - 禁用原因由 input 引用，整行响应 hover 与 focus，浮层锚定到 input。
  * - `labelIcon` / `labelTooltip` 交给 FieldLabel 渲染。
  */
 
@@ -118,7 +106,7 @@ import {trackStateOf, type TrackState} from './switchFill';
 import {Spinner} from '../Spinner';
 import {FieldStatus} from '../FieldStatus';
 import {VisuallyHidden} from '../VisuallyHidden';
-import {Tooltip} from '../Tooltip';
+import {useTooltip} from '../Tooltip';
 import {FieldLabel} from '../Field';
 import {textChangeEvent} from '../TextInput';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
@@ -205,10 +193,15 @@ watch(isBusy, announceBusyStart);
 const inputId = useId();
 const descriptionId = useId();
 const statusMessageId = useId();
-const disabledMessageId = useId();
 const showsDisabledMessage = computed(
   () => props.isDisabled && !!props.disabledMessage,
 );
+const disabledMessageTooltip = useTooltip({
+  placement: 'above',
+  focusTrigger: 'always',
+  get isEnabled() { return showsDisabledMessage.value; },
+});
+const DisabledMessageTooltip = () => disabledMessageTooltip.renderTooltip(props.disabledMessage);
 
 /** 官方 joinAriaIDs 顺序：调用方 → 描述 → 状态消息 → 禁用原因。 */
 const ariaDescribedBy = computed(() => {
@@ -217,7 +210,7 @@ const ariaDescribedBy = computed(() => {
   if (typeof caller === 'string' && caller !== '') ids.push(caller);
   if (props.description) ids.push(descriptionId);
   if (props.status?.message) ids.push(statusMessageId);
-  if (showsDisabledMessage.value) ids.push(disabledMessageId);
+  if (showsDisabledMessage.value && disabledMessageTooltip.describedBy) ids.push(disabledMessageTooltip.describedBy);
   return ids.length > 0 ? ids.join(' ') : undefined;
 });
 /** FieldLabel（官方 FieldLabel 复用）的 props；labelID 不传（Switch 无组标签）。 */
@@ -259,6 +252,8 @@ const rootRestAttrs = computed<Record<string, unknown>>(() => {
 
 const rowEl = useTemplateRef<HTMLElement>('rowEl');
 const inputEl = useTemplateRef<HTMLInputElement>('inputEl');
+watch(rowEl, el => { disabledMessageTooltip.interactionRef(el); }, {flush: 'post'});
+watch(inputEl, el => { disabledMessageTooltip.positionRef(el); }, {flush: 'post'});
 const trackEl = useTemplateRef<HTMLElement>('trackEl');
 const surfaceEl = useTemplateRef<HTMLElement>('surfaceEl');
 // 官方 `useIsomorphicLayoutEffect` 里直接

@@ -28,9 +28,11 @@ describe('InfoTip (SSR)', () => {
     expect(html).toContain('<button');
     expect(html).toContain('type="button"');
     expect(html).toContain('aria-label="More information"');
-    expect(html).toMatch(/aria-describedby="_R_\d+_"/);
+    expect(html).toMatch(/aria-describedby="_R_\d+_-description"/);
     expect(html).toContain('aria-expanded="false"');
-    // 未显示时不输出 aria-controls，也没有 tooltip 层内容（只有 marker）。
+    // 首次显示前，隐藏文本提供描述，尚无可控制的浮层。
+    expect(html).toContain('data-astryx-tooltip-description');
+    expect(html).toContain('Editors can change this field.');
     expect(html).not.toContain('aria-controls');
     expect(html).not.toContain('role="tooltip"');
     expect(html).toContain('<template');
@@ -65,7 +67,8 @@ describe('InfoTip (client)', () => {
     await nextTick();
     expect(layerEl()).not.toBeNull();
     expect(button?.getAttribute('aria-expanded')).toBe('true');
-    expect(button?.getAttribute('aria-controls')).toMatch(/^_R_/);
+    expect(button?.getAttribute('aria-controls')).toBe(layerEl()?.id);
+    expect(button?.getAttribute('aria-describedby')).toBe(layerEl()?.firstElementChild?.id);
 
     button?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
     await nextTick();
@@ -81,7 +84,8 @@ describe('InfoTip (client)', () => {
     }
     const describedBy = button?.getAttribute('aria-describedby');
     expect(describedBy).toMatch(/^_R_/);
-    expect(document.getElementById(describedBy!)).toBe(closed);
+    expect(document.getElementById(describedBy!)).toBe(closed?.firstElementChild);
+    expect(button?.hasAttribute('aria-controls')).toBe(false);
     expect(button?.getAttribute('aria-expanded')).toBe('false');
     wrapper.unmount();
   });

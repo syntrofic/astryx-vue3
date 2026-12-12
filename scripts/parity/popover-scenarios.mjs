@@ -387,6 +387,48 @@ export const popoverScenarios = [
   },
 
   {
+    id: 'tooltip.stable-description',
+    packageName: 'core', component: 'Tooltip', fixture: 'Default',
+    title: 'Tooltip keeps a single description before, during, and after the first hover',
+    matrix: ['Tooltip description', 'lazy mounting', 'dismissal'],
+    official: ['Tooltip.test.tsx: hidden description before mount and the mounted content thereafter'],
+    async run({page, check}) {
+      const trigger = page.getByRole('button', {name: 'Hover me'}).first();
+      await trigger.waitFor({state: 'visible'});
+      const id = await attribute(trigger, 'aria-describedby');
+      const checkDescription = async mounted => {
+        const state = await trigger.evaluate(button => {
+          const id = button.getAttribute('aria-describedby');
+          const target = id && document.getElementById(id);
+          const layer = document.querySelector('[role="tooltip"]');
+          return {
+            id,
+            count: [...document.querySelectorAll('[id]')].filter(el => el.id === id).length,
+            text: target?.textContent,
+            hiddenCopy: !!target?.hidden && target.hasAttribute('data-astryx-tooltip-description'),
+            mounted: !!layer && layer.firstElementChild === target && !target.hasAttribute('aria-hidden'),
+            hasLayer: !!layer,
+          };
+        });
+        assert(id && state.id === id && state.count === 1, 'description must keep one stable target');
+        assert(state.text === 'This is a helpful tooltip', 'missing or incorrect tooltip description');
+        assert(mounted ? state.mounted : state.hiddenCopy && !state.hasLayer,
+          'wrong description target: ' + JSON.stringify(state));
+      };
+      await check('a hidden copy describes the trigger before the first hover', () => checkDescription(false));
+      await check('the layer content takes over the same ID on hover', async () => {
+        await trigger.hover();
+        await page.getByRole('tooltip').waitFor({state: 'visible', timeout: 4000});
+        await checkDescription(true);
+      });
+      await check('the description stays connected after the layer hides', async () => {
+        await page.mouse.move(4, 4, {steps: 3});
+        await page.getByRole('tooltip').waitFor({state: 'hidden', timeout: 4000});
+        await checkDescription(true);
+      });
+    },
+  },
+  {
     id: 'tooltip.hover-and-focus-intent',
     packageName: 'core', component: 'Tooltip', fixture: 'AllPlacements',
     title: 'Tooltip appears on hover/focus and disappears on hover-out/Escape',
@@ -399,6 +441,9 @@ export const popoverScenarios = [
         const tip = page.getByRole('tooltip').first();
         return tip.isVisible().catch(() => false);
       };
+      await check('a tooltip repeating its trigger name adds no description', async () => {
+        assert(!await attribute(trigger, 'aria-describedby'), 'repeated name attached as a description');
+      });
       await check('hovering the trigger shows a tooltip', async () => {
         await trigger.hover();
         const shown = await waitFor(async () => await tooltipVisible() || null, 'no tooltip appeared on hover', 4000).catch(() => false);

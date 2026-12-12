@@ -165,7 +165,7 @@ describe('Switch', () => {
     expect((wrapper.vm as unknown as {enabled: boolean}).enabled).toBe(true);
   });
 
-  it('disabledMessage 的 Tooltip 已接线：聚焦打开层，input 的 aria-describedby 指向层 id', async () => {
+  it('links the disabled input to one description before and after focus opens the tooltip', async () => {
     const wrapper = mount(Switch as Component, {
       attachTo: document.body,
       props: {
@@ -178,14 +178,19 @@ describe('Switch', () => {
     await nextTick();
     const input = wrapper.find('input');
     const describedBy = input.attributes('aria-describedby') ?? '';
+    const copy = document.getElementById(describedBy);
+    expect(copy?.hidden).toBe(true);
+    expect(copy?.textContent).toBe('Turned off org-wide');
+    expect(wrapper.get('.astryx-switch-field__row').attributes('aria-describedby')).toBeUndefined();
     (input.element as HTMLInputElement).focus();
     await nextTick();
     await nextTick();
     const layer = document.body.querySelector<HTMLElement>('[role="tooltip"]');
     expect(layer).not.toBeNull();
     expect(layer?.textContent).toContain('Turned off org-wide');
-    // 官方 Switch：input 的 aria-describedby 就是 tooltip 层 id。
-    expect(describedBy.split(' ')).toContain(layer?.getAttribute('id'));
+    expect(copy?.isConnected).toBe(false);
+    expect(document.getElementById(describedBy)).toBe(layer?.firstElementChild);
+    expect(input.attributes('aria-describedby')).toBe(describedBy);
     wrapper.unmount();
   });
 

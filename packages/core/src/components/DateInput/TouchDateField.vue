@@ -972,7 +972,7 @@ defineExpose({el: inputEl});
     display: inline-flex;
     flex-shrink: 0;
     transition-property: transform;
-    transition-duration: var(--duration-fast);
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0));
     transition-timing-function: var(--ease-standard);
   }
 

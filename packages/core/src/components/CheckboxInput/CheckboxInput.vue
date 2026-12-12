@@ -45,22 +45,12 @@
       :message="status.message"
       variant="detached"
       class="astryx-checkbox-input__status" />
-    <!--
-      禁用原因：官方 SSR/水合首帧用 VisuallyHidden 承载 id（层未渲染），水合完成后
-      改由 Tooltip 的内容 span 承载（`DisabledMessageTooltip`）。Tooltip 已移植，
-      交互挂在整行（hover/focus 均可打开），定位在复选框上。
-    -->
-    <template v-if="showsDisabledMessage">
-      <VisuallyHidden v-if="isHydrating" :id="disabledMessageId">{{
-        disabledMessage
-      }}</VisuallyHidden>
-      <DisabledMessageTooltip
-        v-else
-        :message="disabledMessage ?? ''"
-        :message-id="disabledMessageId"
-        :row-el="rowEl"
-        :input-el="inputEl" />
-    </template>
+    <DisabledMessageTooltip
+      v-if="showsDisabledMessage"
+      :message="disabledMessage ?? ''"
+      :message-id="disabledMessageId"
+      :row-el="rowEl"
+      :input-el="inputEl" />
   </div>
 </template>
 
@@ -100,8 +90,7 @@
  * 按压与命中（见 docs/parity/CheckboxInput.md）：
  * - 共享控制器按最近 pressable 表面绘制鼠标、触控笔和触摸按压。
  * - 启用的原生控件盒交给 boxHold 锁定文本选择，并在长按无浏览器点击时补发点击。
- * - `disabledMessage` 的 Tooltip 已接线（复用 `components/Tooltip`）：SSR 由
- *   VisuallyHidden 承载 id，水合后由 Tooltip 内容 span 承载（官方同款）。
+ * - `disabledMessage` 从 SSR 开始引用提示内容，首次显示浮层时由内容节点接替隐藏文本。
  */
 
 import {
@@ -113,12 +102,10 @@ import {
   normalizeStyle,
   onBeforeUnmount,
   onMounted,
-  getCurrentInstance,
   ref,
   toValue,
   useAttrs,
   useId,
-  ssrContextKey,
   useTemplateRef,
   watch,
   type CSSProperties,
@@ -138,7 +125,6 @@ import {useIndicatorComponent} from '../Indicator/indicatorRegistry';
 import {Spinner} from '../Spinner';
 import {FieldStatus} from '../FieldStatus';
 import {FieldLabel} from '../Field';
-import {VisuallyHidden} from '../VisuallyHidden';
 import {useTooltipInternal} from '../Tooltip/useTooltip';
 import {textChangeEvent} from '../TextInput';
 import {CheckboxRowPressContext} from './CheckboxRowPressContext';
@@ -407,13 +393,6 @@ useBusyAnnouncement(() => isBusy.value, () => t('@astryx.spinner.loading'), indi
 // 官方 `useTouchHitArea(hasHitArea)`：粗指针下整行的不可见命中带（insets 写到
 // 行上，由行 `::after` 带读取；行在 coarse 下 position: relative）。
 useHitAreaWatch(rowEl, hasHitArea);
-// SSR must not depend on whether the test runner itself has a jsdom window:
-// the SSR context key is the render-time signal; a vnode element means hydration.
-// Inject it directly (with a default) rather than useSSRContext(), which warns in
-// a purely client-rendered component.
-const isServerRendering = inject(ssrContextKey, null) != null;
-const isHydrating = ref(isServerRendering || getCurrentInstance()?.vnode.el != null);
-onMounted(() => { isHydrating.value = false; });
 function syncIndicatorScope(): void {
   const el = rowEl.value;
   if (el == null) return;
@@ -515,7 +494,7 @@ const DisabledMessageTooltip = defineComponent({
   props: {
     /** 提示文案（禁用原因）。 */
     message: {type: String, required: true},
-    /** input 的 aria-describedby 指向的 span id（水合完成前不渲染本组件）。 */
+    /** input 的 aria-describedby 在隐藏副本与浮层内容之间共用的 id。 */
     messageId: {type: String as PropType<string | undefined>, default: undefined},
     /** 交互锚点：整行。 */
     rowEl: {type: Object as PropType<HTMLElement | null>, default: null},

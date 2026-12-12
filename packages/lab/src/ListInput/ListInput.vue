@@ -46,6 +46,9 @@ const groupId = () => typeof attrs.id === 'string' ? attrs.id : id;
 const labelId = id + '-label';
 const descriptionId = computed(() => props.description ? id + '-description' : undefined);
 const statusId = computed(() => props.status?.message ? id + '-status' : undefined);
+function ariaBoolean(value: unknown): boolean | 'true' | 'false' | undefined {
+  return typeof value === 'boolean' || value === 'true' || value === 'false' ? value : undefined;
+}
 const joinIds = (...ids: unknown[]) => ids.filter(Boolean).join(' ') || undefined;
 const describedBy = computed(() => joinIds(descriptionId.value, statusId.value));
 const locked = computed(() => props.isDisabled || props.isLoading);
@@ -189,7 +192,7 @@ function remove(key: ItemKey) {
     :style="[{'--lab-list-input-fields': tracks, '--_item-inset-inline': '0px'}, toStyle(controlXstyle), controlStyle]"
     role="group" :aria-labelledby="joinIds(labelId, attrs['aria-labelledby'])"
     :aria-describedby="joinIds(attrs['aria-describedby'], describedBy)"
-    :aria-disabled="isDisabled || attrs['aria-disabled']" :aria-busy="isLoading || attrs['aria-busy']">
+    :aria-disabled="isDisabled || ariaBoolean(attrs['aria-disabled'])" :aria-busy="isLoading || ariaBoolean(attrs['aria-busy'])">
     <List edge="flush" :animated-layout="animatedLayout" :reorderable="reorderable" :aria-labelledby="labelId" :aria-describedby="describedBy">
       <li v-if="!value.length">
         <EmptyState :title="t('@astryx.listInput.emptyTitle', {itemName})" :description="t('@astryx.listInput.emptyDescription', {itemName})" is-compact />

@@ -70,9 +70,7 @@ describe('Tooltip (client)', () => {
     vi.useFakeTimers();
   });
 
-  // 官方 useTooltip 不传 lazyMount：层从挂载起常驻 DOM，开/关可见性由
-  // Popover API（无 API 的引擎由 display 回退）承担。jsdom 无 Popover API，
-  // 因此「可见」↔ style.display 'block'，「隐藏」↔ 'none'。
+  // 首次显示时才挂载浮层，随后保留节点，由 Popover API 或 display 控制可见性。
   function layerShown(el: HTMLElement | null): boolean {
     if (!el) return false;
     if (typeof el.showPopover === 'function') return el.matches(':popover-open');
@@ -105,7 +103,10 @@ describe('Tooltip (client)', () => {
     expect(layer?.getAttribute('popover')).toBe('manual');
     expect(layer?.textContent).toContain('Helpful text');
     expect(copy?.isConnected).toBe(false);
-    expect(layer?.contains(document.getElementById(id))).toBe(true);
+    expect(layer?.id + '-description').toBe(id);
+    expect(document.getElementById(id)).toBe(layer?.firstElementChild);
+    expect(layer?.firstElementChild?.hasAttribute('aria-hidden')).toBe(false);
+    expect(document.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
     expect(layerShown(layer)).toBe(true);
 
     trigger?.dispatchEvent(new MouseEvent('mouseleave' as never));
@@ -118,6 +119,8 @@ describe('Tooltip (client)', () => {
     const closed = layerEl();
     expect(closed).not.toBeNull();
     expect(layerShown(closed)).toBe(false);
+    expect(trigger!.getAttribute('aria-describedby')).toBe(id);
+    expect(document.getElementById(id)).toBe(closed?.firstElementChild);
     if (typeof closed?.showPopover !== 'function') {
       expect(closed?.style.display).toBe('none');
     }
@@ -164,6 +167,24 @@ describe('Tooltip (client)', () => {
     await nextTick();
     await nextTick();
     expect(layerEl()?.textContent).toContain('Rich content');
+    wrapper.unmount();
+  });
+
+  it('omits repeated names and preserves earlier IDs when content changes', async () => {
+    const wrapper = mount(Tooltip as Component, {
+      attachTo: document.body,
+      props: {content: ' Save '},
+      slots: {default: '<button aria-label="Save" aria-describedby="hint">Action</button>'},
+    });
+    const button = wrapper.get('button');
+    expect(button.attributes('aria-describedby')).toBe('hint');
+    await wrapper.setProps({content: 'Save changes'});
+    const ids = button.attributes('aria-describedby')?.split(' ') ?? [];
+    expect(ids).toHaveLength(2);
+    expect(ids[0]).toBe('hint');
+    expect(document.getElementById(ids[1]!)?.textContent).toBe('Save changes');
+    await wrapper.setProps({content: 'Save'});
+    expect(button.attributes('aria-describedby')).toBe('hint');
     wrapper.unmount();
   });
 

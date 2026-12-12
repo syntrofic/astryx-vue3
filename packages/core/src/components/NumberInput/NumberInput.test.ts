@@ -56,7 +56,9 @@ describe('NumberInput — SSR', () => {
     expect(html).toContain('aria-label="Increment Qty"');
     expect(html).toContain('aria-label="Decrement Qty"');
     expect(html).toMatch(/tabIndex="-1"/i);
-    expect(html).toContain('numberInput:stepperDown'.length ? 'astryx-number-input__steppers' : '');
+    expect(html).toContain('astryx-number-input__steppers');
+    expect(html).toContain('astryx-field-input__box--steppers');
+    expect(await renderSsr({label: 'Qty', value: 5})).not.toContain('astryx-field-input__box--steppers');
   });
 
   it('到 min 时 decrement 为 aria-disabled；到 max 时 increment 为 aria-disabled', async () => {

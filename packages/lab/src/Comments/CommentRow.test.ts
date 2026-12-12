@@ -128,3 +128,20 @@ describe('CommentRow reaction toggle / picker / menu open state', () => {
     expect(deleteItem).toBeTruthy();
   });
 });
+
+it('passes focus from Resolve to Reopen and respects focus moved outside the changing row', async () => {
+  const {wrapper} = mountRow({onResolveThread: vi.fn(), onReopenThread: vi.fn()});
+  const resolve = wrapper.get('[data-comment-action="resolve"]').element as HTMLButtonElement;
+  resolve.focus();
+  expect(document.activeElement).toBe(resolve);
+  await wrapper.setProps({comment: {...comment(), isResolved: true}});
+  await settle();
+  const reopen = wrapper.get('[data-comment-action="reopen"]').element;
+  expect(document.activeElement).toBe(reopen);
+  const external = document.createElement('button');
+  document.body.appendChild(external);
+  external.focus();
+  await wrapper.setProps({comment: {...comment(), isResolved: false}});
+  await settle();
+  expect(document.activeElement).toBe(external);
+});

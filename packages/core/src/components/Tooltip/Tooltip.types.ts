@@ -49,9 +49,7 @@ export interface TooltipProps {
   /** 触摸触发行为。 @default 'auto' */
   touchTrigger?: TooltipTouchTrigger;
   /**
-   * 层容器 id 覆盖（Vue 适配，无官方同义 prop）：官方把层 id 留在内部，
-   * Vue 版由父组件（InfoTip / 各输入的 disabled/status Tooltip /
-   * UndescribedTooltip）管理 aria-describedby 引用时传入。
+   * 父组件管理 aria-describedby 时指定描述节点 id，层容器保留独立 id。
    */
   id?: string;
   /** 是否启用。 @default true */

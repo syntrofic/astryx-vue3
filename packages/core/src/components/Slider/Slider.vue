@@ -935,6 +935,12 @@ const releaseValueTooltipAfterDrag = (thumbIndex: number): void => {
 
 // ---- 外部按下 / Escape：受控 tooltip 的 Layer 关闭栈不会改我们的 state，这里收口 ----
 
+// Vue assigns each thumb a stable description id independently of the layer's
+// generated id. Hit testing and touch translations cover the entire layer.
+function valueTooltipSurface(doc: Document | undefined, index: number): HTMLElement | null {
+  return doc?.getElementById(ids.valueTooltipIds(index))?.closest<HTMLElement>('[role="tooltip"]') ?? null;
+}
+
 const isEventInValueTooltip = (target: Node | null): boolean => {
   if (target == null) {
     return false;
@@ -946,7 +952,7 @@ const isEventInValueTooltip = (target: Node | null): boolean => {
     if (!valueTooltipOpen.value[index]) {
       continue;
     }
-    const surface = controlEl.value?.ownerDocument.getElementById(ids.valueTooltipIds(index));
+    const surface = valueTooltipSurface(controlEl.value?.ownerDocument, index);
     if (surface?.contains(target) === true) {
       return true;
     }
@@ -981,7 +987,7 @@ function tooltipSurfaceAt(target: EventTarget | null): number {
   const doc = controlEl.value?.ownerDocument;
   if (!doc || target == null || typeof target !== 'object' || !('nodeType' in target)) return -1;
   return valueTooltipOpen.value.findIndex((open, index) =>
-    open && doc.getElementById(ids.valueTooltipIds(index))?.contains(target as Node) === true,
+    open && valueTooltipSurface(doc, index)?.contains(target as Node) === true,
   );
 }
 
@@ -1303,7 +1309,7 @@ const touchController = new SliderTouchController(touchModel, () => {
     thumbs,
     fillMover: fillMoverEl.value,
     fill: fillEl.value,
-    tooltips: thumbs.map((_, index) => control.ownerDocument.getElementById(ids.valueTooltipIds(index))),
+    tooltips: thumbs.map((_, index) => valueTooltipSurface(control.ownerDocument, index)),
   };
 });
 

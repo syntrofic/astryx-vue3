@@ -4,9 +4,9 @@
     v-bind="pickDataAttributes(attrs)"
     type="button"
     :aria-label="label ?? defaultLabel"
-    :aria-describedby="tipId"
+    :aria-describedby="tipId || undefined"
     :aria-expanded="isPinned ? 'true' : 'false'"
-    :aria-controls="isShown ? tipId : undefined"
+    :aria-controls="isShown ? tooltipIdOf(tipId) : undefined"
     :class="rootClass()"
     :style="rootStyle()"
     @pointerdown.capture="handlePointerDownCapture"
@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/InfoTip/InfoTip.tsx（224 行）
+// 移植自 @astryxdesign/core@0.7.23 src/InfoTip/InfoTip.tsx
 
 /**
  * @file InfoTip.vue
@@ -28,7 +28,7 @@
  * @position Core 组件；组合 Icon 与共享 Tooltip 控制器。
  *
  * 官方语义（保留）：
- * - `aria-label`（默认 `t('@astryx.infoTip.label')` = "More information"）、`aria-describedby` = tooltip id、
+ * - `aria-label`（默认 `t('@astryx.infoTip.label')` = "More information"）、`aria-describedby` 引用提示内容、
  *   `aria-expanded` = 是否钉住、`aria-controls` = 仅在显示时指向 tooltip。
  * - 鼠标/笔按下预览时先 show()，click 再钉住；第二次点击关闭。
  * - Escape 由 tooltip 的共享关闭栈处理，组件自身没有 Escape 监听（一次按键只关一层）。
@@ -44,6 +44,7 @@ import {Icon} from '../Icon';
 import {resolveAnchor} from '../Layer';
 import {useTouchHitArea} from '../../composables/useTouchHitArea';
 import {useTooltip} from '../Tooltip';
+import {tooltipIdOf} from '../Tooltip/tooltipPresentInterest';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/InfoTip/InfoTip.generated';
 import type {InfoTipProps} from './InfoTip.types';
