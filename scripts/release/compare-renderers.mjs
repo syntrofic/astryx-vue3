@@ -106,7 +106,7 @@ try {
   const vue = extract('astryx-vue3', 'SHA256SUMS');
   const react = extract('astryx-react', 'REACT-SHA256SUMS');
   await bundleReact(react);
-  browser = await chromium.launch();
+  browser = await chromium.launch({args: ['--disable-partial-raster', '--force-color-profile=srgb']});
   for (const name of themes) {
     for (const mode of ['light', 'dark']) {
       const upstream = await check(browser, 'react', react, name, mode);

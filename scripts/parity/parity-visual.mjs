@@ -100,6 +100,10 @@ const REPORT_JSON = join(VISUAL_DIR, 'report.json');
 /** 主题与色彩模式固定：两侧必须同一主题，否则像素比较没有意义。 */
 export const THEME = {name: 'neutral', mode: 'light'};
 /** 舞台宽度：给 width:100% / 换行 / 表格一个稳定的布局上下文。 */
+// Reusing partial raster tiles made identical pages disagree by one color
+// level on rounded borders after a fixture changed width. Fully rasterize
+// each frame on both sides. Never discard or quantize differing pixels.
+export const PARITY_CHROMIUM_ARGS = ['--disable-partial-raster', '--force-color-profile=srgb'];
 export const STAGE_WIDTH = 800;
 export const VIEWPORT = {width: 1280, height: 1200};
 /** 像素判定默认值（见文件头 §5）。 */
@@ -2000,7 +2004,7 @@ async function main() {
   let context;
   let diffPage;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch({args: PARITY_CHROMIUM_ARGS});
     context = await browser.newContext({
       viewport: VIEWPORT,
       deviceScaleFactor: 1,

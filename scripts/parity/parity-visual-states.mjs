@@ -86,6 +86,7 @@ import {
   HARNESS_ORIGIN,
   loadReactComponent,
   loadVueModule,
+  PARITY_CHROMIUM_ARGS,
   screenshotRect,
   selectComponents,
   clipFromRect,
@@ -2637,7 +2638,7 @@ async function main() {
   let diffPage;
   let clientPages = null;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch({args: PARITY_CHROMIUM_ARGS});
     context = await browser.newContext({
       viewport: VIEWPORT,
       deviceScaleFactor: 1,

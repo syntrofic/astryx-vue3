@@ -57,7 +57,7 @@ jobs:
       - name: Publish Vue Storybook assets
         run: |
           pnpm install --frozen-lockfile
-          pnpm build
+          pnpm release:build
           pnpm --filter @syntrofic/playground build
       - name: Plan package shards
         id: shards
