@@ -22,6 +22,7 @@ import DateTimeInput from '../DateTimeInput/DateTimeInput.vue';
 import BaseTypeahead from '../Typeahead/BaseTypeahead.vue';
 import DropdownMenu from '../DropdownMenu/DropdownMenu.vue';
 import Popover from './Popover.vue';
+import PopoverSurface from './PopoverSurface.vue';
 
 const mountedWrappers: Array<{unmount: () => void}> = [];
 
@@ -57,6 +58,22 @@ function expectTwoLayerStructure(surfaceTargetClass: string) {
 }
 
 describe('popover surface ownership (bare usePopover consumers)', () => {
+  it('hides the positioning layer while a required anchor is missing', async () => {
+    const anchor = document.createElement('button');
+    document.body.append(anchor);
+    const wrapper = mountComponent(PopoverSurface, {
+      open: true, anchor, waitsForAnchor: true, placement: 'below', alignment: 'start',
+      role: 'none', isModal: false, hasCloseButton: false, hasAutoFocus: false,
+      hasLightDismiss: false, hasEscapeDismiss: false,
+    });
+    await flushPromises();
+    await wrapper.setProps({anchor: null});
+    expect(document.querySelector('.astryx-layer__root.astryx-popover--unanchored')).toBeTruthy();
+    await wrapper.setProps({anchor});
+    expect(document.querySelector('.astryx-layer__root')).toBeTruthy();
+    expect(document.querySelector('.astryx-popover--unanchored')).toBeNull();
+  });
+
   it('Selector: surface owns astryx-popover + selector-popup, content, entrance animation; layer owns min-width cascade', async () => {
     mountComponent(Selector as Component, {
       label: 'Fruit',

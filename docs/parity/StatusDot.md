@@ -21,7 +21,7 @@
 - 固定 8px、`role="img"`、`aria-label`、5 变体 `data-variant` ✅
 - 图标包裹 `aria-hidden="true"`（官方 styles.icon 6 条声明）✅
 - `isPulsing` 输出 `astryx-status-dot--pulsing`；reduced-motion 媒体块将 `animation-name` 置 `none` ✅
-- `tooltip` 分支：复用 Tooltip 的元素触发器包裹（display:contents），官方 SSR 的 `<template>` 占位由 Tooltip 产出 ✅
+- 0.7.23 的 `tooltip` 使用 `display: contents` 包裹状态点。SSR 输出隐藏提示和 `<template>`，挂载后才向需要补充说明的状态点追加 `aria-describedby`。
 
 ## 样式映射（逐条照抄官方 `stylex.create`）
 

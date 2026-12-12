@@ -7,7 +7,8 @@
 - 展开的数据行在服务端输出 `--_table-open-row-divider-width: 0px`，分隔线移至详情行下方。树展开按钮挂载后跟踪直接子行，卸载时释放观察器。
 - Lab 对应扩展提供异步详情、异步子树、服务端分页、预取、双轴窗口和测量行高。异步用例验证请求取消、折叠、重试、缓存与数据重置。
 - TypeScript 渲染函数使用 `h(Table<Row>, {data, idKey: 'id', plugins})` 指定行类型。Vue 的 `h` 先从组件参数推断类型，直接传入泛型 `Table` 时可能丢失插件的具体行类型。编译用例覆盖行值、主键和插件类型不匹配的情况。
-- 本次样式核对覆盖 133 个键，无缺失或多余属性。35 个键带警告，其中 29 个仍存在声明占位。浏览器拖拽、惯性滚动和跨主题像素结果仍需独立验证。
+- 本次样式核对覆盖 133 个键，127 个匹配，6 个动态值需人工核对，缺失、多余属性和声明占位均为 0。Chromium 的 neutral/light 对照通过 29/29 个样例，最大像素差异为 0.000%。惯性滚动和跨主题像素仍需独立验证。
+- 无限滚动每次加载结束后重新观察哨兵。哨兵仍可见时，下一次加载安排在可取消的定时任务中。这样即使调用方立即完成请求，浏览器也能继续处理输入和布局。请求失败后可手动重试，数据耗尽时焦点移交给滚动区。
 
 ## 历史移植记录
 
@@ -59,15 +60,12 @@
 
 ## 2. 样式（L3）
 
-`parity:css` 覆盖 131 个样式键，92 项匹配，39 项提醒，额外属性为 0。
+0.7.23 复核时移除了 516 条没有渲染目标的 `__vendor-*` 规则，并逐项核查原有的 29 个声明占位警告。
 
-- 其中 35 项提醒来自声明占位。需要检查这些样式是否已可从对应插件路径渲染。
-- 固定列、行移动期间的分隔线、滚动渐隐和展开面板密度规则改用固定版的 CSS 声明。Table 目录 60 条单测通过。
-- 窗口化的两个官方 style key 已从占位迁为真实规则：
-  `scrollWrapperStyles.blockViewport`（`--_table-bleed-block-start/end`、`height`、`min-height`）
-  与 `TableColumnWindow.styles.spacer`（width/min-width/max-width/padding/border-width，
-  由列 spacer 内联样式产出，声明集合与官方一致）。
-- 其余值差异：`content: ""`（StyleX 归一化形态）与 ADR-4 动态值变量间接，均已登记。
+- 列宽调整和筛选按钮的样式原本在两个子目录组件中，现集中在 `table-plugin-controls.css`，由 Table 直接引入。拖动期间，手柄通过内联变量控制提示线的宽度和颜色。排序、筛选和调整列宽依旧由各插件通过 `xstyle` 允许表头控件超出单元格。
+- 固定列的层级、底色和裁切改由固定列属性选择器设置，偏移按列宽计算。行滑动时，数据和展开面板单元格的边框变透明，脚本同时保留官方对应用内联边框的覆盖。
+- 补齐了容器非首尾角的默认半径、无限滚动区域的 grid 布局、固定列边缘阴影的双向位移、分组和展开箭头在减少动态效果时的过渡时长。Chromium 实测拖动时提示线从 1px 增至 2px，筛选弹层宽 240px，固定列阴影在 RTL 下反向移动，减少动态效果时箭头过渡时长为 0s。
+- 六个动态值中，行间隔、固定行高和列间隔分别由 `--astryx-table-row-spacer-height`、`--astryx-table-fixed-row-height` 和 `--astryx-table-column-spacer-width` 传入。行状态图标的颜色、状态点的背景色和树的缩进由插件按行设置。
 
 ## 3. 行为
 
@@ -148,7 +146,7 @@ SSR 和 hydration 首帧按 `initialViewportHeight` / `initialViewportWidth` 规
 
 1. 窗口化的行高接管、降级与 RTL 锚定已按源码接入，真实布局及焦点岛待核验。spacer 行保持 `aria-hidden`。
 2. 滚动区域：粗指针渐隐已支持共享 inset/length 变量、RTL、键盘焦点和强制颜色门控；固定列对应边缘由阴影提示，关闭该侧渐隐。
-3. 插件样式：`__vendor-*` 声明级 vendor（见 §2），插件渲染 DOM 后应迁移。
+3. 插件样式已接入实际控件，动态值及浏览器检查见 §2。
 4. selection：数据行独立订阅选择快照。使用稳定插件和响应式配置时，选择变化只更新涉及的行与全选控件。调用方重建插件对象时，Vue 仍重新应用插件。
 5. sort：使用主题 `table-sort-indicator`、表头 IconButton、可读排序优先级、懒求值菜单；多列 Shift 切换保留既有优先顺序，after 保留为相邻槽。
 6. pagination：复用 Pagination 及其页大小 Selector。分页控件位于滚动容器外，支持 pages/count/compact/dots、上方和下方定位、已知及游标总数；双分页有分别命名的导航地标。2026-11-26 对齐：`variant='none'` 不再早退（官方仍渲染 wrapper + `<nav>`，内容由 Pagination 决定）；`totalItems/totalPages <= 0` 由 Pagination 自身守卫（官方 plugin 层不挡）；移除 Vue 额外加的 VisuallyHidden 页码播报（官方无此元素，播报走 Pagination 的 `useAnnounce`）。

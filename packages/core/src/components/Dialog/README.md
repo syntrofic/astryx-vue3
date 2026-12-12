@@ -62,6 +62,6 @@ const open = ref(false);
 - 焦点返回链（track/restore/repair）、第二 document 归属、遮罩按压的层级规避计数。
 - 触摸入场 input hold、toast outlet（`useModalOutlet`）、`ModalAnnounceProvider`、
   `LayerContentBoundary` / `LayerClickBoundary` 完整语义。
-- `DialogHeader` close 按钮的 Tooltip `<template>` marker（`Tooltip` 子系统已移植，本组件尚未接线）。
+- `DialogHeader` 通过 Button 展示关闭提示。0.7.23 让提示与按钮名称共用本地化文案，避免重复朗读。
 - `useImperativeDialog` 提供 `show`、`hide`、响应式 `isOpen` 和可渲染的 `element`；命令式调用管理开闭状态。
 - 关闭时官方立即卸载（无退出动画）；Vue 同。

@@ -379,7 +379,6 @@ export function useTriggerMenu(options: Options) {
   function TriggerMenu() {
     const trigger = active.value?.trigger;
     if (!visible.value || trigger == null || anchor.value == null) return null;
-    const prefix = 'astryx-chat-composer-input__menu';
     let index = 0;
     const rows = groups.value.map(group => {
       const groupRows = group.items.map(item => {
@@ -390,20 +389,20 @@ export function useTriggerMenu(options: Options) {
           role: 'option',
           tabindex: -1,
           'aria-selected': highlighted.value === position,
-          class: [`${prefix}-item`, highlighted.value === position && `${prefix}-item--highlighted`],
+          class: ['astryx-chat-composer-input__menu-item', highlighted.value === position && 'astryx-chat-composer-input__menu-item--highlighted'],
           onMousedown: (event: MouseEvent) => {
             event.preventDefault();
             select(item);
           },
           onMouseenter: () => highlightFromHover(position),
         }, trigger.renderItem == null
-          ? [h('span', {class: [`${prefix}-item-label`, cutTextProps(item.label).class], dir: cutTextProps(item.label).dir}, item.label)]
+          ? [h('span', {class: ['astryx-chat-composer-input__menu-item-label', cutTextProps(item.label).class], dir: cutTextProps(item.label).dir}, item.label)]
           : [h(ChatContentNode, {content: trigger.renderItem(item)})]);
       });
       return group.heading == null
         ? groupRows
         : h('div', {key: group.heading, role: 'group', 'aria-label': group.heading}, [
-            h('div', {'aria-hidden': 'true', class: `${prefix}-group-heading`}, group.heading),
+            h('div', {'aria-hidden': 'true', class: 'astryx-chat-composer-input__menu-group-heading'}, group.heading),
             ...groupRows,
           ]);
     });
@@ -421,18 +420,18 @@ export function useTriggerMenu(options: Options) {
       alignment: 'start',
       width: 'max-content',
       padding: 0,
-      className: `${prefix}-surface`,
+      className: 'astryx-chat-composer-input__menu-surface',
     }, {
       content: () => h('div', {
         id,
         ref: listbox,
         role: 'listbox',
         'aria-label': trigger.menuLabel ?? t('@astryx.chatTriggerMenu.suggestions'),
-        class: [themeProps('trigger-menu').class, `${prefix}-dropdown`],
+        class: [themeProps('trigger-menu').class, 'astryx-chat-composer-input__menu-dropdown'],
       }, loading.value
-        ? [h('div', {class: `${prefix}-loading`}, loadingText.value)]
+        ? [h('div', {class: 'astryx-chat-composer-input__menu-loading'}, loadingText.value)]
         : items.value.length === 0
-          ? [h('div', {class: `${prefix}-empty`}, [
+          ? [h('div', {class: 'astryx-chat-composer-input__menu-empty'}, [
               h(ChatContentNode, {content: trigger.emptySearchText ?? t('@astryx.chatTriggerMenu.noResults')}),
             ])]
           : rows),

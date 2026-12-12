@@ -67,7 +67,7 @@
 | --- | --- | --- |
 | `input` 变体（可编辑页码框） | ✅ 已实现（Wave 14） | NumberInput（隐藏 label、`entryErrorBehavior="complete"`、`isIntegerOnly`、min/max）+ `Page [n] / N`；`pageSizeOptions` 走 Selector。 |
 | `pageSizeOptions` 的页大小选择器 | 已接入 | 选择页大小后先调用 `onPageSizeChange`，再回到第 1 页。 |
-| 控件提示 | 接入 Button Tooltip | 启用且可执行的翻页按钮提供对应提示。 |
+| 控件提示 | 0.7.23 复用 Button | 可执行的翻页操作有同名提示。已到页码边界的方向按钮和禁用按钮不再传入提示。 |
 | `useOptimistic` / announce live region / `useTransition` | 实现方式 | 用户改页时通过共享 live region 播报，异步动作结束后回到受控页状态。 |
 | dots 的 roving focus（useListFocus） | 已接入 | 方向键、Home 和 End 移动焦点并选择对应页。 |
 | i18n | 已接入 | `useComponentTranslator()` + `registerEnglishFallback(generated-english/Pagination)`；全部文案/aria 走 official key（`label`/`first`/`last`/`previous`/`next`/`previousBy`/`nextBy`/`goToPage`/`pageAnnounce`/`pageIndicators`/`count`/`pageOfTotal`）。`pageLabel`/`itemsPerPage`/`goToPageInput`/`ofTotalPages` 已随 `input` 变体落地。 |

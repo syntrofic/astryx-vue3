@@ -85,7 +85,7 @@ export interface CheckboxInputProps {
   htmlName?: string;
   /**
    * 禁用原因。与 `isDisabled` 同时提供时，原因通过 `aria-describedby` 描述
-   * 控件；官方还会在 hover/focus 时显示 Tooltip（Tooltip 未移植，见 README）。
+   * 控件。悬停整行或聚焦复选框时，提示定位到输入控件。
    */
   disabledMessage?: string;
   /** 是否只读（保留完整不透明度，阻止交互）。@default false */

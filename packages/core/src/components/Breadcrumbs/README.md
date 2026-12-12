@@ -85,7 +85,7 @@
 | `AppShell` 移动抽屉自动关闭 | **TEMP-PENDING（W10-A10）** | `useCloseMobileDrawerOnActivate` 依赖 TopNav/SideNav 的 drawer render-mode 上下文（尚未移植）；当前不关闭抽屉。 |
 | layer-scoped context | 实现方式 | 用普通 provide/inject + 官方默认值（与 DropdownMenu 的登记一致）；面包屑不跨层渲染内容，实际无影响。 |
 | `xstyle` 的动态样式形态 | 实现方式 | 官方 `xstyle` 是 StyleX 类；Vue 版按 ADR-5 落为内联样式，主题契约类/`data-*` 不受影响。 |
-| 菜单的 SSR parity | 未覆盖 | 官方 SSR 触发器 `aria-controls` 指向关闭态未渲染的菜单 id（悬空 id token），parity 归一化按原样比较两框架生成值必然不同 → menu 分支由单测覆盖（见 BreadcrumbItem 报告）。 |
+| 菜单的 SSR 对照 | 已覆盖 | `menu-data` 和 `menu-data-supporting-size` 比较菜单触发器及其 `aria-controls`。实际打开后的菜单和键盘行为由单测覆盖。 |
 
 ## 验收
 

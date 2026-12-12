@@ -14,8 +14,9 @@
  * jsdom 证明的仅限真实浏览器布局、Layer 焦点迁移与动画过程帧。
  */
 
-import {computed, defineComponent, getCurrentInstance, h, nextTick, shallowRef, useId, watch, watchPostEffect, type ComputedRef, type VNode, type Ref, type VNodeChild} from 'vue';
+import {computed, defineComponent, getCurrentInstance, h, nextTick, onActivated, onBeforeUnmount, onDeactivated, shallowRef, useId, watch, watchPostEffect, type ComputedRef, type VNode, type Ref, type VNodeChild} from 'vue';
 import {createDevWarnings} from '../../../composables/devWarning';
+import {moveFocusLeftBehind, noteFocusWithin} from '../../../utils/focusReturn';
 import {Button} from '../../Button';
 import {ComponentIcon, Icon} from '../../Icon';
 import {Tooltip} from '../../Tooltip';
@@ -444,35 +445,11 @@ export function useTableInfiniteScroll<
   const pending = shallowRef(false);
   const autoPaused = shallowRef(false);
   const initial = Object.freeze({isLoading: config.hasMore && config.isLoading, hasMore: config.hasMore});
-  const getSnapshot = () => ({
+  const snapshot = computed(() => Object.freeze({
     hasMore: config.hasMore,
     isLoading: config.hasMore && (config.isLoading || pending.value),
-  });
-
-  async function load(isAutomatic: boolean): Promise<boolean> {
-    if (!config.hasMore || config.isLoading || pending.value || (isAutomatic && autoPaused.value)) {
-      return false;
-    }
-    pending.value = true;
-    try {
-      const result = config.onLoadMore();
-      if (result == null || typeof result.then !== 'function') {
-        autoPaused.value = true;
-        diagnose('onLoadMore must return a Promise<void>; automatic loading is paused.');
-        return false;
-      }
-      await result;
-      autoPaused.value = false;
-      return true;
-    } catch {
-      // Leave the manual command available for a deliberate retry.
-      autoPaused.value = true;
-      return false;
-    } finally {
-      await nextTick();
-      pending.value = false;
-    }
-  }
+  }));
+  const getSnapshot = () => snapshot.value;
 
   const Surface = defineComponent({
     name: 'TableInfiniteScrollSurface',
@@ -486,35 +463,65 @@ export function useTableInfiniteScroll<
       let observedNode: HTMLDivElement | null = null;
       let observedRoot: HTMLElement | null = null;
 
+      let observer: IntersectionObserver | null = null;
+      let task: ReturnType<typeof setTimeout> | undefined;
+      let generation = 0;
+      const active = shallowRef(true);
+
+      function cancelTask() {
+        if (task !== undefined) clearTimeout(task);
+        task = undefined;
+      }
+      function disconnect() {
+        observer?.disconnect();
+        observer = null;
+        cancelTask();
+      }
+      function detach() {
+        active.value = false;
+        generation++;
+        pending.value = false;
+        wasVisible = false;
+        disconnect();
+      }
+      onBeforeUnmount(detach);
+      onDeactivated(detach);
+      onActivated(() => { active.value = true; });
+
       watch(() => config.hasMore, hasMore => {
-        const previous = surface.value;
-        if (hasMore || !previous) return;
-        const doc = previous.ownerDocument;
-        const active = doc.activeElement;
-        if (!active || !previous.contains(active)) return;
+        if (hasMore) return;
+        const note = noteFocusWithin(surface.value);
+        const previousViewport = readViewport();
         void nextTick(() => {
-          if (doc.activeElement === active || doc.activeElement === doc.body) {
-            readViewport()?.focus({preventScroll: true});
-          }
+          moveFocusLeftBehind(note, readViewport() ?? previousViewport, null, {preventScroll: true});
         });
       });
 
-      // Keep the observer attached during an in-flight load. Tearing it
-      // down when pending/isLoading flipped left later batches unfired:
-      // official remounts drain to all 20 rows once the sentinel is
-      // visible, while a recreated observer often missed the next batch
-      // after the table grew or the capture scroll moved on.
-      async function drain(isAutomatic: boolean): Promise<void> {
-        // Once the sentinel has been seen, keep loading remaining batches
-        // even if a later scroll (or a capture pass that jumps back to
-        // top) reports the sentinel out of view. Official remounts settle
-        // at the full 20-row table; breaking on !wasVisible mid-drain
-        // left the preview stuck at the initial 4 rows.
-        while (isAttachedDrain && await load(isAutomatic)) {
-          /* keep going */
+      async function load(isAutomatic: boolean) {
+        if (!active.value || !config.hasMore || config.isLoading || pending.value ||
+            (isAutomatic && autoPaused.value)) return;
+        const request = ++generation;
+        pending.value = true;
+        // Stop observing before invoking user code, including synchronous
+        // reentry and loaders that resolve without rendering a busy state.
+        disconnect();
+        try {
+          const result = config.onLoadMore();
+          if (result == null || typeof result.then !== 'function') {
+            autoPaused.value = true;
+            diagnose('onLoadMore must return a Promise<void>; automatic loading is paused.');
+            return;
+          }
+          await result;
+          if (generation === request) autoPaused.value = false;
+        } catch {
+          if (generation === request) autoPaused.value = true;
+        } finally {
+          await nextTick();
+          if (generation === request) pending.value = false;
         }
       }
-      let isAttachedDrain = true;
+
       watchPostEffect(onCleanup => {
         const node = sentinel.value;
         const context = readContext();
@@ -522,31 +529,34 @@ export function useTableInfiniteScroll<
         if (node !== observedNode || root !== observedRoot) wasVisible = false;
         observedNode = node;
         observedRoot = root;
-        // Do not track pending/isLoading here — those would disconnect
-        // the observer in the middle of a drain.
-        if (!node || (context.hasBlockViewport && !root) ||
-            !config.hasMore || autoPaused.value) return;
+        if (!active.value || !node || (context.hasBlockViewport && !root) ||
+            !config.hasMore || config.isLoading || pending.value || autoPaused.value) return;
         if (typeof IntersectionObserver === 'undefined') {
           diagnose('IntersectionObserver is unavailable; use the manual Load more command.');
           return;
         }
-        let isAttached = true;
-        isAttachedDrain = true;
-        const observer = new IntersectionObserver(entries => {
-          if (!isAttached) return;
+        // A completed batch may have moved the sentinel out of view. Ask
+        // the browser again and allow a leave notification to cancel rearm.
+        const rearming = wasVisible;
+        const current = new IntersectionObserver(entries => {
           for (const entry of entries) {
-            if (entry.target !== node) continue;
+            if (observer !== current || entry.target !== node || !active.value) continue;
             wasVisible = entry.isIntersecting;
-            if (!wasVisible) continue;
-            void drain(true);
+            if (!wasVisible) {
+              cancelTask();
+            } else if (!rearming) {
+              void load(true);
+            } else if (task === undefined) {
+              task = setTimeout(() => {
+                task = undefined;
+                if (observer === current && wasVisible) void load(true);
+              }, 0);
+            }
           }
-        }, {root, threshold: 0});
-        observer.observe(node);
-        onCleanup(() => {
-          isAttached = false;
-          isAttachedDrain = false;
-          observer.disconnect();
-        });
+        }, {root, rootMargin: '0px', threshold: 0});
+        observer = current;
+        current.observe(node);
+        onCleanup(disconnect);
       });
 
       return () => {
@@ -574,7 +584,14 @@ export function useTableInfiniteScroll<
       getServerSnapshot: () => initial,
     },
     transformScrollWrapper(renderProps, context) {
-      if (context?.mode !== 'data' || context.rowModel !== 'flat') return renderProps;
+      if (!context || context.mode !== 'data' || context.rowModel !== 'flat') {
+        diagnose(!context
+          ? 'Loading requires an explicit Table render context; no loading surface is added.'
+          : context.mode !== 'data'
+            ? 'Loading requires a data-driven Table; children mode remains unchanged.'
+            : "Loading requires admitted flat product rows; body modifiers must declare rowModel: 'flat'.");
+        return renderProps;
+      }
       if (context.isLoadingAdmitted === false) {
         diagnose("Loading requires the Table's own scroll wrapper; a caller scrollWrapper gets no loading surface.");
         return renderProps;

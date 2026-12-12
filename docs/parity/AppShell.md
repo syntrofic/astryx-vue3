@@ -79,7 +79,7 @@ div.astryx-app-shell
 | SideNav 移动形态（`topbar` / `drawer` / `drawer-content`） | ✅ **已接线（2026-11-25，W10-A10）**：SideNav 消费 `SideNavRenderContext`（四形态）；AppShell 补上 sideNav-only 布局的自动抽屉（`AppShellSideNavRegion mode="drawer"`，SideNav 自己渲染 `MobileNav`），组合布局仍由 TopNav 拥有抽屉 |
 | 官方 `Activity` 边界 | Vue 保留抽屉子树，等待关闭窗口和原生对话框退场后隐藏 | Vue 边界保持子组件副作用运行，调用方自行管理 Teleport 到边界外的内容 | 原生退场和快速重开待浏览器核验 |
 | 自动拓扑的 sideNav-only 抽屉 | Vue 通过 drawer 模式渲染 SideNav，并使用同一个退场边界 | 内容接受 VNode 或插槽 | 移动端行为待浏览器核验 |
-| 移动 sideNav-only 自动顶栏的 fixtures 覆盖 | SSR DOM 与官方逐属性一致（含 `data-variant` / `role=banner` / `aria-controls` / 图标 `data-size="sm"`，已人工深比对），但官方此处 `aria-controls` 指向**未挂载**的抽屉 id（悬空引用）；`scripts/parity/normalize.mjs` 只归一化「已存在的 id」，悬空引用保留原值（React `_R_*` vs Vue `v-*`）→ 无法进 fixtures | 校验工具限制（非组件差异） | 该分支由单测覆盖：`移动 sideNav-only：自动顶栏渲染正式 MobileNavToggle`；建议后续给 normalize 增加「悬空 id 引用按出现顺序归一化」 |
+| 移动 sideNav-only 自动顶栏 | `mobile-sidenav-only` 已覆盖自动顶栏与 `MobileNavToggle` 的 SSR。 | 抽屉挂载前的 `aria-controls` 按完整框架生成 ID 比较。 | 运行时应指向同一实例的抽屉，显式引用仍保留原值。 |
 | `TopNavUnreadRegionContext` | 未移植 | 只服务「读窗口前」的 CSS 隐藏规则（官方 `useDeferredValue` 的 unread 态） | Vue 首帧与 SSR 一致、挂载后一次校正；无 unread 中间态（见下条） |
 | `useDeferredValue` 的 `unread` 首帧态 | Vue 首帧与 SSR 一致（composable 语义），挂载后一次更新切到真实断点；没有 `unread` 中间态 | Vue `useMediaQuery` 语义差异（`docs/parity/composables.md`） | 移动↔桌面切换无官方那套「先保留服务端布局再补 toggle」的过渡；极端首帧布局差异窗口更小 |
 | 折叠侧栏的内容列 glide（P1-M2） | AppShell 提供 `SideNavShellContext` | 折叠提交前测量，提交后内容列先进入共享 glide，rail 边缘随后使用同一时钟。 | 同一过渡包含内容副本、边缘裁切和文本淡化。 |
@@ -112,7 +112,6 @@ TopNav 侧另有 3 例直接以 provider 模拟 AppShell 的上下文，覆盖
 
 - SideNav 移动形态（`topbar`/`drawer`/`drawer-content`）落地后：补
   「移动 sideNav-only 抽屉」fixtures/单测，并把 sideNav-only 分支接进自动抽屉；
-- `normalize.mjs` 支持悬空 id 引用归一化后，可把移动 sideNav-only 自动顶栏纳入 fixtures；
 - `TopNavUnreadRegionContext` 与 unread 首帧过渡；
 - 工具栏 banner 在 `height=auto` 下的 sticky 测量（ResizeObserver）仅单测覆盖；
 

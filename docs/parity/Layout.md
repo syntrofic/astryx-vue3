@@ -8,7 +8,7 @@
   `edgeCompensation.stylex.ts`、`overlayPaddingReset.stylex.ts`；各 `*.doc.mjs`。
 - Vue 实现：`packages/core/src/components/Layout/`
 - 结论：DOM ✅（61 fixtures：Layout 16 / Header 8 / Content 5 / Footer 7 / Panel 8）/
-  样式 ✅（381 style keys，0 ❌ / 5 ⚠️）/ 行为 ✅
+  样式 ✅（388 style keys，0 ❌ / 5 ⚠️）/ 行为 ✅
 - 覆盖：默认、content prop、height auto、padding 0/2、五槽位、`defaultHasDividers`、
   contentWidth（数字/百分比/内在值，双侧/单侧/无面板）、header/footer/panel 的
   hasDivider/height/width/padding/role/label、LayoutContent padding/isScrollable/role。
@@ -16,8 +16,8 @@
   1. **共享 container 声明镜像**：官方 Layout 目录的 `container.stylex.ts` /
      corners / bleed / reset / padding 声明（330 个 style key）在 Vue 版以「每 style key
      一个内部类」机械翻译进 `Layout.vue` 的 `<style>`（parity:css 按目录聚合）。
-     `container()` / `edgeCompSlot()` / `overlayPaddingReset()` 函数本体未实现
-     （Card/Section 迁入共享层时需要）。
+     `Layout/index.ts` 已导出 `container`、`edgeCompSlot` 和 `overlayPaddingReset`。
+     内部 `edgeCompensation.internal.stylex.ts` 提供 TabList、Tab、TabMenu 使用的边缘补偿类，由 TabList 挂载测试检查。
   2. `singleStartPanel`/`singleEndPanel` 的 `:has(> div > .astryx-layout-content)` 条件、
      `middle` 的相邻 header/footer 折叠变量：用 `:has()` 表达官方
      `stylex.when.siblingBefore/After` 与嵌套条件选择器（语义等价，选择器形态不同）。
@@ -30,7 +30,7 @@
    相邻 `ResizeHandle` 的部分未移植，见 `docs/parity/Resizable.md` 偏差 1）。
   6. 动态 sizing（height/width）与 contentWidth 的内联变量名可读化（官方
      `--x-*` → `--astryx-layout-*`）；parity 归一化只比较变量个数与值（ADR-4）。
-- 未覆盖/后续：`container()` 等工具函数、Resizable 的 pane 滑动/reveal 动画、`edgeCompSlot`；
+- 本轮未复测 Resizable 的 pane 滑动和 reveal 动画。
   分层 Layer 边界重置在 Layer scoped-context 工具落地后补齐；滚动区域命名已由共享 composable 对齐。
 ---
 

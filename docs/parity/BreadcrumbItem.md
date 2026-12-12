@@ -11,20 +11,13 @@
 
 ## 覆盖
 
-- fixtures 10 条：`default`（纯文本）、`current`、`current-explicit-false`、`href`、
-  `href-as-a`、`href-current-false`、`start-icon`（字符串）、`current-start-icon`、
-  `caller-class`、`data-testid`。
-- parity:dom 无法覆盖的分支（单测覆盖）：
-  - `onClick` 分支：函数不可 JSON 序列化 → 单测断言 `<button type="button">` + 回调。
-  - `menu` 分支：官方 SSR 触发器 `aria-controls` 指向关闭态**未渲染**的菜单 id
-    （React `_R_2_` 无对应元素），归一化工具对悬空 id token 原样比较，两框架生成值
-    必然不同 → 无法自动比较；单测断言触发器 ARIA（`aria-haspopup="menu"` /
-    `aria-expanded` / `aria-controls`）、关闭态 `<template>` 哨兵、打开后 `role="menu"`、
-    数据行、焦点落入首行、Escape/选中后关闭。
-    诊断证据：临时把 `menu` fixtures 加入 parity:dom 后，唯一差异是
-    `button@aria-controls` 的悬空 token（react `_R_2_` / vue `v-0`），其余节点、
-    属性（`aria-haspopup="menu"` / `aria-expanded="false"` / `data-variant`）、
-    chevron 图标与关闭态 `<template>` 哨兵全部一致。
+- 常规用例涵盖纯文本、当前项、链接、图标、自定义类名和 `data-testid`。
+- `menu-data` 和 `menu-data-supporting-size` 也纳入 SSR 比较。首次打开前，
+  触发器的 `aria-controls` 指向尚未挂载的菜单。比较器仅对完整的框架生成 ID
+  按首次出现顺序分配编号，保留显式值和多次引用的对应关系。
+- 打开后菜单的 `role="menu"`、焦点、Escape 和选中关闭由单测覆盖。
+- 无法通过 JSON 传递的分支另行验证。
+  - `onClick` 通过单测断言按钮类型及回调。
   - `variant=supporting`：由上下文提供，standalone item 固定 `default`；
     `Breadcrumbs.test.ts` 覆盖 supporting 组合（item 根 `data-variant="supporting"`）。
   - 自定义 `separator` / `#separator`：由 Breadcrumbs 上下文提供，见 Breadcrumbs 报告。
@@ -71,5 +64,4 @@
 
 ## 未覆盖 / 后续
 
-- menu 的 SSR parity（悬空 `aria-controls` id，见上）；menu 的触摸/溢出子系统；
-  移动抽屉自动关闭；i18n 与 BreadcrumbItem 无关（本组件无文案）。
+- 菜单触摸、溢出处理和移动抽屉自动关闭仍需独立验证。

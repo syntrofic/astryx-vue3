@@ -38,7 +38,7 @@
 
 - `data-variant` 始终输出（主题面 `.astryx-status-dot[data-variant="…"]`）；
 - 脉冲：内部修饰类 `astryx-status-dot--pulsing`（2s ease-in-out infinite；reduced-motion 下 `animation-name: none`）；
-- `tooltip` 存在时外层是 Tooltip 的元素触发器包裹（display:contents），官方 SSR 的 `<template>` 占位由 Tooltip 产出。
+- `tooltip` 通过共享 Tooltip 包裹状态点。0.7.23 的提示先渲染隐藏文本，挂载后将补充说明关联到状态点，首次显示时由浮层内容接替描述。
 
 ## 已登记偏差
 

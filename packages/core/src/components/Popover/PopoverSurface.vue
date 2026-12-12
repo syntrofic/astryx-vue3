@@ -6,7 +6,7 @@
     :as="layerAs"
     :role="layerRole"
     :aria-label="layerAriaLabel"
-    :class="[widthLayerClass, layerClass]"
+    :class="[widthLayerClass, layerClass, isAnchorMissing && 'astryx-popover--unanchored']"
     :style="positionedLayerStyle"
     :xstyle="layerXstyle ?? undefined"
     @mouseenter="onLayerMouseEnter"
@@ -301,7 +301,6 @@ const positionedLayerStyle = computed(() =>
       ? ({'--astryx-popover-width': widthValue.value} as CSSProperties)
       : undefined,
     props.layerStyle,
-    isAnchorMissing.value ? {visibility: 'hidden'} : undefined,
   ),
 );
 
@@ -397,3 +396,11 @@ defineExpose({
   focusFirstContentControl,
 });
 </script>
+
+<style>
+@layer astryx-base {
+  .astryx-popover--unanchored {
+    visibility: hidden;
+  }
+}
+</style>

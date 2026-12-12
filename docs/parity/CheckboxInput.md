@@ -2,7 +2,7 @@
 
 - 官方来源：`packages/core/src/CheckboxInput/CheckboxInput.tsx`（722 行）+ `CheckboxInput.doc.mjs` + `index.ts`
 - Vue 实现：`packages/core/src/components/CheckboxInput/`
-- 结论：**DOM ✅ / 样式 ✅（0 ❌，3 ⚠️：2 处声明面占位 + `width` 动态值）/ 行为 ✅ / L5 交互态 ✅**
+- 结论：**DOM ✅ / 样式 ✅（0 ❌，1 ⚠️ 为 `width` 动态值）/ 行为 ✅ / L5 交互态 ✅**
   （指示器已接入 `components/Indicator`；剩余缺口见下）
 - 覆盖：fixtures 19 条；value（false/true/indeterminate）、size（md/sm）、isDisabled、
   isReadOnly、description、isLabelHidden、isOptional、isRequired、width（number/string）、
@@ -10,7 +10,7 @@
 - 验收命令与结果：
   - `node_modules/.bin/vitest run packages/core/src/components/CheckboxInput packages/core/src/components/CheckboxList` → **CheckboxInput 26 passed / CheckboxList 21 passed**
   - `node scripts/parity/parity-dom.mjs CheckboxInput` → **fixtures 19/19 ✅**
-  - `node scripts/parity/parity-css.mjs CheckboxInput` → **keys 16 · ✅ 13 · ⚠️ 3 · ❌ 0 · 多余属性 0**（⚠️ 2 为声明面占位、1 为 `width` 动态值）
+  - `node scripts/parity/parity-css.mjs CheckboxInput` → **keys 16 · ✅ 15 · ⚠️ 1 · ❌ 0 · 多余属性 0**
   - `node scripts/parity/parity-visual-states.mjs CheckboxInput` → **✅ 57 / ❌ 0 / ➖ 20（组件 1/1 通过；`active` 19/19、差异率 0.000%）**（w14 前为 ✅ 43 / ❌ 14 / ➖ 20）
 
 ## DOM 契约（与官方 SSR 逐字符对齐）
@@ -59,7 +59,7 @@
 
 | 项 | 类型 | 原因 / 影响 |
 | --- | --- | --- |
-| `content: ''` vs 官方 `""`（indicatorPressOverlay） | 工具级 ⚠️ | parity-css 对官方值做引号归一化（`""`→`''`），但不归一化我们的原始声明文本；两侧语义完全相同（空 `content` 伪元素）。无视觉差异。 |
+| 指示器按压层与描述 | 0.7.23 | 通过 `data-astryx-indicator-press-scope` 判断子组件是否独立绘制按压层。说明样式应用于共享 FieldLabel 输出的描述节点。 |
 | `width` dynamic | 工具级 ⚠️（ADR-4 已批准模式） | 官方动态值 `width` 无法在源码层解析；我们用 `var(--astryx-checkbox-input-width, auto)` 镜像 StyleX 编译形态。 |
 | `FieldLabel` | **复用（无偏差）** | 官方复用 `Field/FieldLabel.tsx`；Vue 版直接使用已落地的 `components/Field` 公开 `FieldLabel`（标签/描述/required 标记/隐藏全部由其承担，`FieldLabel` 自身 parity ✅）。 |
 | `Indicator` 接入 | **复用（无偏差）** | 官方 `useIndicator('checkbox')` → Vue 版同款（默认解析到 `Indicator/CheckboxIndicator.vue`）。DOM/`data-*`/样式/hover 染色逐项一致（parity:dom 19/19）；`defineTheme({indicators})` 的替换能力随 Indicator 注册表接线，主题引擎补齐 `indicators` 字段后自动生效（见 Indicator parity 文档）。 |

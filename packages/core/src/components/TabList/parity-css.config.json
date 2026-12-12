@@ -1,10 +1,6 @@
 {
-  "reason": "未移植子系统保留官方声明面（TEMP-PENDING）：TabMenu 下拉菜单本体",
-  "notes": [
-    "排期归属：未派工（TabMenu 依赖 Popover 展开、menuitemradio 列表、菜单键盘导航）",
-    "当前只保留 TabMenu 关闭态；菜单展开态未移植"
-  ],
+  "reason": "上游 0.7.23 仅声明而未使用的样式键。",
   "n/aKeys": {
-    "itemCheckmark": "TabMenu 勾选标记未移植；声明镜像保留"
+    "itemCheckmark": "TabMenu.tsx 选中时直接使用 Icon(check, sm, accent)，未引用 styles.itemCheckmark。"
   }
 }

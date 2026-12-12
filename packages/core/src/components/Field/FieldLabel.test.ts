@@ -117,7 +117,7 @@ describe('FieldLabel — SSR 结构', () => {
     expect(html).toContain('astryx-info-tip__trigger');
     expect(html).toContain('aria-label="About Email"');
     expect(html).toContain('type="button"');
-    // 官方 InfoTip：aria-expanded 未钉住为 false；aria-describedby 指向 tooltip 层 id。
+    // InfoTip 未钉住时 aria-expanded 为 false。aria-describedby 指向提示内容。
     expect(html).toContain('aria-expanded="false"');
     expect(html).toMatch(/aria-describedby="[^"]+"/);
     // 关闭态不渲染 tooltip 表面。

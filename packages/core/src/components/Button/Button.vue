@@ -356,7 +356,7 @@ const isTooltipName = computed(
       : props.tooltip.trim() === accessibleName.value.trim()),
 );
 
-/** 官方 `describedByProp`：调用方 aria-describedby 在前，tooltip 层 id 在后。 */
+/** 调用方已有的 aria-describedby 排在提示内容 ID 之前。 */
 const describedBy = computed<string | undefined>(() => {
   if (props.tooltip == null || isTooltipName.value) return undefined;
   return (

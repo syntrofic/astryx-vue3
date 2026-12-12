@@ -3,7 +3,7 @@
 - 官方来源：`src/TextInput/TextInput.tsx`（641 行）+ `TextInput.doc.mjs`；依赖 `Field`（无 FieldContext，连线全走 props）、`Field/inputStyles.stylex.ts`、`useInputContainer`、`useInputStatusIcon`、`InputClearButton`、`textEntryTraits`、`Tooltip`、`Spinner`、`VisuallyHidden`
 - Vue 实现：`packages/core/src/components/TextInput/`
 - 结论：DOM ✅ / 样式 ✅ / 行为 ⚠️（`statusVariant='tooltip'` 与 disabledMessage 的可见浮层已接线（w16）；清除按钮 tooltip 已随 Button 接线完成）
-- 覆盖：fixtures 35 条：6 种 type、3 种 size、4 种 status（含无 message 的 error fallback）、statusVariant attached/detached、disabled/readonly、required/optional、label 隐藏、description、placeholder、width、isLoading、键盘 trait、autocomplete、spellcheck、htmlName、autofocus。`hasClear` 两条（`clear-empty` / `clear-with-value`）：清除按钮经 Button 的 `tooltip="Clear"` 输出悬空 `aria-describedby` + 惰性 `<template>` 哨兵，L2 归一化后与官方一致（w9-button-tooltip）；清除行为（渲染条件/回调）另由单测覆盖。
+- 原验收记录保留 35 条用例，覆盖输入类型、尺寸、状态、必填与可选、标签、描述、占位文字、宽度、加载、键盘和自动填充。可见清除按钮沿用 `InputClearButton` 的名称去重规则。
 - 已登记偏差：
 1. **状态提示**。可聚焦的状态按钮支持悬停和键盘焦点。无悬停设备点击切换，失焦或 Escape 恢复预览逻辑。输入与状态按钮都引用提示内容 ID。
 2. **禁用原因**：浮层定位在输入容器，输入通过 `aria-describedby` 引用禁用原因。禁用时悬停或键盘聚焦可查看。

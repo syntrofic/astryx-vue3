@@ -26,8 +26,8 @@
 
 ## 已登记偏差
 
-1. close 按钮的 Tooltip `<template>` 标记：依赖未移植的 Tooltip 子系统（Button 已登记），
-   仅缺少该 marker；`aria-label="Close"` 等 a11y 属性一致。
+1. 0.7.23 的关闭按钮将同一个本地化 `closeLabel` 传给 `label` 和 `tooltip`。
+   `Button` 保留提示的 `<template>` 标记，避免通过 `aria-describedby` 重复描述按钮名称。
 2. i18n：close 文案已接线共享 translator（`@astryx.dialog.close`，`generated-english/Dialog/DialogHeader`）。
 3. `LayoutHeader` 的 `padding` / `height` / `role` / `label` 等 props 未暴露（官方 DialogHeaderProps
    未暴露这些；通过 `...rest` 的 `aria-*`/`data-*` 透传仍与原 DOM 一致）。

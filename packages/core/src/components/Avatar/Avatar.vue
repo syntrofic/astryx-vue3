@@ -50,7 +50,7 @@
  * - 根元素的语义：有可访问名 → `role="img"` + `aria-label`；否则
  *   `role="presentation"` + `aria-hidden="true"`（不播报无意义的 "Avatar"）
  * - 有名称 tooltip 时静态根元素获得 `tabindex="0"`（组内由组统一管理 tab 停靠点）
- * - 官方 `useTooltip` 在 SSR 输出 `<template>` 哨兵；Vue 版同样输出（L2 契约）
+ * - 非空提示在 SSR 时提供隐藏文本及浮层标记，只有自定义提示会追加描述 ID。
  * - 内层纯结构元素只用 `astryx-avatar__*` 内部类（被 L2 归一化忽略）
  *
  * 动态值形态（ADR-4）：官方 StyleX 把尺寸/状态位置/首字母内容编译成

@@ -61,7 +61,7 @@ export interface CheckboxListProps {
   hasDividers?: boolean;
   /** 是否整组禁用。@default false */
   isDisabled?: boolean;
-  /** 整组禁用原因（Tooltip 未移植，仅 aria 连线语义）。 */
+  /** 整组禁用原因，交由各行 CheckboxInput 提供提示和可访问描述。 */
   disabledMessage?: string;
   /** 是否整组只读。@default false */
   isReadOnly?: boolean;

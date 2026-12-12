@@ -5,7 +5,9 @@
 - 只输入值时，启用 `isValueOnlyMatchAllowed` 的操作符可以返回完整筛选项。枚举按完整匹配、前缀、词首排序。每个字段先展示三条，再通过 More 把 `openingQuery` 传给编辑器。多个操作符可共享一个异步来源，切换查询会取消旧请求。
 - 弹层与底部面板共用枚举、搜索项和相对日期的值转换。自定义编辑器可调用 `onSave`，Enter 保存时只提交一次。相对日期和日期范围沿用组件语言与时区。
 - `usePowerSearchConfig` 保留 Vue 的 `.value` 读取方式，同时直接暴露 `config` 和 `applyFilters`。新增用例见 `PowerSearch.valueOnly.test.ts`。
-- 本次样式核对覆盖 51 个键，仍有 6 个既有声明占位。下方原始报告列出嵌套编辑器及状态图标等剩余限制。
+- 底部面板触发器直接显示筛选标签，点击普通状态图标可打开面板。结果数和提示按钮保留独立操作。
+- 日期与时间成对输入时占据一整行，切换字段会重新挂载值编辑器。嵌套筛选行和主编辑器共用窄容器换行规则。
+- 单测 79 项通过。PowerSearch 的 SSR 和 Chromium 视觉对照均为 17/17，最大差异率 0.000%。样式 51/51 通过。
 
 ## 历史移植记录
 
@@ -17,35 +19,7 @@
 - Vue 实现：`packages/core/src/components/PowerSearch/`
 - 结论：**DOM ✅ / 样式 ✅ / 行为 ✅（主路径 + bottom-sheet 呈现：三张可堆叠 sheet /
 ；未接线细节见下方 GAP 清单）**
-- 覆盖：fixtures **19 条**（PowerSearch 14 + PowerSearchToken 5）；
-  variants：size sm/md/lg、label 显示/隐藏、placeholder、filters（交互 token +
-  EndLane）、read-only、disabled、resultCount（number/string）、endContent、
-  `data-testid`、token 值类型 enum/empty/string/number+units/disabled。
-- 验收证据（本机）：
-  - `node scripts/parity/parity-dom.mjs PowerSearch PowerSearchToken` →
-    `fixtures ✅ 19 / ❌ 0 · 组件 2/2 通过`（bottom-sheet 呈现接入后无回退）
-  - `node scripts/parity/parity-css.mjs PowerSearch` →
-    `keys 51 · ✅ 45 · ⚠️ 6（声明面占位）· ❌ 0 · 多余属性 0 · @layer astryx-base ✅`
-    （6 个 ⚠️ 均为 nested editor / status icon / sheet 触控热区等尚无消费者的声明面占位，
-    非本次引入；见 README §4.3）
-  - `node_modules/.bin/vitest run packages/core/src/components/PowerSearch` →
-    **70 passed**（24 主路径 + 7 呈现契约：SSR trigger / adaptive 分辨率 /
-    open-close / 草稿 Done 回放 / Escape 不提交 / handoff + 7 sheet 行为契约：
-    三 sheet 堆叠（Filters 上打开 Add filter / Escape 只关顶层）、字段分组标题、
-    content-search（bootstrap / 键入过滤 / 选择进 value 步 / Cancel 返回）/
-    1000 行浏览上限 / Clear all 二次确认 / 脏 draft 关闭二次确认
-    + 9 `components[type].Editor` 覆盖契约：替换正文与页脚 / 操作符组仍渲染 /
-    create 保存追加 / create null 放弃 / edit 进入 / edit null 删除 / edit 原位
-    更新 / onCancel 不写改动 / 无覆盖类型走内建
-    + 7 焦点恢复契约：删中间行偏后 / 删末尾行前一行 / 删唯一行回 Add filter /
-    跨过只读行 / 连续删除不重新瞄准 / Clear all 确认回 Add filter / 受控 config
-    更新移除聚焦行后焦点留 sheet 内
-    + 11 `nearestEditableIndex` / `isSupportedOperator` 纯函数单测
-    + 4 value 步 footer/结构契约：create Apply 文案 "Add filter" 且空值禁用 /
-    edit 文案 "Apply" / readOnly solo Cancel（width 100% + sole-action +
-    touch-hit-area，无 Apply）/ 整片滚动结构 + Operator 组 RadioList 化 +
-    同值类型操作符切换保留草稿值）
-
+- 0.7.23 共 22 个 SSR 夹具，包括 PowerSearch 17 个和 PowerSearchToken 5 个。触发器及嵌套编辑器的样式集中在 `PowerSearch.vue`。
 ## 已移植（主路径）
 
 | 子系统 | 官方文件 | 状态 |
@@ -64,7 +38,7 @@
 | i18n 文案 | `i18n/generated-english/PowerSearch/*`（7 份）+ `Tokenizer/Tokenizer.generated` | ✅ 共享 i18n 层（2026-11-25）：`PowerSearch.strings.ts` 的 `usePowerSearchStrings()` 按消费模块分组（`search` / `sheet` / `editor` / `valueEditor` / `format`），随 `InternationalizationProvider` 的 locale/overrides 生效；旧 `PowerSearch.i18n.ts` shim 已删除 |
 | bottom-sheet 呈现 | `PowerSearchBottomSheet.tsx`（2572 行） | ✅ trigger 字段 + **三张可堆叠的独立 BottomSheet**（Filters / Add filter / value）+ content-search + 分组字段 + 1000 行上限 + Clear all/discard 二次确认 + 草稿 Done 回放（见下节） |
 | 呈现解析 | `hooks/useAdaptivePresentation.ts` | ✅ `packages/core/src/composables/useAdaptivePresentation.ts`（+6 单测） |
-| 样式 | 全部 style key | ✅ 45 ✅ + 6 ⚠️ 占位（含 bottom-sheet 声明；无 ❌） |
+| 样式 | 全部 style key | ✅ 51/51 |
 
 ## bottom-sheet 呈现（三张可堆叠 sheet）
 
@@ -164,7 +138,7 @@
    自定义组件，交互由整个触发器承接。
 3. **禁用原因和状态**：Popover 走 Tokenizer，BottomSheet 触发器连到状态提示和禁用原因的浮层 ID。
 4. **`tokenOverflowBehavior`** 由 Popover 主字段透传给 Tokenizer。`unfocusedLayer` 展开覆盖字段的独立浮层，BottomSheet 触发器按官方布局忽略该属性。
-5. **闭合菜单引用**：combobox 的 `aria-controls` 现在使用 Tokenizer 分配的菜单 ID。原 PowerSearch 的 SSR 字面值及运行时样式记录是历史记录，本轮未重跑验收。
+5. **闭合菜单引用**使用 Tokenizer 分配的菜单 ID，SSR 对照验证 combobox 的 `aria-controls` 连线。
 6. **`data-testid` 命名**：Vue 编译器把 `data-testid` attr 解析为驼峰
    `dataTestid`；组件读取两者并落到 combobox input（官方落到 primary control
    同语义）。
@@ -203,10 +177,7 @@
    + 行为测试）。`components.Token` 覆盖此前已在 popover 与 sheet 触发器两侧
    生效（`PowerSearchTokenChip` 的 override 分支）。
    完成度估算：按官方目录 9901 行计，bottom-sheet 约占 ~26%，当前整体约 **90%**。
-2. **status icon / `statusVariant='tooltip'`**：官方 `useInputStatusIcon` 在
-   EndLane 渲染状态图标（tooltip 变体为 InfoTip button）；Vue 版只通过 `Field`
-   渲染状态消息与 input 的 `aria-invalid`/`aria-describedby`，EndLane 状态图标未渲染。
-   影响：状态消息可见、可读；缺少图标入口。
+2. **状态提示**在底部触发器和 Tokenizer 中均经 `useInputStatusIcon` 渲染。
 2.1 **软键盘（TEMP-PENDING，W10-A04）**
    `useMobileKeyboard` / `keyboardLayoutGuide`，见 `docs/parity/composables.md` §4）。
    PowerSearch 的 bottom-sheet 呈现复用 `BottomSheet`，因此 tall 面板会自动获得
@@ -227,19 +198,8 @@
 
 ---
 
-## 历史 L5 视觉回归（Wave 10 收口，2026-11-24/25）
+## 视觉回归
 
-验收：`node scripts/parity/parity-visual.mjs PowerSearch` → **fixtures ✅ 14 / ❌ 0 · 组件 1/1 通过 · 最大差异率 0.000%**
-（收口前：❌ 10，含 9 条尺寸不符，最大 1.40%）。`parity:dom PowerSearch` 14/14 ✅、
-`parity:css PowerSearch` keys 51 · ✅ 45 · ⚠️ 6 · ❌ 0（⚠️ 均为既有已解释占位项）。
+`node scripts/parity/parity-visual.mjs PowerSearch` 的 17 组首帧在 neutral/light 下均通过。内联模式由 Tokenizer 提供输入框、筛选标签和结果数的排版，底部面板触发器直接渲染标签和状态图标。
 
-| # | 现象（修复前） | 根因 | 修法 |
-| --- | --- | --- | --- |
-| 1 | `default`/`label-shown`/`size-lg`/`disabled-empty`/`result-count*`/`data-testid` 高度少 2–6px（800×32 vs 800×30 等） | 官方字段盒 = `Tokenizer` wrapper（`inputWrapperStyles.base`）+ `sizeStyles`（`min-height: --size-element-*`）；Vue 用 Field 的 `.astryx-field-input__box--size-*`（`height: max(...)`）被本地 `power-search-runtime.css` 的 `.astryx-power-search__field { height: auto }` 覆盖后，**丢失 size 的 min-height 档**（内容 20+padding 8+border 2=30） | `power-search-runtime.css` 给字段盒补 `[data-size='sm'|'md'|'lg'] { min-height: var(--size-element-*) }`（官方 sizeStyles 语义；height:auto 保持 token 行可增长） |
-| 2 | `size-sm` 同尺寸但 1.40%（placeholder 右移 5px） | 官方 `inputXStyle` **仅在有 token 时**传 `styles.inputCompact`（position:relative / padding-inline-start 5px / flex 1 1 40px）；空输入用 BaseTypeahead 自带样式。Vue runtime css 无条件下发 inputCompact | 把 inputCompact 规则收敛到 `.astryx-power-search__field--with-tokens input`，并补齐官方 `:placeholder-shown` / `:placeholder-shown:focus` 变体（min-width/flex/margin-inline） |
-| 3 | `result-count*` 同尺寸但 1.15–1.89%（输入框 782px vs 723.7px，结果数 lane 位置/宽度/transform 不同） | 官方内联呈现的 end lane 是 Tokenizer 的 `styles.endSection`：**绝对定位**（`inset-inline-end: spacing-2` + 按 size 的 `top: size/2-1px` + `translateY(-50%)`），不占 flex 行宽；Vue 运行时样式曾把它当静态 flex 项并加 `padding-inline-end`（那是 PowerSearch bottom-sheet 触发器的 `endSection`，属于另一套布局） | `power-search-runtime.css` 把 `.astryx-power-search__end-lane` 改为绝对定位 + 按 `[data-size]` 的 top/transform，去掉 padding；输入框恢复整行宽度、lane 与官方同位 |
-
-三者都属「共享盒类 / 组件基样式与组件覆盖的层叠方向」问题（`docs/02-porting-conventions.md` §15），
-组件 DOM（L2）与声明面（L3）未变。
-
-NestedEditor 本轮按要求暂缓自动验收。
+`PowerSearch.valueOnly.test.ts` 覆盖了嵌套编辑器各列与字段切换。打开菜单后的交互由挂载测试检查。

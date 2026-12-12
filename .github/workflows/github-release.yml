@@ -176,9 +176,35 @@ jobs:
           path: test-results/
           retention-days: 7
 
+  compare:
+    needs: [build, react]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm setup:reference
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-dist
+          path: dist/github
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-react
+          path: dist/github
+      - run: node scripts/release/compare-renderers.mjs
+
   publish:
     if: github.ref_type == 'tag'
-    needs: [build, checks, browser, react]
+    needs: [build, checks, browser, react, compare]
     permissions:
       contents: write
     runs-on: ubuntu-latest

@@ -14,7 +14,7 @@
 - Vue 实现：`packages/core/src/components/Chat/`（18 个 SFC：14 个公开组件 +
   ChatComposerTokenElement + 内部 ChatPastedTextToken / ChatToolCallRow + 家族占位 Chat.vue）
 - 结论：DOM ✅（L2：136/136 fixtures 通过，15/16 组件；`Chat` 家族占位 n/a）/
-  样式 ✅（L3：199 个 style key → 185 ✅ + 3 个 ADR-4 已批准 ⚠️ + 11 个 n/a 登记，
+  样式 ✅（L3：199 个 style key → 187 ✅ + 7 个 ⚠️ + 5 个 n/a 登记，
   0 ❌、0 多余属性）/ 行为 ⚠️（触发菜单 UI 与键盘 ride 等见下方 GAP 清单；
   软件键盘 lift 与长粘贴 tap-stop 已落地）
 - 覆盖：fixtures 共 15 组（Chat 家族占位 2 条；其余每组件 4–19 条），覆盖 3 个 sender、
@@ -47,10 +47,10 @@ ChatComposer ChatComposerDrawer ChatComposerInput ChatToolCalls ChatComposerToke
 
 ## L3（parity:css）结果与已知限制
 
-**结果：199 个 style key · 185 ✅ · 3 ⚠️（ADR-4 已批准动态值）· 11 个 n/a 登记
+**结果：199 个 style key · 187 ✅ · 7 ⚠️ · 5 个 n/a 登记
 （ChatToolCalls pile 等视觉声明面保留）· 0 ❌ · 多余属性 0 ·
 `@layer astryx-base` ✅。**
-3 个 ⚠️ 均为「官方动态值 → `var(--astryx-*)`」的已批准模式：
+其中 4 个提示来自边框令牌回退、听写条、滚动按钮与工具调用箭头的过渡时长。3 个为 ADR-4 动态值，涉及
 `ChatLayout.messageAreaEndRoom`、`ChatLayout.dockLift`、`ChatMessageBubble.sizing`。
 其它结论：
 
@@ -64,7 +64,8 @@ ChatComposer ChatComposerDrawer ChatComposerInput ChatToolCalls ChatComposerToke
   - `ChatMessageMetadata` 的 keyframes `animation-name`（抽取器丢弃 keyframes 标识符）
 - 官方 `ChatComposer.styles.textarea` 是**未被应用的死样式**（默认输入是
   ChatComposerInput）；Vue 同样保留声明面（内部类，不输出到 DOM）。
-- 官方 `useTriggerMenu` 的 8 个 style key 由实际菜单渲染消费。
+- 0.7.23 的 ChatToolCalls 只声明 `listIndented`、`pileCard`、`pileCard1` 和 `pileCard2`，没有将这些键用于渲染。它们和 textarea 保留 n/a。
+- `useTriggerMenu` 的样式由实际菜单渲染消费。`ChatComposerInput.test.ts` 在插入点触发异步搜索，检查加载、分组、选项及空态。
 - `ChatMessage.avatarOffset` 的 `:has([data-chat-name])` 规则逐字符保留；
   `ChatComponentBubble` 的 `display: none`（`:empty`）分支同样保留声明。
 

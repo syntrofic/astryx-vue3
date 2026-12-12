@@ -1,5 +1,13 @@
 # BottomSheet 一致性报告
 
+## Astryx 0.7.23 减少动态效果复核
+
+- 系统或主题开启减少动态效果时，粗指针关闭或触摸滑动关闭会原地淡出 200ms。拖动关闭保留手指释放处的位置，结束时清除位移。
+- 退出等待 opacity，入场等待 transform。普通触摸滑动只有在支持 Web Animations 时才播放弹簧退场。
+- 新增 4 组挂载测试，覆盖系统、主题、粗指针和细指针设备上的触摸。SSR 对照 BottomSheet 12/12、BottomSheetSwitcher 3/3 通过。44 个样式键中 43 项一致，仅剩 keyboardInset 动态值提示。
+
+## 历史移植记录
+
 - 官方来源：`@astryxdesign/core@0.7.17` `src/BottomSheet/`：`BottomSheet.tsx`（1384 行）+
   `BottomSheetPanel.tsx`（1375）+ `bottomSheetStack.ts`（2017）+ `useSheetGestures.ts`（2086）+
   `snapOffsets.ts`（245）+ `BottomSheetEdgeTint.tsx` + `BottomSheet.doc.mjs`

@@ -217,7 +217,7 @@ const sortPlugin = useTableSortable(sortConfig);
 | --- | --- | --- | --- |
 | 1 | 行/列窗口化 | ✅ 已实现（窗口/spacer/ARIA/滚动同步/锚定/焦点保留）；已接行号列 canvas 测量；诊断细节及行聚焦键盘导航待补 | 大表只挂载窗口行，行号按最后一行所需宽度扩展 |
 | 2 | 滚动区域测量 | ✅ 共享 `useScrollableArea`（全量测量/滚动几何/订阅/所有者注册）；含固定列阴影和触摸设备滚动边缘遮罩 | |
-| 3 | 插件样式声明面 | `Table.vue` 内 `__vendor-*` 声明级 vendor（516 条） | parity:css 通过；未渲染插件的规则不匹配 DOM |
+| 3 | 插件样式 | `Table.vue` 和 `table-plugin-controls.css` | 控件和固定列规则直接作用于实际元素，动态值见一致性报告 |
 | 4 | selection 行底色/逐行订阅 | 声明式 `aria-selected` + `data-selected` + 内联底色 | 无 `useSyncExternalStore` 细粒度重渲染 |
 | 5 | sort 图标/键盘细节 | Button + Icon 最小实现 | 主题 `table-sort-indicator` 图标槽未接线 |
 | 6 | pagination 控件 | 最小（上/下页 + 页信息） | 官方 `../Pagination` 组件未复用 |
@@ -248,4 +248,4 @@ node scripts/audit-contract.mjs
   列窗口/spacer/aria-colindex、横向滚动同步、sticky 固定列、min-width / renderCell fallback、
   行列组合 colspan）。
 - parity-dom：**98/98 fixtures** 一致（Table 全家桶 75 + ScrollableArea 23）。
-- parity-css：Table 131 style keys · ✅ 44 · ⚠️ 87（含 84 条未渲染插件的声明面占位）· 0 ❌。
+- `parity:css` 核对了 Table 的 133 个样式键，127 个匹配，6 个动态值见一致性报告，无缺失、多余属性或声明占位。

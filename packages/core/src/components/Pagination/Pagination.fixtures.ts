@@ -4,9 +4,8 @@
 /**
  * @file Pagination.fixtures.ts
  * @position `parity-dom Pagination` 的输入。
- * 「enabled 的上一页/下一页」在官方会附带 tooltip 并在 DOM 里渲染 `<template>`
- * 标记（Tooltip 未移植）→ 相关 fixtures 统一用 `isDisabled`（官方此时不传
- * tooltip，DOM 可精确比较）；启用态交互由单测覆盖。
+ * 这些 SSR 用例以禁用态为主。可执行的翻页按钮通过 Button 显示同名提示，
+ * 首帧保留浮层标记，启用态交互由单测覆盖。
  */
 export const fixtures = [
   {name: 'pages-disabled', props: {page: 3, totalPages: 10, isDisabled: true}},

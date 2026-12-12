@@ -3,14 +3,14 @@
 - 官方来源：`packages/core/src/Switch/Switch.tsx`（1194 行）+ `useSwitchTouch.ts`（41KB）+
   `switchTouch.ts` + `switchFill.ts` + `switch.markers.stylex.ts` + `index.ts` + `Switch.doc.mjs`
 - Vue 实现：`packages/core/src/components/Switch/`（`Switch.vue`）
-- 结论：**DOM ✅（18/18）/ 样式 ✅（0 ❌，2 处工具级 ⚠️ + 1 处占位）/ 行为 ✅**（`useSwitchTouch` 触摸/拖拽内核已移植；动画主线程等已登记偏差见下）
+- 结论：**DOM ✅（18/18）/ 样式 ✅（0 ❌，1 ⚠️ 为 `width` 动态值）/ 行为 ✅**（`useSwitchTouch` 触摸/拖拽内核已移植；动画主线程等已登记偏差见下）
 - 覆盖：fixtures 18 条；on/off、size（md/sm）、isDisabled（on/off）、labelPosition=start、
   labelSpacing=spread、description、isLabelHidden、isOptional、isRequired、width（number/string）、
   htmlName（含 disabled）、status error、loading
 - 验收命令与结果（2026-11-24，W8 触摸内核补齐后）：
   - `node_modules/.bin/vitest run packages/core/src/components/Switch` → **29 passed**（`Switch.test.ts` 16 + `Switch.touch.test.ts` 13）
   - `node scripts/parity/parity-dom.mjs Switch` → **fixtures 18/18 ✅**
-  - `node scripts/parity/parity-css.mjs Switch` → **keys 31 · ✅ 29 · ⚠️ 2 · ❌ 0 · 多余属性 0**
+  - `node scripts/parity/parity-css.mjs Switch` → **keys 31 · ✅ 30 · ⚠️ 1 · ❌ 0 · 多余属性 0**
 
 ## role="switch" / aria-checked 对照结论（重点）
 
@@ -84,7 +84,7 @@
 
 | 项 | 类型 | 原因 / 影响 |
 | --- | --- | --- |
-| `content: ''`（track / thumb 的伪元素） | 工具级 ⚠️ ×2 | parity-css 引号归一化差异，语义相同（空 `content`）。 |
+| 开关样式 | 0.7.23 | 说明样式应用于 FieldLabel 的描述节点。拇指的位移过渡遵循系统和主题的减少动态效果设置。 |
 | `width` dynamic | 工具级 ⚠️（ADR-4 已批准模式） | 官方动态值 `width` 无法在源码层解析；用 `var(--astryx-switch-field-width, auto)` 镜像。 |
 | 触摸手势的**动画内核** | 已登记偏差 | **W10-A06 起改用共享 `packages/core/src/motion/animator.ts`**（目录私有 `motionEngine.ts` 已删除）：spring 解析走 `switchControl`/`springs` 的 motion role；官方把曲线采样成 WAAPI 关键帧在合成器播放，Vue 版为 rAF + 内联 `translate`/`scale`/`opacity` —— 轨迹/落点/时序一致，但走主线程。 |
 | 伪元素层（轨道 `::after` 淡化、拇指 `::after` 抬升阴影） | 已登记偏差 | 官方对伪元素播 WAAPI 动画；Vue 版把不透明度写成宿主 CSS 变量（`--astryx-switch-fade-opacity` / `--astryx-switch-shadow-opacity`），首次挂载时注入两条无层回退规则消费；SFC `<style>` 未改动（parity:css 无新增 ⚠️）。 |

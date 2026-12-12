@@ -1,10 +1,6 @@
 # PowerSearch（Vue 3 移植）
 
-> 官方来源：`@astryxdesign/core@0.7.17` →
-> `.reference/node_modules/@astryxdesign/core/src/PowerSearch/`
-> （`PowerSearch.tsx` 1749 行、`PowerSearchBottomSheet.tsx` 2572 行、
-> `PowerSearchEditPopover.tsx` 1030 行、`PowerSearchValueEditor.tsx` 1200 行、
-> `usePowerSearchConfig.ts` 636 行、`usePowerSearchSource.ts` 300 行 … 目录合计 9901 行）。
+> 复核基准为 `@astryxdesign/core@0.7.23` 的 `src/PowerSearch/`。
 > 一致性报告：`docs/parity/PowerSearch.md`。
 
 ## 文件
@@ -26,8 +22,8 @@
 | `powerSearchConfig.ts` | 官方 `usePowerSearchConfig` / `createPowerSearchConfig` |
 | `powerSearchSheetUtils.ts` | 官方 sheet 纯查询辅助（`fieldMatchesQuery` / `createSheetSuggestionSource`） |
 | `format.ts` | 官方 `formatFilterValue` / `formatTokenValue` / `powerSearchDateZone`；文案经 `PowerSearchFormatStrings`、locale 由调用方传入（纯函数，不读 Provider） |
-| `power-search-runtime.css` | 运行时适配样式（官方属 Tokenizer/Field 的声明，见下；由 `PowerSearch.vue` 的 `<style>` `@import`） |
-| `PowerSearch.fixtures.ts` 等 | parity:dom 输入（14 + 5 条） |
+| `PowerSearchNestedEditor.ts` | 复用 TreeList 渲染嵌套筛选器，布局规则与触发器样式集中在 `PowerSearch.vue` |
+| `PowerSearch.fixtures.ts` 等 | parity:dom 输入（17 + 5 条） |
 
 ## API 映射（ADR-5）
 
@@ -127,23 +123,20 @@ function handleChange(next: readonly PowerSearchFilter[]) {
 - **编辑器值类型**：`string`（文本 / 有 `searchSource` 时 Typeahead）、
   `integer` / `float`（NumberInput，min/max/units）、`time`（TimeInput）、
   `enum`（Selector）、`enum_list`（MultiSelector）、`date_relative`（Selector）、
-  `date_absolute` / `date_range`（ISO 文本最小等价）、`custom`（覆盖组件）。
+  `date_absolute`（DateInput，含时刻时配合 TimeInput 独占一行）、`date_range`（DateRangeInput 或 Calendar）、`custom`（覆盖组件）。
 
 ## 状态
 
-- 结构 / 样式 / 行为主路径：✅（`parity:dom` 19 fixtures 全过；`parity:css` 51 keys、
-  ✅45 + ⚠️6 声明面占位、无 ❌；`vitest` 39 cases 全过）
+- SSR 对照通过 22 个夹具，样式对照通过 51 个键，单测 79 项通过。PowerSearch 组件的 17 组 Chromium 首帧对照最大差异率为 0.000%。
 - i18n：✅ 已接共享 i18n 层（`components/PowerSearch/PowerSearch.strings.ts`）——旧
   `PowerSearch.i18n.ts` 英文 shim 已删除；官方 `generated-english/PowerSearch/*` 7 份 +
   `Tokenizer/Tokenizer.generated` 共 8 份 catalog 在此注册，`usePowerSearchStrings()` 随
   `InternationalizationProvider` 的 locale/overrides 生效、无 Provider 时回退 shipped 英文；
   纯函数 `format.ts` 接收 `PowerSearchFormatStrings` + locale，`resolveOperatorLabel` 接收
   `TranslatorFn`（自定义 operator 的任意 key 由官方同款整份英文回退兜底）。
-  剩余：日历 provider（组件仍固定 gregory）
 - bottom-sheet 呈现：✅ 三张可堆叠的独立 BottomSheet（Filters / Add filter / value，
   无 Back）+ content-search + 字段分组 + 1000 行浏览上限 + Clear all/discard 二次
-  确认 + 结果数播报 + 草稿 Done 回放 + 呈现切换 handoff。剩余缺口：nearest-editable-row
-  焦点恢复、`components.*` 覆盖组件、模态内播报路由。
+  确认 + 结果数播报 + 草稿 Done 回放 + 呈现切换 handoff。删除条目时焦点恢复到最近的可编辑行。支持按值类型自定义编辑器和筛选标签。
   NestedEditor 复用 TreeList，在弹层与 sheet 中编辑任意深度的子过滤器。
   逐条登记在 `docs/parity/PowerSearch.md`。
 - 未覆盖：status icon、disabledMessage tooltip、`tokenOverflowBehavior='unfocusedLayer'`、

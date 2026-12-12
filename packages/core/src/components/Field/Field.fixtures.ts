@@ -140,9 +140,7 @@ export const fixtures: readonly FieldFixture[] = [
     slots: {default: {tag: 'input', attrs: {id: 'search', type: 'search'}}},
   },
   {
-    // labelTooltip：官方 FieldLabel 渲染 InfoTip（Tooltip/Layer）；关闭态层只输出
-    // 惰性 `<template>` + 悬空 `aria-describedby`。`normalize.mjs` 现按出现顺序
-    // 归一化悬空引用后两侧可比（React `_R_*` ≡ Vue `v-*`）。
+    // labelTooltip 通过 FieldLabel 的 InfoTip 在首帧引用隐藏描述。
     name: 'label-tooltip',
     props: {label: 'Email', inputID: 'email', labelTooltip: 'We never share your email'},
     slots: {default: {tag: 'input', attrs: {id: 'email', type: 'text'}}},

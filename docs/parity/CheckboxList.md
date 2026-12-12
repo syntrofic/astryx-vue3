@@ -43,7 +43,7 @@
 - `isRequired`：`RequiredGroup` 把原生 `required` 落在「无勾选时首个可用 checkbox」上，
   有勾选时全部撤下（浏览器据此阻止提交并聚焦该框）。Vue 版用响应式注册表实现；
   官方用 DOM 注册 + MutationObserver 处理顺序变化，Vue 版在注册/状态变化时重算。
-- 禁用原因 Tooltip 未实现（只保留 `aria-describedby` 连线占位）。
+- 整组禁用原因传给行内 `CheckboxInput`。0.7.23 从首帧起通过 `aria-describedby` 关联隐藏文本，首次显示后转由浮层内容提供同一描述。
 
 ## 已登记偏差
 

@@ -17,7 +17,7 @@
  * @position 核心实现；被业务与其它组件消费
  *
  * `tooltip` prop 复用已移植的 Tooltip 组件（元素 children 路径）：
- * 官方 SSR 的 display:contents 锚点 div + 空 `<template>` 占位由 Tooltip 产出，
+ * Tooltip 在 SSR 时输出 display:contents 锚点、隐藏的提示描述及浮层标记。
  * 浮层的 hover/focus 延迟与 role="tooltip" 语义一并生效。
  */
 

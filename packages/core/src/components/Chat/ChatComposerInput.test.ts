@@ -9,7 +9,7 @@ import {describe, expect, it, vi} from 'vitest';
 import {nextTick} from 'vue';
 import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
-import {mount} from '@vue/test-utils';
+import {flushPromises, mount} from '@vue/test-utils';
 import ChatComposerInput from './ChatComposerInput.vue';
 
 function stripComments(html: string): string {
@@ -75,6 +75,44 @@ describe('ChatComposerInput — SSR', () => {
 });
 
 describe('ChatComposerInput — 行为', () => {
+  it('shows the trigger menu at the caret through loading, grouped results and an empty query result', async () => {
+    const items = [{id: 'a', label: 'Ada', auxiliaryData: {group: 'People'}}];
+    let finish!: (value: typeof items) => void;
+    const wrapper = mount(ChatComposerInput, {
+      attachTo: document.body,
+      props: {debounceMs: 0, triggers: [{
+        character: '@', loadingText: 'Loading', emptySearchText: 'None',
+        searchSource: {
+          bootstrap: () => [],
+          search: query => query === '' ? Promise.resolve([]) : new Promise<typeof items>(resolve => { finish = resolve; }),
+        },
+        onSelect: item => item.label,
+      }]},
+    });
+    try {
+      const editable = wrapper.get('[role="combobox"]');
+      const search = async (text: string) => {
+        editable.element.textContent = text;
+        document.getSelection()!.collapse(editable.element.firstChild!, text.length);
+        await editable.trigger('input');
+        await flushPromises();
+      };
+      await search('@A');
+      expect(document.querySelector('.astryx-chat-composer-input__menu-loading')?.textContent).toBe('Loading');
+      finish(items);
+      await flushPromises();
+      const list = document.querySelector('.astryx-chat-composer-input__menu-surface .astryx-chat-composer-input__menu-dropdown');
+      expect(list?.querySelector('.astryx-chat-composer-input__menu-group-heading')?.textContent).toBe('People');
+      expect(list?.querySelector('.astryx-chat-composer-input__menu-item')?.textContent).toBe('Ada');
+      await search('@Z');
+      finish([]);
+      await flushPromises();
+      expect(document.querySelector('.astryx-chat-composer-input__menu-empty')?.textContent).toBe('None');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('输入 emit update:value / change', async () => {
     const onChange = vi.fn();
     const wrapper = mount(ChatComposerInput, {props: {onChange}});

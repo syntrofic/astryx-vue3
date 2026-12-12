@@ -25,8 +25,7 @@
   `.astryx-pagination__rtl-mirror:is([dir='rtl'] *) { transform: scaleX(-1) }`
   （此前该类没有任何 CSS 规则，RTL 下 chevron 不镜像）。
 - 审计：`i18n/rtlWiring.test.ts` 守护「官方每个 mirror call site 都有等价实现」。
-- 已知非 RTL 差异：官方在可聚焦控件后渲染 `<template>` tooltip 哨兵，本仓库 Tooltip 未接入该
-  变体（见上「已登记偏差」）；与方向无关。
+- 0.7.23 中，可执行的翻页按钮通过 `PaginationButton` 复用 Button 的同名提示。SSR 保留 `<template>` 标记，不因同名提示追加描述。禁用或已到达边界的方向按钮不提供该提示。
 ---
 
 ## L5 视觉回归（Wave 10，2026-11-24）

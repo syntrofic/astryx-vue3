@@ -1,5 +1,7 @@
 # Popover 一致性报告
 
+0.7.23 复核中，等待锚点的定位层会在锚点缺失时切换到隐藏样式。挂载测试验证移除锚点和恢复锚点两个方向。样式对照 12 键有 9 项一致，3 项提示，无占位。
+
 - 官方来源：`src/Popover/Popover.tsx`（1163 行）+ `usePopover.tsx`（918 行，核心子集）
 - Vue 实现：`packages/core/src/components/Popover/`
 - 最新源码已接常驻锚定表面、BottomSheet、触摸入退场及公开 usePopover。下方 DOM 和 CSS 数字为历史验收。

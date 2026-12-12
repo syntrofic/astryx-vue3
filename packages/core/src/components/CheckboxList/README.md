@@ -73,7 +73,7 @@
 | `List`（列表容器） | ✅ 等价实现（List 已移植；代码复用归 G15） | 官方用 `List` 组织行（`ul.astryx-list` + 密度/分隔线/edge）；`List` 子系统**已移植**（`components/List`），本组件仍内联官方等价标记，切换后容器视觉由 List 提供 |
 | `interactiveEl` 用「活元素句柄」（Proxy） | Vue API 映射 | 官方 `interactiveRef` 是 RefObject，Vue Item 接受元素；句柄保证首渲染即委托模式（SSR 与官方一致），禁用时吞掉合成点击（待 Item 补 `disabled` 守卫） |
 | `RequiredGroup` 的 DOM 移动触发 | 语义等价 | 官方 MutationObserver；Vue 版响应式注册表在组件更新时重算 |
-| 禁用原因 Tooltip | ✅ 已接线（2026-11-25，经 CheckboxInput） | 行内 CheckboxInput 提供 Tooltip 表面与 describedby |
+| 禁用原因 Tooltip | 0.7.23 复用 CheckboxInput | 行内复选框始终引用禁用说明。首次显示前由隐藏文本提供描述，显示后由浮层内容接替。 |
 | collection 模式行无 parity fixtures | 工具限制 | harness slot schema 只能渲染元素，不能渲染组件；由挂载测试覆盖 |
 
 ## 示例

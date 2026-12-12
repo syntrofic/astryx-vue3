@@ -732,7 +732,7 @@ const resultCountText = computed<string | null>(() => {
   return count;
 });
 
-const startIconNode = computed(() => renderIconSlot(props.startIcon, {size: 'sm', color: 'secondary'}));
+const startIconNode = computed(() => renderIconSlot(props.startIcon));
 const hasStaticEndLane = computed(
   () => props.endContent != null || resultCountText.value != null || sheetStatusIcon.value != null,
 );
