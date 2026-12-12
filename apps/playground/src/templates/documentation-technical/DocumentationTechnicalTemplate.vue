@@ -15,22 +15,22 @@ import DocumentationArticle from '../shared/DocumentationArticle.vue';
 
 const outline = [
   {id: 'prerequisites', label: 'Prerequisites', level: 2},
-  {id: 'install-package', label: 'Install the package', level: 2},
+  {id: 'install-package', label: 'Use the GitHub release', level: 2},
   {id: 'configure-theming', label: 'Configure theming', level: 2},
   {id: 'next-steps', label: 'Next steps', level: 2},
 ];
-const prompt = 'Help me set up Syntrofic in my Vue workspace. Add the Core and Neutral theme workspace packages, import reset.css and styles.css at the app entry point, and wrap my app in Theme. Then migrate one component to Syntrofic.';
+const prompt = 'Help me set up Syntrofic in my Vue workspace. Use the Core and Neutral theme modules in the GitHub release, import reset.css and styles.css at the app entry point, and wrap my app in Theme. Then migrate one component to Syntrofic.';
 const copyPrompt = prompt + ' After setup, suggest relevant next steps based on my project.';
-const prerequisites = ['Node.js 22 or later', 'Vue 3.5 or later', 'pnpm 11'];
+const prerequisites = ['Node.js 22 or later', 'Vue 3.5 or later'];
 const steps = [
   {
-    title: 'Step 1: Install the core package',
+    title: 'Step 1: Link the extracted release',
     language: 'bash',
-    code: 'pnpm add @syntrofic/core@workspace:* @syntrofic/theme-neutral@workspace:*',
+    code: 'node vendor/astryx-vue3/link.mjs',
   },
   {
     title: 'Step 2: Import the precompiled styles',
-    description: 'Build Core and import its reset and component stylesheets once at your app entry point.',
+    description: 'Import its reset and component stylesheets once at your app entry point.',
     language: 'ts',
     code: "import '@syntrofic/core/reset.css';\nimport '@syntrofic/core/styles.css';",
   },
@@ -110,8 +110,8 @@ const optionsButton = {
     </VStack>
     <Divider />
     <VStack :gap="4">
-      <Heading id="install-package" :level="2">Install the package</Heading>
-      <Text type="body">Every project starts with installing the core package. This gives you access to all components, tokens, and utilities.</Text>
+      <Heading id="install-package" :level="2">Use the GitHub release</Heading>
+      <Text type="body">Download the archive from GitHub Releases and extract it into vendor/ in your Vue project.</Text>
       <VStack v-for="step in steps" :key="step.title" :gap="2">
         <Text type="body" weight="bold">{{ step.title }}</Text>
         <Text v-if="step.description" type="body" color="secondary">{{ step.description }}</Text>

@@ -2,7 +2,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Adapted from Astryx Core v0.7.23 (MIT).
 import {computed, defineComponent, useAttrs, useTemplateRef, watch, type StyleValue} from 'vue';
-import {Avatar, type AvatarSize} from '../Avatar';
+import {Avatar} from '../Avatar';
 import {AvatarGroup, AvatarGroupOverflow} from '../AvatarGroup';
 import {Icon} from '../Icon';
 import {StatusDot} from '../StatusDot';
@@ -28,7 +28,7 @@ const el = useTemplateRef<HTMLButtonElement>('el');
 defineExpose({el, focus: () => el.value?.focus()});
 
 const size = computed(() => props.size === 'md' || props.size === 'lg' ? props.size : 'sm');
-const faceSize = {sm: 20 as const, md: 24 as const, lg: 28 as AvatarSize};
+const faceSize = {sm: 20, md: 24, lg: 28} as const;
 const validThreadCount = computed(() => Number.isInteger(props.threadCount) && props.threadCount >= 1);
 const validUnreadCount = computed(() => Number.isInteger(props.unreadCount) && props.unreadCount >= 0);
 const total = computed(() => validThreadCount.value ? props.threadCount : 1);
@@ -100,6 +100,7 @@ function buttonAttrs() {
   const {class: callerClass, style, ...rest} = attrs;
   return {
     ...withholdCallerHandlers(rest, !!props.isDisabled),
+    ...(props.isSelected === undefined ? {} : {'aria-pressed': props.isSelected}),
     ...press,
     ...themed.value,
     class: [themed.value.class, focus.class, callerClass, props.className],
@@ -111,12 +112,12 @@ function buttonAttrs() {
 <template>
   <template v-if="shown">
     <button ref="el" v-bind="buttonAttrs()"
-      type="button" :aria-label="label" :aria-pressed="isSelected ?? attrs['aria-pressed'] as boolean | undefined"
+      type="button" :aria-label="label"
       :aria-disabled="isDisabled || undefined" @click="click" @keydown="keydown">
       <span class="astryx-comment-pin__avatar-rail" aria-hidden="true">
         <AvatarGroup v-if="grouped" :size="faceSize[size]">
           <Avatar v-for="participant in faces.visible" :key="participant.id" :name="participant.name" :src="participant.src ?? participant.avatarSrc" :tooltip="false" />
-          <AvatarGroupOverflow v-if="faces.overflowCount > 0" :count="faces.overflowCount" :xstyle="{paddingInline: 0}">
+          <AvatarGroupOverflow v-if="faces.overflowCount > 0" :count="faces.overflowCount" class="astryx-comment-pin__overflow">
             <Icon icon="moreHorizontal" :size="size === 'lg' ? 'sm' : 'xsm'" />
           </AvatarGroupOverflow>
         </AvatarGroup>

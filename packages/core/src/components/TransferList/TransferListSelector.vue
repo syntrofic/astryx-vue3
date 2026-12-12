@@ -6,9 +6,10 @@ import {ComplexSelector} from '../ComplexSelector';
 import {HStack} from '../HStack';
 import {LAYER_VIEWPORT_INSET} from '../Layer';
 import {useTranslator} from '../../i18n/useTranslator';
-import {computed, shallowRef, toRaw, watch, type VNodeChild} from 'vue';
+import {computed, provide, shallowRef, toRaw, watch, type VNodeChild} from 'vue';
 import {adaptReorderable, reorderableOptions} from '../../internal/reorder';
 import TransferList from './TransferList.vue';
+import {transferListBusy} from './transferListBusy';
 import type {TransferListOption, TransferListSelectorProps} from './TransferList.types';
 
 // Vue camelizes the declared data-testid prop.
@@ -41,10 +42,11 @@ watch([() => [...props.value], () => props.commitBehavior], ([next, behavior]) =
 const staged = computed(() => props.commitBehavior === 'staged');
 const resolvedWidth = computed(() => typeof props.width === 'number' ? props.width + 'px' : props.width ?? 'min(41rem, calc(100vw - 32px))');
 const contentStyle = computed(() => ({
-  width: resolvedWidth.value, maxWidth: resolvedWidth.value, maxInlineSize: LAYER_VIEWPORT_INSET.maxInlineSize, maxBlockSize: LAYER_VIEWPORT_INSET.maxBlockSize,
-  padding: 0, overflow: 'hidden' as const, borderRadius: 'inherit',
+  '--astryx-transfer-list-width': resolvedWidth.value,
+  maxInlineSize: LAYER_VIEWPORT_INSET.maxInlineSize, maxBlockSize: LAYER_VIEWPORT_INSET.maxBlockSize,
 }));
 const busy = shallowRef(false);
+provide(transferListBusy, computed(() => !!props.isLoading || busy.value));
 const reorderable = computed(() => {
   if (!props.reorderable) return undefined;
   const original = toRaw(props.reorderable);
@@ -52,7 +54,7 @@ const reorderable = computed(() => {
   return adaptReorderable(original, {
     isReorderable: owner.isReorderable,
     onReorder(move) {
-      if (busy.value || props.isDisabled) return;
+      if (busy.value || props.isLoading || props.isDisabled) return;
       if (!staged.value) {
         owner.onReorder(move);
         return;
@@ -106,8 +108,8 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
     :trigger-label="triggerLabel ?? t('@astryx.transferListSelector.triggerLabel', {count: value.length})"
     :change-action="changeAction ? act : undefined" @change="change" @open-change="setOpen">
     <template #default="{value: appliedValue, onChange, close, state}">
-      <div class="transfer-selector" :aria-busy="state.isBusy || undefined">
-        <fieldset class="transfer-selector__fieldset" :data-busy="state.isBusy" :aria-disabled="isDisabled || undefined">
+      <div class="astryx-transfer-list-selector__surface" :aria-busy="state.isBusy || undefined">
+        <fieldset class="astryx-transfer-list-selector__fieldset" :aria-disabled="isDisabled || undefined">
           <!-- @vue-generic {T} -->
           <TransferList :label="label" is-label-hidden :options="options" :value="staged ? draft : appliedValue" :is-disabled="isDisabled"
             :selected-label="selectedLabel" :available-label="availableLabel" :has-search="hasSearch" :search-label="searchLabel"
@@ -117,7 +119,7 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
             <template v-if="$slots.option" #option="slotProps"><slot name="option" v-bind="slotProps" /></template>
           </TransferList>
         </fieldset>
-        <HStack v-if="staged" :gap="2" h-align="end" :padding="3" class="transfer-selector__footer">
+        <HStack v-if="staged" :gap="2" h-align="end" :padding="3" class="astryx-transfer-list-selector__footer">
           <Button :label="cancelLabel ?? t('@astryx.transferListSelector.cancel')" variant="ghost" size="sm" :onClick="() => cancel(close)" />
           <Button :label="applyLabel ?? t('@astryx.transferListSelector.apply')" variant="primary" size="sm"
             :is-disabled="isDisabled || state.isBusy" :is-loading="state.isBusy" :onClick="() => apply(onChange, close, state.isBusy)" />
@@ -127,10 +129,19 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
   </ComplexSelector>
 </template>
 
-<style scoped>
-.transfer-selector { display: flex; flex-direction: column; min-width: 0; min-height: 0; max-height: inherit; }
-.transfer-selector__fieldset { flex: 1 1 auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; }
-.transfer-selector__fieldset[data-busy="true"] { cursor: progress; }
-.transfer-selector__fieldset[data-busy="true"] :is(:disabled, [aria-disabled="true"]) { cursor: default; }
-.transfer-selector__footer { flex-shrink: 0; border-block-start: var(--border-width) solid var(--color-border); background: var(--color-background-surface); }
+<style>
+@layer astryx-base {
+.astryx-complex-selector__content:has(> .astryx-transfer-list-selector__surface) {
+  width: var(--astryx-transfer-list-width);
+  max-width: var(--astryx-transfer-list-width);
+  padding: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.astryx-transfer-list-selector__surface { display: flex; flex-direction: column; min-width: 0; min-height: 0; max-height: inherit; }
+.astryx-transfer-list-selector__fieldset { flex-grow: 1; flex-shrink: 1; flex-basis: auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border-width: 0; border-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.astryx-transfer-list-selector__surface[aria-busy="true"] .astryx-transfer-list-selector__fieldset { cursor: progress; }
+.astryx-transfer-list-selector__surface[aria-busy="true"] .astryx-transfer-list-selector__fieldset :is(:disabled, [aria-disabled="true"]) { cursor: default; }
+.astryx-transfer-list-selector__footer { flex-shrink: 0; border-block-start-width: var(--border-width); border-block-start-style: solid; border-block-start-color: var(--color-border); background-color: var(--color-background-surface); }
+}
 </style>

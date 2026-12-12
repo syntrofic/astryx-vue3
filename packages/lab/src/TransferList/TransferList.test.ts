@@ -61,7 +61,7 @@ function button(named: string): HTMLButtonElement {
 }
 
 function panel(side: 'selected' | 'available'): HTMLElement {
-  const found = document.querySelector<HTMLElement>(`[data-transfer-list-panel-body="${side}"]`);
+  const found = document.querySelector<HTMLElement>(`.astryx-transfer-list-panel[data-side="${side}"] > .astryx-transfer-list__panel-body`);
   if (!found) throw new Error(`panel not found: ${side}`);
   return found;
 }

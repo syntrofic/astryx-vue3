@@ -1,85 +1,12 @@
-# 一致性校验（Verification）
+# 一致性校验
 
-最新验收结果和固定版审计的复跑方法见[状态交接](12-status-handover.md#接手入口)。
+当前兼容范围见[本轮复核](17-compatibility.md)。旧验收记录保留各自的基准版本。
 
-## AI 接入校验
+## GitHub 发布与 CLI 校验
 
-在仓库根目录运行 `pnpm test:cli`。测试覆盖重复初始化、保留已有规则、切换 Skill、检测和刷新过期指导，以及已安装包版本不匹配时的提示。
+按 [GitHub Releases 分发与接入](15-github-release.md) 构建并验证独立归档。在没有任何已安装的 `@syntrofic/*` 的项目中验证直接导入、链接和 CLI。运行 `pnpm test:cli` 复核初始化、升级、离线源码复制和版本提示。
 
-按 [CLI 安装指南](../packages/cli/README.md) 重新打包，并在独立的 Vue 3 项目里安装 Core 和 CLI 的同版本 tarball。运行 `syntrofic init`、`syntrofic doctor`，并查询一个组件和一个模板。然后用 `init --to skills` 切换位置，确认 `upgrade --apply` 使用同一位置且 `doctor` 仍通过。
-
-## 发布校验
-
-在 GitHub Actions 手动运行 **Vue release check**。检查默认分支的发布切点时，选择该分支并填写 `release_branch` 和完整的 `expected_head`。校验期间默认分支可以继续前进，指定提交须仍在其历史上。
-
-在 `release/vX.Y.Z` 上从已选的切点生成发布计划。将切点完整 SHA 赋给 `SYN_RELEASE_CUT_SHA`，把 `X.Y.Z` 替换为该切点声明的版本。公开发布包从 Changesets 固定组读取统一版本。当前 Vue 工作区的包均为私有包，验证使用切点根包版本。
-
-```bash
-node scripts/release/active-release.mjs create \
-  --branch release/vX.Y.Z --version X.Y.Z --cut-sha "$SYN_RELEASE_CUT_SHA"
-```
-
-将生成的 `.release/active.json` 和 `.release/plan.json` 纳入发布分支。切点版本必须接续当前工作区最新稳定标签，补丁发布中的条目须保持兼容。发布分支与 `origin` 上的标记头提交一致后，在干净检出上运行 `pnpm version-packages`。命令以固定版 Changesets 2.31.0 在临时目录生成包清单和分类 changelog，再应用补丁并消费冻结的 Changesets。公开固定组版本沿用切点。当前私有工作区的根版本保留，单独的私有包由 Changesets 计算版本。`pnpm version-packages --patch` 输出可审阅的补丁，只读取检出的提交。合并版本更新前刷新锁文件。命令源码已接入，待首轮发布演练。
-
-**Vue release bump** 会从发布基线读取规则，核对生成的版本更新及被冻结的 Changeset 删除。合并版本更新后，测试修复须匹配默认分支上仍然存在的单提交补丁，并保留断言、跳过条件、超时和重试设置。工作流读取候选 Git 对象，提交证据中记录基线、候选提交及计划摘要。
-
-发布分支消耗完计划内的 Changesets 后，再用该分支当前提交作为 `expected_head`，并填入 `release_version` 和生成的 `plan_digest`。工作流从切点重新生成计划并核对摘要，要求唯一活跃发布分支在校验期间保持同一提交。
-
-工作流汇总构建、类型、单测、CSS 与 DOM 对齐、现有首帧和代表组件交互态视觉报告、全量 Storybook axe 及五个包的 RTL 报告。axe 合并时会比较固定版完整故事清单以及实际完成的故事，登记的基线用于识别新增无障碍问题。RTL 发现作为警告，扫描失败或证据不全会阻止通过。成功后下载 `vue-release-check` 查看此次提交和各任务结果。
-
-Storybook 的 axe 基线取自固定版 Astryx 提交 `0b48882df9c0bf8e49c8f7306737b6972c8dcd15` 的文件对象 `fff136102e1fe30d9791c6da44f568762cea8e68`。禁用 ClickableCard、SelectableCard、ChatComposer 和 ChatComposerInput 的四项已定向通过并从基线移除。全量仍扫描每个故事，报告保留既有项、新增项和已修复项。
-
-稳定版本标签建立后，可从 `vX.Y.Z` 手动触发 **Vue stable release receipt**，填写已验证的分支、版本、头提交和计划摘要。它检查标签与发布分支指向同一提交，并搜索默认分支切点和发布分支头提交的两条通过记录。需要重新选切点时，输出默认分支历史中最近通过的切点。回执产物 `vue-stable-release-receipt-<SHA>` 记录两个 Actions 运行链接与计划摘要。此步骤使用读权限。
-
-合并回默认分支前，可以用本地 Git 对象核对候选提交和冻结的 Changesets：
-
-```bash
-node scripts/release/active-release.mjs validate-merge-back-inputs \
-  --default-branch main --release-tag vX.Y.Z \
-  --base "$MERGE_BACK_BASE" --expected-head "$MERGE_BACK_HEAD"
-```
-
-基线和候选需提供完整 SHA，基线是候选的第一父提交。命令读取已有标签和本地 `origin/*` 引用，检查发布计划来自切点、标签匹配唯一活跃发布分支，并确认候选只删除基线上未改动的冻结 Changesets。历史回放可加 `--historical`，此时检查已进入默认分支的单父提交，无需已清理的活跃分支。默认输出的 `merge-back-inputs` 回执覆盖 Git 祖先关系和 Changeset 投影。
-
-可加 `--projection` 同时核对提交内容。私有工作区保留默认分支声明的根版本。公开包工作区从基线的 Changesets 配置读取稳定包所在的固定组，沿用默认分支已声明的组版本，并用该版本校验组内包和指向它们的精确版本依赖。两种模式均保留切点之后的其他 manifest 字段，只投影标签中的包版本和内部依赖变更。标签中变更的 changelog、锁文件及发布用 codemod 须与已有标签内容一致，候选中其他路径不得变动。回执结构保持相同。注册表来源及实际打包字节仍需独立证据。
-
-要为当前本地默认分支生成合并回流补丁，可显式运行：
-
-```bash
-node scripts/release/active-release.mjs generate-merge-back-patch \
-  --default-branch main --release-tag vX.Y.Z --base "$MERGE_BACK_BASE" > merge-back.patch
-```
-
-生成器复用只读校验的标签、发布计划与 manifest 投影。它保留切点后的 Changesets 和 manifest 字段，并在标签输出与后续默认分支修改冲突时停止。补丁通过临时文件生成，仓库工作树、索引和引用保持原样。补丁有两级路径前缀，可在相同基线上用 `git apply --check -p2 merge-back.patch` 预检。候选提交仍使用 `validate-merge-back-inputs --projection` 校验。
-
-在与当前默认分支基线一致的干净 `chore/merge-vX.Y.Z-to-main` 分支上，可以用同一组参数运行 `apply-merge-back`。命令重新核对活跃发布分支及不可变标签，把补丁写入工作树，并返回冻结计划与补丁的 SHA-256。GitHub Actions 的 **Vue release merge-back** 从 PR 合成提交绑定两个父提交，使用默认分支的校验程序核对完整投影，再保留 `vue-release-merge-back` 回执。两个入口待首次运行。
-
-已有本地构建包和独立留存的注册表包解包目录时，可以离线比较包内容：
-
-```bash
-node scripts/release/verify-published.mjs \
-  --local "$LOCAL_PACKAGE" --published "$PUBLISHED_PACKAGE" \
-  --name "$RELEASE_PACKAGE_NAME" --version X.Y.Z
-```
-
-两个目录的 manifest 必须分别声明指定包名和版本。检查忽略根 `package.json` 的键排序，保留数组顺序，逐字节比较其余文件，并报告缺失和额外的文件。该命令证实两份本地输入的内容一致。用独立留存的原始注册表证据核对 tarball 时，可运行：
-
-```bash
-node scripts/release/verify-registry-evidence.mjs \
-  --packument "$REGISTRY_PACKUMENT" --keys "$REGISTRY_KEYS" --tarball "$PUBLISHED_TARBALL" \
-  --name "$RELEASE_PACKAGE_NAME" --version X.Y.Z --tag latest --key-id "$TRUSTED_NPM_KEY_ID"
-```
-
-`--key-id` 需来自受信记录，独立于本次输入。命令校验公钥指纹和 npm ECDSA 签名，再以签名覆盖的 integrity 核对原始 tarball。它也核对留存元数据中的 dist-tag 和 npm tarball URL。签名覆盖包名、版本和摘要，留存的 dist-tag 反映采集时的记录，构建来源仍需独立证明。 [npm 注册表签名协议](https://docs.npmjs.com/about-registry-signatures/)
-
-**Vue release merge-back** 同时根据冻结的标签提交枚举公开稳定包。若有公开包，CI 从该提交重建，用 `pnpm pack` 生成本地包，从 npm 读取精确版本和 dist-tag，校验注册表签名后比较包内容。`NPM_REGISTRY_SIGNING_KEY_ID` 保存独立确认的 npm 公钥指纹。回执 `vue-published-package-parity` 记录标签、提交、包、签名指纹和摘要。全私有工作区的回执状态为 `private-workspace`，表示此版本没有需要从公开 npm 核验的包。
-
-可对已构建的同一标签检出本地执行。附 `--list` 时只读取 Git 中的包清单。
-
-```bash
-node scripts/release/verify-published-packages.mjs --root "$TAG_CHECKOUT" \
-  --version X.Y.Z --expected-head "$RELEASE_HEAD" --key-id "$TRUSTED_NPM_KEY_ID"
-```
+## 源码复制验证
 
 固定版 Swizzle 发布校验的八组 Chromium 任务会输出 `SWIZZLE_PROOF` 摘要。已有受信流程留存的原始 Actions run JSON、同一 attempt 的 jobs JSON 和各任务日志时，可离线核对：
 
@@ -94,7 +21,7 @@ node scripts/release/verify-swizzle-evidence.mjs \
 
 已有固定版 CLI 的完整 `swizzle.list` 与 `component.list` JSON 时，可用 `node scripts/release/plan-swizzle-proof.mjs --swizzle-list "$SWIZZLE_LIST_JSON" --component-list "$COMPONENT_LIST_JSON" --sha "$SWIZZLE_COMMIT"` 生成全量证明计划。它按上游顺序合并 Core 与集成包的候选，循环分到八组，并记录两份列表的摘要。
 
-Vue 源码注册表将固定版 Core 家族、四个集成包的组件及其文档成员映射到本仓库公开入口，共 182 个目标。使用 `--package` 选择所属包：
+Vue 源码注册表将固定版 Core 家族、四个集成包的组件及其文档成员映射到本仓库公开入口，共 185 个目标，含 3 个 Lab 兼容入口。使用 `--package` 选择所属包：
 
 ```bash
 pnpm swizzle --list

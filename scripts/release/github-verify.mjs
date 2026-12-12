@@ -11,6 +11,7 @@ import {tmpdir} from 'node:os';
 import {dirname, extname, join, resolve, sep} from 'node:path';
 import {extract} from 'tar';
 import {build} from 'vite';
+import {listVueSwizzleTargets} from '../swizzle/registry.mjs';
 import {archive, folder, modules, output, readJson, root, sha256, themes, version, writeJson} from './github-shared.mjs';
 
 const file = join(output, archive);
@@ -96,11 +97,13 @@ function verifyCLI() {
   cli('doctor');
   assert.match(cli('component', 'Button'), /Button/);
   assert.match(cli('template', '--list'), /dashboard/);
+  const targets = listVueSwizzleTargets(root).map(({component, packageName, exportPath}) => ({component, packageName, exportPath}));
   run('--input-type=module', '-e', `
     import assert from 'node:assert/strict';
     import {releaseSwizzleSource} from './vendor/astryx-vue3/cli/src/swizzle.mjs';
     const source = releaseSwizzleSource();
-    assert(source.targets.length >= 182);
+    assert.deepEqual(source.targets.map(({component, packageName, exportPath}) =>
+      ({component, packageName, exportPath})), ${JSON.stringify(targets)});
     for (const target of source.targets) assert.equal(source.plan(target).version, ${JSON.stringify(version)});
   `);
   const result = JSON.parse(cli('swizzle', 'CodeBlock', '--output', './src/local', '--json'));
@@ -143,6 +146,13 @@ async function verifyConsumer() {
     import assert from 'node:assert/strict';
     import {createRequire} from 'node:module';
     const require = createRequire(import.meta.url);
+    const core = await import('@syntrofic/core');
+    const lab = await import('@syntrofic/lab');
+    for (const component of ['CommentPin', 'SelectableCardGroup', 'TransferList']) {
+      assert(core[component], component);
+      assert.equal(core[component], lab[component], component);
+      assert.equal(core[component], (await import('@syntrofic/core/' + component))[component], component);
+    }
     for (const path of ${JSON.stringify(imports)}) {
       assert(import.meta.resolve(path).includes('/vendor/astryx-vue3/'), path);
       await import(path);
